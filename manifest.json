@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json.schemastore.org/web-manifest-combined.json",
+  "id": "educstars-portal-app",
+  "name": "EDUCSTARS Bénin — Révélateur des Jeunes Talents Scolaires",
+  "short_name": "EDUCSTARS",
+  "description": "Plateforme officielle de détection, compétition inter-collèges et Indice National des Talents Scolaires (INTS) au Bénin.",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#020a17",
+  "theme_color": "#00B4D8",
+  "categories": ["sports", "education", "entertainment"],
+  "lang": "fr-FR",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "images/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Hub des Talents",
+      "short_name": "Talents",
+      "description": "Découvrir les profils certifiés et l'indice INTS",
+      "url": "talents.html",
+      "icons": [{ "src": "images/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "L'Équipe EDUCSTARS",
+      "short_name": "Équipe",
+      "description": "Découvrir les organisateurs, éducateurs et scouts",
+      "url": "equipe.html",
+      "icons": [{ "src": "images/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Inscription Collège",
+      "short_name": "Inscription",
+      "description": "Inscrire un établissement ou un talent scolaire",
+      "url": "inscription.html",
+      "icons": [{ "src": "images/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

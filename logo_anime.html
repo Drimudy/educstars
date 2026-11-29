@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EDUCSTARS — Logo animé (Motion Design)</title>
+<link rel="icon" type="image/png" href="images/Logo.png">
+<!-- Charte officielle EDUCSTARS : Poppins & Luckiest Guy -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --color-blue-dark: #023e8a;
+    --color-blue-royal: #0077b6;
+    --color-cyan: #00b4d8;
+    --color-emerald: #2e9f5d;
+    --color-orange-light: #ff9e00;
+    --color-orange: #ff6d00;
+    --bg-dark: #040e20;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; overflow: hidden; font-family: 'Poppins', sans-serif; color: #f8fafc; }
+  body {
+    background: radial-gradient(circle at 10% 15%, rgba(0,119,182,.3) 0%, transparent 50%),
+                radial-gradient(circle at 90% 20%, rgba(0,180,216,.22) 0%, transparent 45%),
+                radial-gradient(circle at 85% 85%, rgba(255,109,0,.2) 0%, transparent 50%),
+                radial-gradient(circle at 15% 85%, rgba(46,159,93,.18) 0%, transparent 45%),
+                var(--bg-dark);
+    transition: background .6s ease;
+  }
+  body.bg-bleu {
+    background: radial-gradient(ellipse at 50% 100%, #00b4d8 0%, transparent 60%),
+                linear-gradient(180deg, #023e8a 0%, #0055a8 55%, #0077b6 100%);
+  }
+  /* Grille de points (motif de la charte) */
+  .dots { position: fixed; inset: 0; pointer-events: none;
+    background-image: radial-gradient(rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size: 32px 32px; }
+  #sky { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .vignette { position: fixed; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.45) 100%); }
+  .stage { position: relative; height: 100%; display: grid; place-items: center; }
+  #logo { width: min(88vw, 118vh); height: auto; max-height: 92vh; overflow: visible; }
+
+  /* Barre de contrôle glassmorphism */
+  .controls {
+    position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%);
+    display: flex; gap: 8px; padding: 8px; border-radius: 9999px;
+    background: rgba(4,20,48,.55); border: 1px solid rgba(255,255,255,.14);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 15px 35px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.15);
+    opacity: .35; transition: opacity .3s ease; z-index: 10;
+  }
+  .controls:hover { opacity: 1; }
+  .controls button {
+    font: 600 .82rem 'Poppins', sans-serif; color: #fff; cursor: pointer;
+    padding: 8px 16px; border-radius: 9999px; border: 1px solid rgba(255,255,255,.14);
+    background: rgba(255,255,255,.08); transition: all .25s ease;
+  }
+  .controls button:hover { border-color: rgba(0,180,216,.6); box-shadow: 0 0 20px rgba(0,180,216,.35); }
+  .controls button.on { background: linear-gradient(135deg, #ff9e00, #ff6d00); border-color: transparent; }
+  body.clean .controls { display: none; }
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div class="dots"></div>
+<div class="vignette"></div>
+
+<main class="stage">
+  <svg id="logo" viewBox="-130 -120 1403 1140" aria-label="Logo EDUCSTARS animé" role="img"></svg>
+</main>
+
+<div class="controls">
+  <button id="btnReplay">↻ Rejouer</button>
+  <button id="btnLoop">Boucle</button>
+  <button id="btnBg">Fond : Nuit</button>
+  <button id="btnClean" title="Masquer l'interface (touche H pour la réafficher)">Mode capture</button>
+</div>
+
+<script>
+/* ==========================================================================
+   EDUCSTARS — Logo animé, style motion design
+   Tracés vectorisés depuis images/Logo.png. Moteur de keyframes maison
+   (façon After Effects) : aucune dépendance externe.
+   ========================================================================== */
+const PARTS = [{"d":"M662.5,45.0 656.2,45.2 649.0,48.0 641.5,51.8 621.8,64.2 600.8,80.0 573.0,103.2 546.8,127.0 520.8,152.0 492.5,180.8 492.0,180.8 491.8,180.0 495.2,172.8 495.5,171.0 496.5,169.2 496.8,166.5 497.5,165.2 498.5,159.2 498.5,152.5 497.8,147.2 496.0,142.0 493.5,137.5 489.5,133.0 486.2,130.8 480.5,128.2 473.5,127.0 467.5,127.2 462.2,128.2 453.5,131.8 452.0,133.0 449.8,134.0 443.0,139.8 437.0,147.8 433.2,155.5 431.2,161.2 431.0,163.2 430.2,164.5 429.0,172.2 429.2,181.2 430.2,184.0 430.2,185.2 433.2,191.2 436.8,195.5 440.5,198.2 444.0,200.0 449.2,201.8 460.2,202.0 464.2,201.5 470.2,199.5 476.8,196.2 477.5,196.5 474.8,200.0 469.0,205.8 464.5,211.2 452.0,224.8 432.2,247.8 416.0,267.8 397.2,292.8 385.2,310.5 376.2,325.5 370.2,337.5 366.2,348.5 365.2,353.5 365.0,359.2 365.8,360.5 368.2,361.8 371.5,361.8 377.5,360.5 387.2,356.5 400.2,348.5 408.5,342.2 417.2,336.5 423.5,331.2 426.0,329.8 447.0,312.5 473.5,289.2 477.0,287.5 479.5,287.5 481.0,288.8 483.0,292.8 483.8,297.5 484.2,311.2 484.8,312.5 485.2,324.2 486.0,327.5 486.0,332.5 487.0,338.5 487.2,345.2 488.0,348.5 488.2,354.2 489.0,356.5 490.2,370.2 491.0,372.5 491.0,375.5 492.0,379.5 492.0,382.5 493.0,386.5 494.2,397.2 495.0,399.2 495.2,403.2 496.0,405.2 497.2,414.2 498.0,416.2 499.0,423.5 501.0,431.2 505.2,454.2 508.0,464.2 509.2,471.2 510.0,472.5 510.2,475.2 511.0,476.5 513.2,486.2 515.0,491.2 515.2,493.5 522.2,515.5 527.2,529.2 533.2,544.2 541.5,561.2 547.8,572.2 553.2,580.2 557.2,585.0 562.2,589.8 565.5,592.0 569.2,593.8 576.0,594.0 579.0,592.8 582.0,590.8 586.2,585.2 590.5,576.2 592.5,570.5 596.5,553.2 596.8,549.2 598.5,539.2 598.8,533.5 599.5,530.2 600.8,511.8 602.5,507.2 604.8,505.0 607.0,503.8 610.5,503.0 616.2,503.8 644.2,513.5 659.5,517.5 673.2,519.8 690.2,520.0 696.2,519.5 703.5,517.5 709.2,514.5 713.5,510.2 715.5,506.2 716.5,501.2 716.5,497.5 715.5,491.5 712.5,483.5 708.0,475.5 699.5,463.8 692.5,455.8 683.0,446.2 670.2,435.2 667.5,433.5 664.0,430.0 656.2,424.2 646.2,417.8 621.8,404.0 607.5,395.0 601.5,390.5 596.2,385.2 594.8,383.0 591.8,376.2 591.5,374.2 590.0,370.2 589.8,367.2 588.8,364.2 588.5,360.5 587.8,358.2 587.5,354.5 586.8,352.5 586.8,350.2 586.0,348.2 585.5,343.5 584.8,341.5 581.5,323.5 579.8,317.5 579.5,314.5 577.8,308.5 577.5,305.5 576.8,304.2 576.5,301.5 572.5,287.0 572.5,285.5 571.8,284.2 570.5,278.2 562.8,252.2 561.8,250.2 560.5,245.5 559.5,243.8 558.2,239.0 554.5,229.8 552.8,223.5 552.8,215.2 553.5,212.0 556.8,205.5 589.8,168.0 616.8,135.0 635.5,110.0 652.0,85.2 663.5,63.2 665.5,57.2 666.0,54.2 666.0,48.8 664.8,46.2Z","holes":[],"bbox":[365.0,45.0,351.75,549.25]},{"d":"M613.5,0.0 613.2,0.5 606.2,2.2 600.5,5.2 598.0,7.2 594.2,11.5 591.8,16.0 590.0,21.2 589.2,29.2 590.2,35.2 591.2,38.2 594.2,44.0 599.8,49.8 601.5,51.0 605.0,52.8 610.5,54.5 623.2,54.5 628.8,52.8 632.2,51.0 635.8,48.5 640.5,43.2 643.5,37.2 643.5,36.0 644.5,33.2 644.5,23.5 643.5,18.5 640.2,12.0 638.5,9.5 633.8,5.2 627.8,2.0 621.5,0.5 621.2,0.0Z","holes":[],"bbox":[589.25,0.0,55.75,55.0]},{"d":"M43.2,664.2 38.0,667.2 36.2,669.5 34.2,674.5 34.0,677.5 33.2,679.5 33.0,682.5 32.2,684.5 28.0,707.5 27.0,710.2 27.0,712.2 26.0,715.2 26.0,717.2 25.0,720.2 25.0,722.2 24.0,725.2 24.0,727.2 23.0,730.2 23.0,732.2 20.0,745.2 20.0,747.2 19.0,750.2 19.0,752.2 18.0,755.2 18.0,757.2 17.0,760.2 17.0,762.2 16.0,765.2 16.0,767.2 15.0,770.2 15.0,772.2 14.0,775.2 14.0,777.2 13.0,780.2 13.0,782.2 12.0,785.2 12.0,787.2 11.0,790.2 11.0,792.2 10.0,795.2 10.0,797.2 7.2,808.5 7.0,811.5 6.2,813.5 6.0,816.5 5.2,818.5 0.5,843.2 0.0,843.5 0.0,847.0 0.8,847.8 1.0,849.2 2.5,851.8 4.5,853.2 6.8,854.0 107.8,853.8 110.5,851.2 112.5,847.2 114.5,839.2 115.5,833.2 115.5,827.2 114.2,825.0 113.2,824.2 43.5,824.0 43.0,823.5 43.8,818.5 44.8,815.5 44.8,813.5 48.5,797.2 48.8,794.2 49.5,792.2 49.8,789.2 50.5,787.2 50.8,784.2 51.5,782.2 51.8,779.2 52.5,777.2 52.8,774.2 53.5,771.0 54.2,770.0 113.2,769.8 115.5,768.0 117.5,764.5 119.5,759.2 119.8,756.2 120.5,754.2 121.0,743.8 120.2,741.5 118.2,740.2 60.5,740.2 60.0,739.8 59.8,738.2 60.8,735.5 60.8,733.5 61.8,730.5 61.8,728.5 62.8,725.5 62.8,723.5 63.8,720.5 63.8,718.5 64.8,715.5 64.8,713.5 65.8,710.5 65.8,708.5 66.8,705.5 67.8,698.5 68.8,694.5 69.5,693.8 138.5,693.5 141.5,691.2 144.5,685.2 146.5,676.2 146.8,666.0 145.5,664.0 143.2,663.2 48.5,663.2Z","holes":[],"bbox":[0.0,663.25,147.0,191.0]},{"d":"M291.5,652.0 288.2,650.5 283.2,649.8 268.5,649.8 262.5,650.5 259.0,651.8 257.5,653.0 256.2,655.2 255.2,658.5 255.0,661.5 254.2,663.5 254.0,666.5 253.2,668.5 253.0,671.5 252.2,673.5 252.0,676.5 251.2,678.5 251.0,681.5 250.2,683.5 250.0,686.5 249.2,688.5 249.0,691.5 248.2,693.5 248.0,696.5 247.2,698.5 243.0,721.5 242.0,724.0 241.0,724.0 236.0,719.0 232.2,716.2 227.8,713.8 221.5,711.2 211.2,709.2 202.5,709.2 195.5,710.2 185.2,713.2 173.8,719.2 168.8,723.0 160.0,731.8 154.2,739.5 151.2,744.5 145.2,756.5 141.0,768.2 137.0,784.2 135.0,801.2 135.0,812.5 135.8,816.5 136.0,821.5 137.2,827.5 139.2,833.5 141.8,839.2 144.2,843.2 147.2,847.0 152.5,851.5 160.5,855.5 162.2,855.8 163.5,856.5 166.5,856.8 168.2,857.2 168.5,857.8 183.0,857.8 184.5,856.8 186.5,856.8 189.2,855.8 190.5,855.8 199.2,852.5 208.0,847.5 217.5,839.8 224.5,831.2 225.0,831.8 225.0,833.5 224.2,835.5 221.8,849.5 222.0,852.2 223.0,853.2 225.5,854.5 240.2,855.0 247.2,854.5 249.8,853.8 252.8,852.0 253.8,850.2 254.8,846.5 255.8,839.2 256.5,837.2 256.8,834.2 257.5,832.2 257.8,829.2 258.5,827.2 258.8,824.2 259.5,822.2 259.8,819.2 260.5,817.2 260.8,814.2 261.5,812.2 261.8,809.2 262.5,807.2 262.8,804.2 263.5,802.2 263.8,799.2 264.5,797.2 264.8,794.2 265.5,792.2 265.8,789.2 266.5,787.2 266.8,784.2 267.5,782.2 267.8,779.2 268.5,777.2 268.8,774.2 269.5,772.2 269.8,769.2 270.5,767.2 270.8,764.2 271.5,762.2 271.8,759.2 272.5,757.2 272.8,754.2 273.5,752.2 273.8,749.2 274.5,747.2 274.8,744.2 275.5,742.2 275.8,739.2 276.5,737.2 276.8,734.2 277.5,732.2 277.8,729.2 278.5,727.2 278.8,724.2 279.5,722.2 279.8,719.2 280.5,717.2 280.8,714.2 281.5,712.2 281.8,709.2 282.5,707.2 282.8,704.2 283.5,702.2 283.8,699.2 284.5,697.2 284.8,694.2 285.5,692.2 285.8,689.2 286.5,687.2 286.8,684.2 287.5,682.2 287.8,679.2 288.5,677.2 288.8,674.2 289.5,672.2 289.8,669.2 292.5,657.2 292.5,653.5Z","holes":["M219.8,742.5 223.2,744.2 227.0,747.0 231.8,751.8 235.2,757.0 235.0,760.5 234.2,762.5 231.0,780.5 226.2,793.8 222.0,802.0 218.5,807.2 209.0,817.2 204.2,821.0 198.0,824.5 193.5,826.0 185.8,826.2 182.0,825.2 180.5,824.5 177.2,821.2 176.0,819.2 173.8,813.2 173.5,809.5 173.0,808.2 173.0,798.5 173.5,797.2 173.8,791.5 174.5,789.2 174.8,785.5 177.8,773.5 181.5,764.0 184.2,758.5 188.2,752.5 194.5,746.2 197.5,744.2 202.5,741.8 206.5,740.8 213.2,740.8Z"],"bbox":[135.0,649.75,157.75,208.25]},{"d":"M311.8,714.0 310.5,715.0 309.2,717.5 308.2,721.5 308.0,724.5 307.2,726.5 307.0,729.5 306.2,731.5 306.0,734.5 305.2,736.5 305.0,739.5 304.2,741.5 304.0,744.5 303.2,746.5 303.0,749.5 302.2,751.5 302.0,754.5 301.2,756.5 301.0,759.5 300.2,761.5 300.0,764.5 299.2,766.5 299.0,769.5 296.2,781.5 296.0,785.2 293.0,798.2 293.0,800.2 292.2,802.5 291.0,811.2 290.8,824.2 291.2,829.2 293.2,837.5 296.8,844.2 302.8,850.8 311.5,855.5 320.2,857.2 320.5,857.8 335.0,857.8 336.5,856.8 343.2,855.5 347.8,853.8 357.2,849.0 366.0,842.8 373.8,835.0 377.2,830.5 378.0,831.5 378.0,832.5 377.2,834.5 374.8,848.8 374.8,852.0 375.5,853.2 380.2,854.8 392.2,855.0 399.2,854.5 403.2,853.0 404.5,852.0 405.5,850.2 406.5,846.2 406.8,843.2 407.5,841.2 407.8,838.2 408.5,836.2 408.8,833.2 409.5,831.2 409.8,828.2 410.5,826.2 410.8,823.2 411.5,821.2 411.8,818.2 412.5,816.2 412.8,813.2 413.5,811.2 413.8,808.2 414.5,806.2 414.8,803.2 415.5,801.2 415.8,798.2 416.5,796.2 416.8,793.2 417.5,791.2 417.8,788.2 418.5,786.2 418.8,783.2 419.5,781.2 419.8,778.2 420.5,776.2 420.8,773.2 421.5,771.2 421.8,768.2 422.5,766.2 422.8,763.2 423.5,761.2 423.8,758.2 424.5,756.2 424.8,753.2 425.5,751.2 425.8,748.2 426.5,746.2 426.8,743.2 427.5,741.2 427.8,738.2 428.5,736.2 428.8,733.2 432.0,718.0 431.5,714.5 429.5,713.2 425.2,712.2 407.2,712.0 399.2,713.2 396.5,715.0 395.0,717.5 394.2,720.5 393.0,729.2 392.0,732.2 391.0,739.5 390.2,741.5 390.0,744.5 389.2,746.5 389.0,749.5 388.2,751.5 388.0,754.5 387.2,756.5 387.0,759.5 385.2,766.5 385.0,770.2 381.2,784.8 376.8,795.2 373.5,801.2 369.5,807.2 361.2,816.5 356.2,820.5 350.5,823.8 347.2,825.0 340.5,826.0 335.5,824.8 333.5,823.5 331.0,820.2 329.8,817.2 329.0,813.2 329.0,805.5 329.5,804.2 329.8,799.5 330.5,797.2 330.8,794.2 331.5,792.2 331.8,789.2 332.5,787.2 332.8,784.2 333.5,782.2 333.8,779.2 334.5,777.2 334.8,774.2 337.5,762.2 337.8,758.5 338.8,755.5 338.8,753.5 339.8,750.5 339.8,748.5 340.8,745.5 340.8,743.5 341.8,740.5 342.8,733.2 346.0,718.0 345.8,715.0 345.0,714.0 342.0,712.8 336.5,712.0 321.2,712.0 314.2,713.0Z","holes":[],"bbox":[290.75,712.0,141.5,146.0]},{"d":"M548.2,716.5 541.5,713.2 530.2,710.2 519.5,709.8 517.5,709.2 516.2,709.8 504.5,710.2 502.5,711.0 499.5,711.2 488.2,715.2 480.5,719.2 476.2,722.0 468.8,728.0 465.0,731.8 459.2,738.8 454.2,746.5 450.2,754.2 446.2,763.5 443.2,772.2 443.0,774.5 441.0,781.2 441.0,783.2 439.2,791.5 438.8,802.2 438.2,803.5 438.2,810.2 438.8,811.5 439.0,818.5 441.2,829.2 445.2,837.8 449.0,843.0 454.8,848.5 462.0,852.8 469.5,855.5 481.2,857.2 481.5,857.8 495.2,857.8 495.5,857.2 497.5,856.8 502.2,856.5 504.2,855.8 507.2,855.5 509.8,854.5 511.2,854.5 513.0,853.5 518.8,851.8 528.0,846.8 530.5,844.8 532.5,842.2 535.5,834.5 537.5,825.2 538.0,817.5 537.8,815.0 537.0,814.0 535.8,813.2 533.5,813.2 529.5,815.2 528.2,816.5 521.0,821.0 513.8,824.2 508.2,826.0 501.2,827.0 495.5,827.0 490.5,826.0 485.8,824.0 482.8,821.8 478.8,815.8 476.8,808.2 476.8,794.5 479.8,778.2 482.5,770.0 486.0,761.5 488.8,756.5 494.0,749.8 500.5,744.2 505.0,741.8 511.5,739.8 523.2,739.8 527.2,740.8 532.0,742.8 536.2,745.2 540.0,748.5 543.5,750.8 547.2,750.8 549.8,749.0 552.5,744.2 553.8,739.5 554.5,738.2 554.8,735.2 555.8,731.5 556.0,724.8 555.5,722.5 552.0,719.0Z","holes":[],"bbox":[438.25,709.25,118.0,148.75]},{"d":"M684.2,670.2 678.2,666.8 668.5,663.2 658.5,661.0 655.5,661.0 652.2,660.2 641.2,660.0 628.5,661.2 615.5,664.2 608.2,667.2 600.5,671.2 592.8,677.0 584.2,686.0 579.5,693.5 575.2,703.2 573.2,712.5 573.0,726.5 574.2,734.2 577.0,741.8 582.0,750.0 589.0,757.5 601.5,766.5 608.2,770.2 610.5,772.0 615.2,774.2 624.2,780.2 629.0,784.8 632.0,788.5 634.2,794.0 634.8,799.2 634.2,800.5 634.0,804.5 632.5,809.0 629.5,814.2 623.2,820.0 618.5,822.8 611.8,825.2 606.0,826.2 602.5,826.2 601.2,826.8 589.2,826.0 582.0,824.2 569.8,819.0 558.2,812.2 554.0,812.0 551.2,815.0 549.2,819.5 549.2,820.8 547.2,827.5 546.2,834.5 546.2,838.2 547.0,840.8 548.2,843.2 553.5,847.2 563.0,851.8 575.5,855.5 578.5,855.8 582.2,856.8 585.2,856.8 587.2,857.2 587.5,857.8 607.2,857.8 607.5,857.2 615.2,856.5 624.0,854.5 630.2,852.5 632.0,851.5 633.8,851.2 646.2,845.0 650.0,842.5 657.0,836.8 662.5,830.8 666.5,825.2 671.0,816.8 672.5,813.0 672.5,812.0 673.5,810.2 673.8,807.5 674.5,806.2 675.8,797.5 675.8,788.2 674.8,781.2 672.8,775.0 669.8,768.8 666.5,763.8 658.0,755.0 645.2,746.2 635.2,740.2 631.5,738.5 621.5,731.5 617.2,727.2 615.2,724.2 613.5,720.0 613.0,717.2 613.0,712.5 615.2,704.8 617.8,700.8 622.8,695.8 625.5,694.0 630.5,691.8 634.2,690.8 639.2,690.5 640.5,690.0 645.2,690.0 646.5,690.5 651.5,690.8 663.8,694.5 677.2,701.5 680.2,701.8 681.2,701.2 683.0,699.2 685.5,693.5 687.8,681.5 687.8,675.2 686.5,672.5Z","holes":[],"bbox":[546.25,660.0,141.75,198.0]},{"d":"M752.2,677.2 736.5,677.2 730.5,678.2 726.8,680.2 725.0,683.0 724.2,685.5 724.0,688.5 723.2,690.5 723.0,693.5 722.2,695.5 722.0,698.5 721.2,700.5 721.0,703.5 719.0,712.2 718.0,713.0 701.5,713.0 699.2,714.5 696.2,719.5 694.0,728.2 694.0,731.2 693.2,734.5 693.2,739.2 694.0,741.2 695.0,742.2 696.2,742.8 712.2,742.8 712.8,743.2 710.0,758.5 709.2,760.5 709.0,763.5 708.2,765.5 708.0,768.5 707.2,770.5 707.0,773.5 706.2,775.5 706.0,778.5 705.2,780.5 705.0,783.5 704.2,785.5 704.0,788.5 703.2,790.5 703.0,794.2 702.0,797.2 701.0,804.2 699.2,810.5 699.2,813.0 698.0,820.2 698.0,829.5 699.2,837.2 701.8,843.2 704.2,847.0 706.8,849.5 710.5,852.2 714.0,854.0 722.5,856.5 728.2,856.8 729.5,857.2 738.2,857.2 739.5,856.8 742.5,856.8 748.5,855.8 751.2,854.8 753.5,854.5 759.0,851.8 761.5,849.2 763.5,845.2 763.8,843.5 764.8,841.5 766.5,833.2 766.5,824.5 764.8,823.0 763.0,823.0 753.5,826.0 744.2,826.0 740.5,824.5 738.0,822.0 736.5,818.0 736.5,810.8 737.0,806.5 738.8,799.5 738.8,797.5 739.8,794.5 739.8,792.5 740.8,789.5 740.8,787.5 741.8,784.5 741.8,782.5 742.8,779.5 742.8,777.5 745.5,765.2 745.8,762.2 746.5,760.2 746.8,757.2 747.5,755.2 747.8,752.2 748.5,750.2 748.8,747.2 749.5,745.2 749.5,743.8 750.2,742.8 779.5,742.8 780.8,742.2 783.8,739.0 785.8,734.8 787.5,729.2 787.8,725.5 788.5,723.2 788.5,715.5 787.5,713.8 786.2,713.0 757.8,713.0 756.5,712.2 756.8,708.2 757.5,706.2 757.8,703.2 758.5,701.2 758.8,698.2 761.5,686.2 761.8,681.0 760.2,679.2 758.2,678.2Z","holes":[],"bbox":[693.25,677.0,95.75,180.5]},{"d":"M926.5,714.0 924.0,712.8 919.5,712.0 905.2,712.0 899.5,713.2 897.5,714.2 896.0,715.8 895.0,718.2 893.8,726.5 892.8,728.0 892.0,728.0 889.5,724.8 883.5,719.0 878.2,715.2 872.2,712.2 865.2,710.2 859.5,709.8 858.2,709.2 850.5,709.2 849.2,709.8 844.2,710.0 838.2,711.2 832.5,713.2 824.5,717.2 816.0,723.2 809.2,729.8 805.2,734.5 800.0,742.2 792.2,757.5 787.2,772.2 783.2,791.5 782.8,801.2 782.2,802.5 782.2,812.2 782.8,813.5 783.0,820.5 784.0,824.2 784.2,827.2 786.8,834.8 789.5,840.2 795.2,847.8 801.5,852.5 808.2,855.8 815.2,857.2 815.5,857.8 830.0,857.8 831.5,856.8 833.5,856.8 841.2,854.5 851.5,849.8 858.0,845.5 863.0,841.5 866.5,838.0 871.5,831.5 872.2,832.0 872.2,833.2 869.0,848.2 869.0,851.8 870.0,853.2 872.5,854.5 874.2,854.8 892.5,854.8 897.5,853.5 900.5,851.2 901.5,848.2 901.8,845.2 902.5,843.2 902.8,840.2 903.5,838.2 903.8,835.2 904.5,833.2 904.8,830.2 905.5,828.2 905.8,825.2 906.5,823.2 906.8,820.2 907.5,818.2 907.8,815.2 908.5,813.2 908.8,810.2 909.5,808.2 909.8,805.2 910.5,803.2 910.8,800.2 911.5,798.2 911.8,795.2 912.5,793.2 912.8,790.2 913.5,788.2 917.8,765.2 919.8,757.5 919.8,755.5 920.8,752.5 920.8,750.5 921.8,747.5 921.8,745.5 922.8,742.5 922.8,740.5 923.8,737.5 923.8,735.5 926.8,722.5 927.5,715.5Z","holes":["M858.0,739.8 858.8,740.8 858.8,742.2 858.2,743.5 857.8,763.2 857.2,764.5 857.0,776.2 877.0,784.2 878.8,784.5 885.0,787.2 886.8,787.5 890.2,789.0 891.0,789.8 889.5,791.0 887.2,791.2 875.2,795.0 869.2,796.2 859.8,799.2 858.5,799.2 855.8,800.5 854.0,836.5 853.0,837.0 835.2,810.2 834.5,808.5 832.8,806.5 825.2,808.2 816.5,811.0 814.2,811.2 811.8,812.2 810.5,812.2 808.0,813.2 806.5,813.2 805.2,814.0 803.2,814.2 798.2,816.0 797.0,815.5 797.2,814.5 819.5,787.2 819.5,786.0 808.2,769.2 807.5,767.5 806.2,766.2 805.5,764.5 800.5,757.2 800.0,755.8 800.5,755.2 801.8,755.5 832.5,767.5 834.8,767.8 835.8,767.0 856.2,741.0Z"],"bbox":[782.25,709.25,145.5,148.75]},{"d":"M1038.8,712.5 1033.5,710.2 1027.2,709.2 1021.5,709.2 1013.5,711.2 1007.5,714.2 1003.0,717.2 997.2,722.0 993.2,726.0 986.0,735.2 985.5,735.0 985.5,732.8 988.5,719.2 988.5,715.5 987.2,713.8 983.2,712.2 968.2,712.0 962.8,712.8 958.5,715.0 957.2,717.5 956.2,721.5 956.0,724.5 955.2,726.5 955.0,729.5 954.2,731.5 954.0,734.5 951.2,746.5 951.0,750.2 950.0,753.2 950.0,755.2 949.0,758.2 949.0,760.2 948.0,763.2 948.0,765.2 947.0,768.2 947.0,770.2 946.0,773.2 946.0,775.2 945.0,778.2 945.0,780.2 944.0,783.2 944.0,785.2 943.0,788.2 943.0,790.2 942.0,793.2 942.0,795.2 941.0,798.2 941.0,800.2 940.0,803.2 940.0,805.2 939.0,808.2 939.0,810.2 938.0,813.2 938.0,815.2 937.0,818.2 937.0,820.2 936.0,823.2 936.0,825.2 935.0,828.2 935.0,830.2 934.0,833.2 934.0,835.2 931.0,848.2 931.2,851.5 932.5,853.0 935.5,854.2 938.2,854.8 953.2,855.0 960.2,854.5 964.2,853.5 966.5,852.0 967.8,849.8 968.8,846.5 968.8,844.5 970.8,836.5 970.8,834.2 971.5,832.2 971.8,829.2 972.5,827.2 972.8,824.2 973.5,822.2 973.8,819.2 974.5,817.2 974.8,814.2 975.5,812.2 975.8,809.2 976.5,807.2 976.8,804.2 977.5,802.2 977.8,799.2 978.5,797.2 978.8,794.2 980.8,785.2 983.5,777.0 988.2,767.5 991.2,762.5 997.8,754.8 1002.8,750.0 1006.5,747.2 1010.0,745.5 1014.5,744.0 1017.2,743.8 1022.2,744.8 1028.8,747.0 1031.0,747.0 1032.5,746.0 1035.5,740.2 1038.8,727.5 1040.0,717.2 1040.0,714.0Z","holes":[],"bbox":[931.0,709.25,109.25,146.0]},{"d":"M1139.0,712.2 1130.2,708.2 1116.2,705.2 1106.2,704.8 1092.5,705.2 1082.2,707.2 1076.5,709.2 1069.5,712.5 1065.5,714.8 1059.8,719.0 1053.2,725.8 1051.2,728.5 1047.8,735.0 1046.2,738.5 1044.2,745.5 1043.8,750.5 1043.8,760.2 1045.2,768.2 1050.0,776.5 1052.0,779.0 1057.0,783.5 1065.5,789.0 1082.0,796.8 1090.2,802.2 1093.0,805.8 1094.0,808.2 1094.0,815.2 1092.0,820.2 1088.0,824.8 1081.8,828.2 1074.2,830.0 1063.5,830.0 1057.2,829.0 1049.0,826.2 1040.8,822.0 1035.2,818.2 1032.5,818.2 1030.2,820.0 1028.2,824.2 1025.2,836.5 1025.0,842.5 1026.0,845.0 1027.8,847.5 1030.5,849.5 1039.2,853.5 1046.5,855.5 1057.2,857.2 1057.5,857.8 1078.2,857.8 1078.5,857.2 1080.5,856.8 1084.2,856.5 1093.2,854.5 1102.8,850.8 1113.2,844.5 1120.8,837.5 1126.0,830.2 1128.8,824.8 1131.5,816.2 1132.5,810.2 1132.8,802.2 1131.5,793.5 1128.2,786.5 1124.8,781.8 1120.0,777.0 1113.2,772.2 1091.8,762.0 1087.5,759.5 1082.5,755.0 1080.8,751.2 1080.8,746.5 1082.2,742.0 1084.5,738.8 1086.8,736.5 1092.0,733.5 1098.5,731.8 1109.2,731.8 1114.2,732.8 1121.2,735.0 1132.5,740.5 1136.2,740.5 1137.5,739.2 1139.8,734.8 1140.8,730.5 1141.5,729.2 1141.8,726.2 1142.2,724.5 1142.8,724.2 1142.8,715.8Z","holes":[],"bbox":[1025.0,704.75,118.0,153.25]}];
+
+const NS = 'http://www.w3.org/2000/svg';
+const C = { blueDark:'#023E8A', blue:'#0077B6', cyan:'#00B4D8', green:'#2E9F5D', orangeL:'#FF9E00', orange:'#FF6D00' };
+const BRAND = [C.blueDark, C.blue, C.cyan, C.green, C.orangeL, C.orange];
+const svg = document.getElementById('logo');
+
+function el(tag, attrs = {}, parent = svg) {
+  const n = document.createElementNS(NS, tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+const pathD = p => p.d + p.holes.join('');
+
+/* ---------- Easings ---------- */
+const E = {
+  linear: t => t,
+  inQuad: t => t * t,
+  outQuad: t => 1 - (1 - t) * (1 - t),
+  outCubic: t => 1 - Math.pow(1 - t, 3),
+  inOutCubic: t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2,
+  inOutSine: t => -(Math.cos(Math.PI * t) - 1) / 2,
+  outExpo: t => t === 1 ? 1 : 1 - Math.pow(2, -10 * t),
+  outBack: t => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); },
+  outElastic: t => t === 0 ? 0 : t === 1 ? 1 : Math.pow(2, -10 * t) * Math.sin((t * 10 - .75) * (2 * Math.PI / 3)) + 1,
+};
+
+/* ---------- Moteur de keyframes ---------- */
+const targets = [];
+const tracks = [];
+function T(node, pivot = [0, 0], extra = {}) {
+  const t = { node, pivot, s: { x: 0, y: 0, r: 0, sx: 1, sy: 1, o: 1, ...extra }, base: null, custom: null };
+  t.base = { ...t.s };
+  targets.push(t);
+  return t;
+}
+function key(target, prop, kfs) { tracks.push({ target, prop, kfs }); }
+function valueAt(kfs, t) {
+  if (t <= kfs[0][0]) return kfs[0][1];
+  for (let i = 0; i < kfs.length - 1; i++) {
+    const [t0, v0] = kfs[i], [t1, v1, ease] = kfs[i + 1];
+    if (t < t1) return v0 + (v1 - v0) * (ease || E.linear)((t - t0) / (t1 - t0));
+  }
+  return kfs[kfs.length - 1][1];
+}
+function applyTarget(tg) {
+  if (tg.custom) return tg.custom(tg.s);
+  const { x, y, r, sx, sy, o } = tg.s, [px, py] = tg.pivot;
+  tg.node.setAttribute('transform', `translate(${px + x} ${py + y}) rotate(${r}) scale(${sx} ${sy}) translate(${-px} ${-py})`);
+  tg.node.setAttribute('opacity', Math.max(0, Math.min(1, o)));
+}
+
+/* ---------- Defs : dégradés, filtres, masques ---------- */
+const defs = el('defs');
+defs.innerHTML = `
+  <linearGradient id="gFig" x1="0" y1="0" x2="0.4" y2="1">
+    <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#bdefff"/>
+  </linearGradient>
+  <linearGradient id="gOrange" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="${C.orangeL}"/><stop offset="1" stop-color="${C.orange}"/>
+  </linearGradient>
+  <radialGradient id="gBall" cx="0.35" cy="0.3" r="0.8">
+    <stop offset="0" stop-color="#ffd27a"/><stop offset=".45" stop-color="${C.orangeL}"/><stop offset="1" stop-color="${C.orange}"/>
+  </radialGradient>
+  <radialGradient id="gHalo">
+    <stop offset="0" stop-color="${C.cyan}" stop-opacity=".55"/>
+    <stop offset=".45" stop-color="${C.blue}" stop-opacity=".18"/>
+    <stop offset="1" stop-color="${C.blueDark}" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="gShine" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+    <stop offset=".5" stop-color="#fff" stop-opacity=".85"/>
+    <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </linearGradient>
+  <filter id="fGlowOrange" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="9" result="b"/>
+    <feColorMatrix in="b" type="matrix" values="1 0 0 0 1  0 .43 0 0 .3  0 0 0 0 0  0 0 0 .75 0" result="g"/>
+    <feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="fGlowCyan" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="b"/>
+    <feColorMatrix in="b" type="matrix" values="0 0 0 0 0  0 0 0 0 .7  0 0 0 0 .85  0 0 0 .55 0" result="g"/>
+    <feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <clipPath id="cLetters"><rect x="-200" y="-200" width="1600" height="1082"/></clipPath>
+`;
+
+const [FIG, BALL, ...LETTERS] = PARTS;
+const STAR_D = LETTERS[6].holes[0];               // l'étoile découpée dans le « a »
+const FIG_C = [541, 330];                          // centre visuel de la silhouette
+const FEET = [575, 594];
+const BALL_C = [BALL.bbox[0] + BALL.bbox[2] / 2, BALL.bbox[1] + BALL.bbox[3] / 2];
+
+/* ---------- Calques ---------- */
+// Halo lumineux derrière la silhouette
+const halo = T(el('circle', { cx: FIG_C[0], cy: FIG_C[1], r: 470, fill: 'url(#gHalo)' }), FIG_C, { o: 0 });
+
+// Point d'origine + anneaux d'onde de choc aux couleurs de la charte
+const dot = T(el('circle', { cx: FIG_C[0], cy: FIG_C[1], r: 0, fill: C.cyan }), FIG_C, { rad: 0 });
+dot.custom = s => dot.node.setAttribute('r', Math.max(0, s.rad));
+const ringsG = el('g', { fill: 'none' });
+const rings = BRAND.slice().reverse().map((col, i) => {
+  const tg = T(el('circle', { cx: FIG_C[0], cy: FIG_C[1], r: 0, stroke: col }, ringsG), FIG_C, { rad: 0, w: 0, o: 0 });
+  tg.custom = s => { tg.node.setAttribute('r', Math.max(0, s.rad)); tg.node.setAttribute('stroke-width', Math.max(0, s.w)); tg.node.setAttribute('opacity', Math.max(0, s.o)); };
+  return tg;
+});
+
+// Confettis géométriques (éclat motion design)
+const confG = el('g');
+const confetti = [];
+for (let i = 0; i < 16; i++) {
+  const col = BRAND[(i * 5) % BRAND.length];
+  const kind = i % 4;
+  let n;
+  if (kind === 0) n = el('circle', { r: 11, fill: col }, confG);
+  else if (kind === 1) n = el('path', { d: 'M0,-14 L12,9 L-12,9Z', fill: col }, confG);
+  else if (kind === 2) n = el('rect', { x: -16, y: -5, width: 32, height: 10, rx: 5, fill: col }, confG);
+  else n = el('path', { d: 'M-12,0 H12 M0,-12 V12', stroke: col, 'stroke-width': 6, 'stroke-linecap': 'round', fill: 'none' }, confG);
+  const ang = (i / 16) * Math.PI * 2 + (i % 2 ? .12 : -.08);
+  const dist = 380 + (i * 47) % 170;
+  const tg = T(n, [0, 0], { d: 0, rot: 0, sc: 0 });
+  tg.custom = s => n.setAttribute('transform',
+    `translate(${FIG_C[0] + Math.cos(ang) * s.d} ${FIG_C[1] + Math.sin(ang) * s.d}) rotate(${s.rot}) scale(${Math.max(0, s.sc)})`);
+  confetti.push({ tg, i });
+}
+
+// Silhouette : contour dessiné puis remplissage
+const figStroke = el('path', { d: FIG.d, fill: 'none', stroke: C.cyan, 'stroke-width': 5, 'stroke-linejoin': 'round' });
+const FIG_LEN = figStroke.getTotalLength();
+figStroke.setAttribute('stroke-dasharray', FIG_LEN);
+const figStrokeT = T(figStroke, [0, 0], { dash: FIG_LEN, o: 1 });
+figStrokeT.custom = s => { figStroke.setAttribute('stroke-dashoffset', s.dash); figStroke.setAttribute('opacity', Math.max(0, s.o)); };
+
+const figG = el('g', { filter: 'url(#fGlowCyan)' });
+el('path', { id: 'pFig', d: FIG.d, fill: 'url(#gFig)' }, figG);
+const fig = T(figG, FEET, { o: 0 });
+
+// Traînée + ballon
+const trailG = el('g');
+const trail = [0, 1, 2, 3, 4, 5].map(k => el('circle', { r: 26 - k * 3, fill: C.orangeL, opacity: 0 }, trailG));
+const impact = T(el('circle', { cx: BALL_C[0], cy: BALL_C[1], fill: 'none', stroke: C.orangeL }), BALL_C, { rad: 0, w: 0, o: 0 });
+impact.custom = s => { impact.node.setAttribute('r', Math.max(0, s.rad)); impact.node.setAttribute('stroke-width', Math.max(0, s.w)); impact.node.setAttribute('opacity', Math.max(0, s.o)); };
+const ballG = el('g', { filter: 'url(#fGlowOrange)' });
+el('path', { id: 'pBall', d: BALL.d, fill: 'url(#gBall)' }, ballG);
+const ball = T(ballG, BALL_C, { o: 0, u: 0 });
+
+// Lettres « Educ » (blanc) + « Stars » (orange néon, comme sur le site)
+const lettersClip = el('g', { 'clip-path': 'url(#cLetters)' });
+const educG = el('g', {}, lettersClip);
+const starsG = el('g', { filter: 'url(#fGlowOrange)' }, lettersClip);
+const letters = LETTERS.map((p, i) => {
+  const g = el('g', {}, i < 4 ? educG : starsG);
+  el('path', { id: 'pL' + i, d: pathD(p), 'fill-rule': 'evenodd', fill: i < 4 ? '#ffffff' : 'url(#gOrange)' }, g);
+  return T(g, [p.bbox[0], p.bbox[1] + p.bbox[3]], { y: 300 });
+});
+
+// Étoile du « a »
+const starG = el('g');
+el('path', { id: 'pStar', d: STAR_D, fill: '#ffffff', filter: 'url(#fGlowCyan)' }, starG);
+const sb = starG.getBBox();
+const STAR_C = [sb.x + sb.width / 2, sb.y + sb.height / 2];
+const star = T(starG, STAR_C, { sx: 0, sy: 0 });
+
+// Étincelles autour de l'étoile
+const sparksG = el('g', { stroke: '#fff', 'stroke-width': 5, 'stroke-linecap': 'round' });
+const sparks = [];
+for (let i = 0; i < 10; i++) {
+  const ang = (i / 10) * Math.PI * 2 - Math.PI / 2;
+  const n = el('line', { stroke: i % 2 ? C.orangeL : '#ffffff' }, sparksG);
+  const tg = T(n, [0, 0], { d: 30, l: 0 });
+  const k = i % 2 ? .7 : 1;
+  tg.custom = s => {
+    const d1 = s.d * k, d2 = (s.d + s.l) * k;
+    n.setAttribute('x1', STAR_C[0] + Math.cos(ang) * d1); n.setAttribute('y1', STAR_C[1] + Math.sin(ang) * d1);
+    n.setAttribute('x2', STAR_C[0] + Math.cos(ang) * d2); n.setAttribute('y2', STAR_C[1] + Math.sin(ang) * d2);
+    n.setAttribute('opacity', s.l > .5 ? 1 : 0);
+  };
+  sparks.push(tg);
+}
+
+// Reflet lumineux (masqué par la forme du logo)
+const mask = el('mask', { id: 'mLogo', maskUnits: 'userSpaceOnUse', x: -200, y: -200, width: 1600, height: 1400 }, defs);
+['pFig', 'pBall', ...LETTERS.map((_, i) => 'pL' + i)].forEach(id => el('use', { href: '#' + id, fill: '#fff' }, mask));
+const shineHost = el('g', { mask: 'url(#mLogo)', style: 'mix-blend-mode:overlay' });
+const shineRect = el('rect', { x: -130, y: -400, width: 230, height: 1700, fill: 'url(#gShine)' }, shineHost);
+const shine = T(shineRect, [0, 0], { sx0: -600 });
+shine.custom = s => shineRect.setAttribute('transform', `translate(${s.sx0} 0) rotate(18 0 450)`);
+
+// Slogan
+const tagline = el('text', {
+  x: 571, y: 975, 'text-anchor': 'middle', fill: '#e6f7ff',
+  style: "font-family:'Poppins',sans-serif;font-weight:600;font-size:44px"
+});
+tagline.innerHTML = `<tspan fill="${C.orangeL}">★</tspan>  FAIS BRILLER TON COLLÈGE !  <tspan fill="${C.orangeL}">★</tspan>`;
+const tag = T(tagline, [571, 975], { o: 0, ls: 40 });
+tag.custom = s => {
+  tagline.setAttribute('opacity', Math.max(0, Math.min(1, s.o)));
+  tagline.setAttribute('letter-spacing', s.ls);
+  tagline.setAttribute('transform', `translate(0 ${s.y})`);
+};
+
+/* ---------- Timeline (secondes) ---------- */
+// 1. Point d'origine puis onde de choc
+key(dot, 'rad', [[0, 0], [.25, 26, E.outBack], [.42, 0, E.inQuad]]);
+rings.forEach((r, i) => {
+  const s = .36 + i * .065;
+  key(r, 'rad', [[s, 0], [s + 1.15, 560 + i * 45, E.outExpo]]);
+  key(r, 'w', [[s, 70 - i * 6], [s + 1.15, 0, E.outCubic]]);
+  key(r, 'o', [[s - .01, 0], [s, 1], [s + .7, .9], [s + 1.15, 0]]);
+});
+// 2. Tracé du contour de la silhouette
+key(figStrokeT, 'dash', [[.45, FIG_LEN], [1.35, 0, E.inOutCubic]]);
+key(figStrokeT, 'o', [[1.25, 1], [1.6, 0]]);
+// 3. Remplissage avec squash & stretch (le saut)
+key(fig, 'o', [[1.12, 0], [1.25, 1]]);
+key(fig, 'sy', [[1.12, .55], [1.38, 1.13, E.outCubic], [1.75, 1, E.outBack]]);
+key(fig, 'sx', [[1.12, 1.3], [1.38, .92, E.outCubic], [1.75, 1, E.outBack]]);
+key(fig, 'y', [[1.12, 40], [1.38, -22, E.outCubic], [1.75, 0, E.outBack]]);
+key(fig, 'r', [[2.02, 0], [2.1, -2.5, E.outQuad], [2.6, 0, E.outElastic]]); // réaction à l'impact du ballon
+key(halo, 'o', [[1.15, 0], [1.9, .9, E.outCubic]]);
+key(halo, 'sx', [[1.15, .6], [1.9, 1, E.outCubic]]);
+key(halo, 'sy', [[1.15, .6], [1.9, 1, E.outCubic]]);
+// 4. Confettis
+confetti.forEach(({ tg, i }) => {
+  const s = 1.22 + (i % 4) * .03;
+  key(tg, 'd', [[s, 40], [s + 1.1, 380 + (i * 47) % 170, E.outExpo]]);
+  key(tg, 'rot', [[s, 0], [s + 1.2, (i % 2 ? 1 : -1) * 260, E.outCubic]]);
+  key(tg, 'sc', [[s, 0], [s + .25, 1.2, E.outBack], [s + .8, 1], [s + 1.25, 0, E.inQuad]]);
+});
+// 5. Le ballon arrive en arc et se pose dans la main
+key(ball, 'o', [[1.34, 0], [1.36, 1]]);
+key(ball, 'u', [[1.35, 0], [2.02, 1, E.inOutSine]]);
+key(ball, 'r', [[1.35, -620], [2.02, 0, E.outCubic]]);
+key(ball, 'sx', [[2.02, 1], [2.07, 1.3, E.outQuad], [2.45, 1, E.outElastic]]);
+key(ball, 'sy', [[2.02, 1], [2.07, .72, E.outQuad], [2.45, 1, E.outElastic]]);
+key(impact, 'rad', [[2.02, 28], [2.55, 110, E.outExpo]]);
+key(impact, 'w', [[2.02, 14], [2.55, 0, E.outCubic]]);
+key(impact, 'o', [[2.01, 0], [2.02, 1], [2.55, 0]]);
+// 6. Lettres : révélation par masque, effet rebond
+letters.forEach((l, i) => {
+  const s = 1.95 + i * .065 + (i >= 4 ? .08 : 0);
+  key(l, 'y', [[s, 300], [s + .7, 0, E.outBack]]);
+  key(l, 'r', [[s, -14], [s + .75, 0, E.outBack]]);
+});
+// 7. L'étoile s'allume + étincelles
+key(star, 'sx', [[2.85, 0], [3.2, 1.45, E.outBack], [3.45, 1, E.inOutCubic]]);
+key(star, 'sy', [[2.85, 0], [3.2, 1.45, E.outBack], [3.45, 1, E.inOutCubic]]);
+key(star, 'r', [[2.85, -260], [3.45, 0, E.outCubic]]);
+sparks.forEach((sp, i) => {
+  const s = 3.1 + (i % 2) * .05;
+  key(sp, 'd', [[s, 34], [s + .55, 130, E.outExpo]]);
+  key(sp, 'l', [[s, 0], [s + .12, 42, E.outQuad], [s + .55, 0, E.inQuad]]);
+});
+// 8. Reflet lumineux + slogan
+key(shine, 'sx0', [[3.4, -600], [4.3, 1500, E.inOutCubic]]);
+key(tag, 'o', [[3.65, 0], [4.35, 1, E.outCubic]]);
+key(tag, 'ls', [[3.65, 40], [4.7, 6, E.outCubic]]);
+key(tag, 'y', [[3.65, 24], [4.4, 0, E.outCubic]]);
+
+const INTRO_END = 4.7;
+const LOOP_AT = 9.5;
+
+// Courbe de Bézier quadratique pour la trajectoire du ballon
+const B0 = [1330, 640], B1 = [1080, -330], B2 = BALL_C;
+const bez = u => [
+  (1 - u) * (1 - u) * B0[0] + 2 * (1 - u) * u * B1[0] + u * u * B2[0],
+  (1 - u) * (1 - u) * B0[1] + 2 * (1 - u) * u * B1[1] + u * u * B2[1],
+];
+
+/* ---------- Rendu d'une frame ---------- */
+function render(t) {
+  targets.forEach(tg => Object.assign(tg.s, tg.base));
+  tracks.forEach(tr => { tr.target.s[tr.prop] = valueAt(tr.kfs, t); });
+
+  // Position du ballon sur sa trajectoire
+  const u = ball.s.u, p = bez(u);
+  ball.s.x = p[0] - BALL_C[0]; ball.s.y = p[1] - BALL_C[1];
+  trail.forEach((c, k) => {
+    const uk = u - (k + 1) * .045, q = bez(Math.max(0, uk));
+    c.setAttribute('cx', q[0]); c.setAttribute('cy', q[1]);
+    c.setAttribute('opacity', (u > .02 && u < .999 && uk > 0) ? (.42 - k * .065) : 0);
+  });
+
+  // Vie après l'intro : flottement, scintillement, reflet périodique
+  if (t > INTRO_END - .3) {
+    const it = t - (INTRO_END - .3), k = Math.min(1, it / 1.2);
+    fig.s.y += Math.sin(it * 2.1) * 7 * k;
+    ball.s.y += Math.sin(it * 2.1 - .7) * 11 * k;
+    ball.s.r += Math.sin(it * 1.3) * 10 * k;
+    // scintillement : l'échelle reste ≥ 1 pour toujours couvrir la découpe du « a »
+    const tw = 1 + (.5 + .5 * Math.sin(it * 4.2 - Math.PI / 2)) * .12 * k;
+    star.s.sx *= tw; star.s.sy *= tw;
+    halo.s.o *= 1 - .25 * k + Math.sin(it * 2.1) * .12 * k;
+    const cyc = (it + 1.2) % 5.5;
+    if (it > 2 && cyc < 1) shine.s.sx0 = -600 + 2100 * E.inOutCubic(cyc);
+  }
+  targets.forEach(applyTarget);
+}
+
+/* ---------- Ciel étoilé + étoiles montantes (DA du site) ---------- */
+const sky = document.getElementById('sky'), ctx = sky.getContext('2d');
+let W, H, DPR;
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const stars = Array.from({ length: 170 }, () => ({ x: rnd(), y: rnd(), r: rnd() * 1.4 + .3, p: rnd() * 6.28, s: rnd() * 1.5 + .5 }));
+const risers = Array.from({ length: 26 }, (_, i) => ({ x: rnd(), y: rnd(), v: rnd() * .025 + .012, r: rnd() * 2.2 + 1, c: i % 3 === 0 ? C.orangeL : (i % 3 === 1 ? C.cyan : '#ffffff'), p: rnd() * 6.28 }));
+function resize() {
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = sky.width = innerWidth * DPR; H = sky.height = innerHeight * DPR;
+}
+addEventListener('resize', resize); resize();
+function drawStar4(x, y, r) {
+  ctx.beginPath();
+  ctx.moveTo(x, y - r * 2.4); ctx.quadraticCurveTo(x, y, x + r * 2.4, y);
+  ctx.quadraticCurveTo(x, y, x, y + r * 2.4); ctx.quadraticCurveTo(x, y, x - r * 2.4, y);
+  ctx.quadraticCurveTo(x, y, x, y - r * 2.4); ctx.fill();
+}
+function drawSky(t) {
+  ctx.clearRect(0, 0, W, H);
+  const intro = Math.min(1, t / 1.5);
+  for (const s of stars) {
+    ctx.globalAlpha = (.25 + .55 * (.5 + .5 * Math.sin(t * s.s + s.p))) * intro;
+    ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.arc(s.x * W, s.y * H, s.r * DPR, 0, 6.28); ctx.fill();
+  }
+  for (const r of risers) {
+    const y = ((r.y - t * r.v) % 1 + 1) % 1;
+    const x = r.x + Math.sin(t * .6 + r.p) * .01;
+    ctx.globalAlpha = Math.min(1, y * 3) * Math.min(1, (1 - y) * 4) * .75 * intro;
+    ctx.fillStyle = r.c;
+    drawStar4(x * W, y * H, r.r * DPR);
+  }
+  ctx.globalAlpha = 1;
+}
+
+/* ---------- Lecture ---------- */
+const params = new URLSearchParams(location.search);
+let loop = params.has('loop');
+let start = performance.now();
+const fixed = params.has('t') ? parseFloat(params.get('t')) : null;
+if (params.has('clean')) document.body.classList.add('clean');
+if (params.get('bg') === 'bleu') document.body.classList.add('bg-bleu');
+
+window.setTime = function(t) { render(t); drawSky(t); };
+
+function frame(now) {
+  if (window._manualRender) return;
+  let t = (now - start) / 1000;
+  if (loop && t > LOOP_AT) { start = now; t = 0; }
+  render(t); drawSky(t);
+  requestAnimationFrame(frame);
+}
+if (fixed !== null) { window._manualRender = true; render(fixed); drawSky(fixed); }
+else requestAnimationFrame(frame);
+
+const replay = () => { start = performance.now(); };
+document.getElementById('btnReplay').onclick = replay;
+const btnLoop = document.getElementById('btnLoop');
+btnLoop.classList.toggle('on', loop);
+btnLoop.onclick = () => { loop = !loop; btnLoop.classList.toggle('on', loop); };
+const btnBg = document.getElementById('btnBg');
+const syncBg = () => btnBg.textContent = 'Fond : ' + (document.body.classList.contains('bg-bleu') ? 'Bleu' : 'Nuit');
+btnBg.onclick = () => { document.body.classList.toggle('bg-bleu'); syncBg(); }; syncBg();
+document.getElementById('btnClean').onclick = () => document.body.classList.add('clean');
+addEventListener('keydown', e => {
+  if (e.code === 'Space') { e.preventDefault(); replay(); }
+  if (e.key === 'h' || e.key === 'H') document.body.classList.toggle('clean');
+});
+</script>
+</body>
+</html>

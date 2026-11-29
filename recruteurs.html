@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espace Recruteurs, Sponsors & Tarifs des Stands | EDUCSTARS Bénin</title>
+  <meta name="description" content="Accédez à la plateforme professionnelle de détection EDUCSTARS, découvrez nos packs sponsors officiels et réservez vos stands pour toute la compétition 2026.">
+  <link rel="icon" type="image/png" href="images/Logo.png">
+
+  <!-- Google Fonts : Poppins & Luckiest Guy -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+  <!-- Ambient Light Orbs -->
+  <div class="ambient-glow ambient-glow-1"></div>
+  <div class="ambient-glow ambient-glow-2"></div>
+  <div class="brand-watermark-bg"></div>
+
+  <!-- Header Navigation -->
+  <header class="site-header">
+    <div class="container">
+      <div class="nav-wrapper">
+        <a href="index.html" class="brand-logo">
+          <img src="images/Logo.png" alt="Logo EDUCSTARS" width="46" height="46">
+          <div class="brand-name brand-font">
+            EDUC<span class="star">STARS</span>
+          </div>
+        </a>
+
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">Accueil</a></li>
+          <li><a href="poles.html" class="nav-link">Les 3 Pôles</a></li>
+          <li><a href="talents.html" class="nav-link">Hub Talents</a></li>
+          <li><a href="classements.html" class="nav-link">Classements</a></li>
+          <li><a href="equipe.html" class="nav-link">L'Équipe</a></li>
+          <li><a href="recruteurs.html" class="nav-link active">Recruteurs & Stands</a></li>
+          <li><a href="inscription.html" class="nav-link">Inscription</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <div class="social-links" style="margin-right: 0.5rem;">
+            <a href="https://facebook.com/EducStars" target="_blank" class="social-icon-btn" title="Facebook" aria-label="Facebook">f</a>
+            <a href="https://instagram.com/EducStars" target="_blank" class="social-icon-btn" title="Instagram" aria-label="Instagram">📸</a>
+            <a href="https://linkedin.com/company/educstars" target="_blank" class="social-icon-btn" title="LinkedIn" aria-label="LinkedIn">in</a>
+          </div>
+          <a href="talents.html" class="btn btn-primary btn-sm">
+            <span>Explorer Talents</span> 🔍
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="container">
+      <span class="page-subtitle">Passerelle Professionnelle & Partenaires</span>
+      <h1 class="page-title">Espace Recruteurs, Sponsors & Partenaires</h1>
+      <p class="page-desc">
+        Clubs sportifs, structures eSport, recruteurs artistiques et entreprises citoyennes : investissez dans la jeunesse et révélez les futurs champions du Bénin.
+      </p>
+    </div>
+  </section>
+
+  <!-- Recruiter Advantages Section -->
+  <section class="section" style="padding-top: 0.5rem;">
+    <div class="container">
+      <!-- Main Recruiter Card -->
+      <div class="recruiter-banner" style="margin-bottom: 3.5rem;">
+        <div class="recruiter-banner-content">
+          <span class="badge badge-glow" style="margin-bottom: 1rem;">🤝 Accréditation Scout & Partenaires EDUCSTARS</span>
+          <h2>Accès Privilégié aux Détections Officielles</h2>
+          <p>
+            Obtenez un accès exclusif aux fiches complètes des 900+ participants, rapports scouts, vidéos brutes et coordonnées directes des encadreurs agréés.
+          </p>
+          <div class="recruiter-contacts">
+            <a href="tel:+2290149034842" class="contact-pill">
+              📞 +229 01 49 03 48 42
+            </a>
+            <a href="tel:+2290151465868" class="contact-pill">
+              📞 +229 01 51 46 58 68
+            </a>
+            <a href="inscription.html" class="btn btn-orange btn-sm">
+              Demander une Accréditation Scout ➔
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sponsor Packs (Section 18 du Dossier Officiel) -->
+      <div style="margin-bottom: 4.5rem;">
+        <div class="section-header">
+          <span class="section-subtitle">Packs Partenaires 2026</span>
+          <h2 class="section-title">Grille Officielle des Sponsors</h2>
+          <p class="section-desc">
+            Associez votre marque au plus grand projet de valorisation des talents scolaires du Bénin.
+          </p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;" id="sponsor-packs-container">
+          <!-- Injected via app.js -->
+        </div>
+      </div>
+
+      <!-- Tarifs des Stands Section (Section 12 du Dossier) -->
+      <div id="stands" style="margin-bottom: 4.5rem;">
+        <div class="section-header">
+          <span class="section-subtitle">Village de la Compétition</span>
+          <h2 class="section-title">Tarifs des Stands d'Exposition</h2>
+          <p class="section-desc">
+            Exposez vos produits et services lors de toutes les phases de la compétition. <strong>Les stands sont valables pour toute la durée de l'événement.</strong>
+          </p>
+        </div>
+
+        <div class="stands-grid" id="stands-pricing-container">
+          <!-- Injected via app.js -->
+        </div>
+      </div>
+
+      <!-- Key Benefits Grid -->
+      <div class="section-header">
+        <span class="section-subtitle">Nos Engagements</span>
+        <h2 class="section-title">Pourquoi s'Engager avec EDUCSTARS ?</h2>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-bottom: 4rem;">
+        <div class="glass-panel">
+          <div style="font-size: 2.2rem; margin-bottom: 0.75rem;">🛡️</div>
+          <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem; color: var(--text-white);">Données 100% Vérifiées</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted);">
+            Âges certifiés par cartes scolaires, cursus suivi, et statistiques réelles collectées lors de rencontres officielles encadrées.
+          </p>
+        </div>
+
+        <div class="glass-panel">
+          <div style="font-size: 2.2rem; margin-bottom: 0.75rem;">📈</div>
+          <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem; color: var(--text-white);">Radars d'Aptitudes Précis</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted);">
+            Évaluation multidimensionnelle standardisée (physique, technique, tactique, mental) pour une comparaison transparente.
+          </p>
+        </div>
+
+        <div class="glass-panel">
+          <div style="font-size: 2.2rem; margin-bottom: 0.75rem;">🤝</div>
+          <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem; color: var(--text-white);">Mise en Relation Encadrée</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted);">
+            Organisation fluide de détections et d'entretiens dans le respect strict des droits et de la scolarité des élèves.
+          </p>
+        </div>
+      </div>
+
+      <!-- Scout Testimonials -->
+      <div class="section-header">
+        <span class="section-subtitle">Retours d'Expérience</span>
+        <h2 class="section-title">Ce que disent les Recruteurs & Partenaires</h2>
+      </div>
+
+      <div class="testimonials-grid" id="testimonials-container">
+        <!-- Injected via app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-logo">
+            <img src="images/Logo.png" alt="EDUCSTARS Logo" width="42" height="42">
+            <span class="brand-name brand-font">EDUC<span class="star">STARS</span></span>
+          </a>
+          <p>
+            Plateforme et compétition annuelle inter-collèges pour l'émulation et la détection des jeunes talents scolaires au Bénin.
+          </p>
+          <div class="social-links" style="margin-top: 1.25rem;">
+            <a href="https://facebook.com/EducStars" target="_blank" class="social-icon-btn" title="Facebook" aria-label="Facebook">f</a>
+            <a href="https://instagram.com/EducStars" target="_blank" class="social-icon-btn" title="Instagram" aria-label="Instagram">📸</a>
+            <a href="https://linkedin.com/company/educstars" target="_blank" class="social-icon-btn" title="LinkedIn" aria-label="LinkedIn">in</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Pages</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="poles.html">Les 4 Pôles</a></li>
+            <li><a href="talents.html">Hub des Talents</a></li>
+            <li><a href="classements.html">Classements</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Partenariats</h4>
+          <ul class="footer-links">
+            <li><a href="recruteurs.html">Espace Recruteurs</a></li>
+            <li><a href="recruteurs.html#stands">Tarifs des Stands</a></li>
+            <li><a href="inscription.html">Inscrire un Collège</a></li>
+            <li><a href="inscription.html">Signaler un Talent</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact Direct</h4>
+          <ul class="footer-links">
+            <li>📞 +229 01 49 03 48 42</li>
+            <li>📞 +229 01 51 46 58 68</li>
+            <li>📍 Cotonou, Bénin</li>
+            <li>✉️ contact@educstars-benin.com</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 <strong>EDUCSTARS Bénin</strong>. Tous droits réservés.</p>
+        <p style="color: var(--color-cyan);">Révéler le potentiel de chaque jeune ⭐</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom App Bar -->
+  <nav class="mobile-app-bar" aria-label="Menu Application Mobile">
+    <div class="mobile-app-bar-inner">
+      <a href="index.html" class="app-tab-item">
+        <span class="app-tab-icon">🏠</span>
+        <span class="app-tab-label">Accueil</span>
+      </a>
+      <a href="poles.html" class="app-tab-item">
+        <span class="app-tab-icon">⚽</span>
+        <span class="app-tab-label">Pôles</span>
+      </a>
+      <a href="talents.html" class="app-tab-item">
+        <span class="app-tab-icon">⭐</span>
+        <span class="app-tab-label">Talents</span>
+      </a>
+      <a href="classements.html" class="app-tab-item">
+        <span class="app-tab-icon">🏆</span>
+        <span class="app-tab-label">Classements</span>
+      </a>
+      <a href="equipe.html" class="app-tab-item">
+        <span class="app-tab-icon">👥</span>
+        <span class="app-tab-label">Équipe</span>
+      </a>
+      <a href="inscription.html" class="app-tab-item">
+        <span class="app-tab-icon">📝</span>
+        <span class="app-tab-label">Inscription</span>
+      </a>
+    </div>
+  </nav>
+
+  <script src="js/data.js?v=2.0"></script>
+  <script src="js/app.js?v=2.0"></script>
+</body>
+</html>

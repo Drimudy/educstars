@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Classements & Matchs en Direct | EDUCSTARS Bénin</title>
+  <meta name="description" content="Suivez les classements généraux des collèges béninois et le calendrier des grandes finales Football, eSport et Battles Danse.">
+  <link rel="icon" type="image/png" href="images/Logo.png">
+
+  <!-- Google Fonts : Poppins & Luckiest Guy -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.json">
+
+</head>
+<body>
+
+  <!-- Ambient Light Orbs -->
+  <div class="ambient-glow ambient-glow-1"></div>
+  <div class="ambient-glow ambient-glow-2"></div>
+  <div class="brand-watermark-bg"></div>
+
+  <!-- Header Navigation -->
+  <header class="site-header">
+    <div class="container">
+      <div class="nav-wrapper">
+        <a href="index.html" class="brand-logo">
+          <img src="images/Logo.png" alt="Logo EDUCSTARS" width="44" height="44">
+          <div class="brand-name brand-font">
+            EDUC<span class="star">STARS</span>
+          </div>
+        </a>
+
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">Accueil</a></li>
+          <li><a href="poles.html" class="nav-link">Les 3 Pôles</a></li>
+          <li><a href="talents.html" class="nav-link">Hub Talents</a></li>
+          <li><a href="classements.html" class="nav-link active">Classements</a></li>
+          <li><a href="equipe.html" class="nav-link">L'Équipe</a></li>
+          <li><a href="blog.html" class="nav-link">Blog & Actus</a></li>
+          <li><a href="inscription.html" class="nav-link">Inscription</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <a href="talents.html" class="btn btn-primary btn-sm">
+            <span>Explorer Talents</span> 🔍
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="container">
+      <span class="page-subtitle">Émulation Scolaire Nationale</span>
+      <h1 class="page-title">Classements des Collèges & Rencontres</h1>
+      <p class="page-desc">
+        Suivez la course au titre des meilleurs établissements béninois et le calendrier des grandes confrontations inter-collèges.
+      </p>
+    </div>
+  </section>
+
+  <!-- Standings & Fixtures Section -->
+  <section class="section" style="padding-top: 0.5rem;">
+    <div class="container">
+
+      <!-- 1. CLASSEMENT NATIONAL DES TALENTS (INDICE NATIONAL INTS) -->
+      <div class="glass-panel" style="margin-bottom: 2.5rem;">
+        <div class="panel-title" style="flex-wrap: wrap; gap: 1rem;">
+          <div>
+            <span style="font-weight: 800; font-size: 1.3rem; color: var(--text-white);">⭐ Classement National des Talents — Indice INTS 2026</span>
+            <div style="font-size: 0.85rem; color: var(--color-cyan); margin-top: 0.25rem;">
+              Évaluation sur 100 points • 6 dimensions : Athlétique (15%), Technique (25%), Mental (20%), Cognitif (20%), Performance (20%)
+            </div>
+          </div>
+          <span class="badge badge-glow">Officiel EDUCSTARS</span>
+        </div>
+
+        <div style="overflow-x: auto;">
+          <table class="standings-table ints-national-table">
+            <thead>
+              <tr>
+                <th style="width: 70px;">Rang</th>
+                <th>Profil du Talent</th>
+                <th>Collège & Ville</th>
+                <th>Score INTS /100</th>
+                <th>Aperçu 4 Piliers</th>
+                <th style="text-align: right;">Fiche Complète</th>
+              </tr>
+            </thead>
+            <tbody id="ints-standings-table-body">
+              <!-- Injected via app.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 2. CLASSEMENT DES COLLÈGES & MATCHS -->
+      <div class="leaderboard-grid">
+        <!-- Standings -->
+        <div class="glass-panel">
+          <div class="panel-title">
+            <span style="font-weight: 700; color: var(--text-white);">🏆 Classement Général des Collèges 2026</span>
+            <span class="badge badge-glow">Points Cumulés</span>
+          </div>
+
+          <div style="overflow-x: auto;">
+            <table class="standings-table">
+              <thead>
+                <tr>
+                  <th style="width: 50px;">Rang</th>
+                  <th>Établissement Scolaire</th>
+                  <th>Total Points</th>
+                </tr>
+              </thead>
+              <tbody id="standings-table-body">
+                <!-- Injected via app.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Fixtures / Matches -->
+        <div class="glass-panel">
+          <div class="panel-title">
+            <span style="font-weight: 700; color: var(--text-white);">🔥 Matchs & Battles Clés</span>
+            <span style="font-size: 0.85rem; color: var(--color-cyan);">Phase Finale</span>
+          </div>
+
+          <div id="fixtures-container">
+            <!-- Injected via app.js -->
+          </div>
+
+          <div style="margin-top: 1.5rem; background: rgba(0,180,216,0.06); border: 1px solid var(--border-glass-cyan); padding: 1rem; border-radius: var(--radius-md);">
+            <div style="font-weight: 700; font-size: 0.9rem; color: var(--text-white); margin-bottom: 0.25rem;">🎟️ Assister aux Finales</div>
+            <p style="font-size: 0.82rem; color: var(--text-muted);">
+              Les finales inter-collèges sont ouvertes au public et retransmises en direct sur les réseaux officiels EDUCSTARS.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-logo">
+            <img src="images/Logo.png" alt="EDUCSTARS Logo" width="42" height="42">
+            <span class="brand-name brand-font">EDUC<span class="star">STARS</span></span>
+          </a>
+          <p>
+            Plateforme et compétition annuelle inter-collèges pour l'émulation et la détection des jeunes talents scolaires au Bénin.
+          </p>
+          <div class="social-links" style="margin-top: 1.25rem;">
+            <a href="https://facebook.com/EducStars" target="_blank" class="social-icon-btn" title="Facebook" aria-label="Facebook">f</a>
+            <a href="https://instagram.com/EducStars" target="_blank" class="social-icon-btn" title="Instagram" aria-label="Instagram">📸</a>
+            <a href="https://linkedin.com/company/educstars" target="_blank" class="social-icon-btn" title="LinkedIn" aria-label="LinkedIn">in</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Pages</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="poles.html">Les 3 Pôles</a></li>
+            <li><a href="talents.html">Hub des Talents</a></li>
+            <li><a href="equipe.html">L'Équipe</a></li>
+            <li><a href="classements.html">Classements</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Ressources</h4>
+          <ul class="footer-links">
+            <li><a href="blog.html">Blog & Actualités</a></li>
+            <li><a href="inscription.html">Inscrire un Collège</a></li>
+            <li><a href="inscription.html">Signaler un Talent</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact Direct</h4>
+          <ul class="footer-links">
+            <li>📞 +229 01 49 03 48 42</li>
+            <li>📞 +229 01 51 46 58 68</li>
+            <li>📍 Cotonou, Bénin</li>
+            <li>✉️ contact@educstars-benin.com</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 <strong>EDUCSTARS Bénin</strong>. Tous droits réservés.</p>
+        <p style="color: var(--color-cyan);">Révéler le potentiel de chaque jeune ⭐</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom App Bar -->
+  <nav class="mobile-app-bar" aria-label="Menu Application Mobile">
+    <div class="mobile-app-bar-inner">
+      <a href="index.html" class="app-tab-item">
+        <span class="app-tab-icon">🏠</span>
+        <span class="app-tab-label">Accueil</span>
+      </a>
+      <a href="poles.html" class="app-tab-item">
+        <span class="app-tab-icon">⚽</span>
+        <span class="app-tab-label">Pôles</span>
+      </a>
+      <a href="talents.html" class="app-tab-item">
+        <span class="app-tab-icon">⭐</span>
+        <span class="app-tab-label">Talents</span>
+      </a>
+      <a href="classements.html" class="app-tab-item active">
+        <span class="app-tab-icon">🏆</span>
+        <span class="app-tab-label">Classements</span>
+      </a>
+      <a href="equipe.html" class="app-tab-item">
+        <span class="app-tab-icon">👥</span>
+        <span class="app-tab-label">Équipe</span>
+      </a>
+      <a href="inscription.html" class="app-tab-item">
+        <span class="app-tab-icon">📝</span>
+        <span class="app-tab-label">Inscription</span>
+      </a>
+    </div>
+  </nav>
+
+  <script src="js/data.js?v=2.0"></script>
+  <script src="js/app.js?v=2.0"></script>
+</body>
+</html>
