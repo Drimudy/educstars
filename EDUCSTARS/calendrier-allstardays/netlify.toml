@@ -1,0 +1,9 @@
+# Configuration Netlify pour le calendrier collaboratif EDUCSTARS
+[build]
+  publish = "."
+
+# Garantit que toute requête renvoie proprement vers l'application
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

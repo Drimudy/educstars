@@ -1,0 +1,2010 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administration & Back-Office | EDUCSTARS Bénin</title>
+  <meta name="description" content="Tableau de bord d'administration EDUCSTARS : gestion des talents, notation INTS, validation des inscriptions, suivi des collèges et statistiques.">
+  <link rel="icon" type="image/png" href="images/Logo.png">
+
+  <!-- Google Fonts : Poppins & Luckiest Guy -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    /* Glassmorphism & Cyber-Elite Aesthetics */
+    :root {
+      --admin-sidebar-w: 280px;
+      --admin-bg-glass: rgba(6, 20, 48, 0.75);
+      --admin-bg-card: rgba(8, 28, 68, 0.65);
+      --admin-border-subtle: rgba(255, 255, 255, 0.12);
+      --admin-border-glow: rgba(0, 180, 216, 0.45);
+    }
+
+    body.admin-body {
+      background: radial-gradient(circle at 15% 15%, rgba(2, 62, 138, 0.45) 0%, transparent 55%),
+                  radial-gradient(circle at 85% 20%, rgba(0, 180, 216, 0.28) 0%, transparent 50%),
+                  radial-gradient(circle at 80% 85%, rgba(255, 109, 0, 0.25) 0%, transparent 55%),
+                  radial-gradient(circle at 10% 90%, rgba(46, 159, 93, 0.2) 0%, transparent 50%),
+                  #030917;
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      font-family: var(--font-main);
+      overflow-x: hidden;
+    }
+
+    /* Layout Admin */
+    .admin-layout {
+      display: flex;
+      width: 100%;
+      min-height: 100vh;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Backdrop Blur Overlay for Mobile Drawer */
+    .admin-drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 8, 20, 0.75);
+      backdrop-filter: blur(8px);
+      z-index: 99;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .admin-drawer-backdrop.active {
+      display: block;
+      opacity: 1;
+    }
+
+    /* Sidebar Glassmorphism */
+    .admin-sidebar {
+      width: var(--admin-sidebar-w);
+      background: linear-gradient(180deg, rgba(6, 20, 46, 0.88) 0%, rgba(3, 12, 30, 0.94) 100%);
+      border-right: 1px solid var(--border-glass-light);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      box-shadow: 10px 0 40px rgba(0, 0, 0, 0.6), inset -1px 0 0 rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 100;
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .admin-sidebar-header {
+      padding: 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .admin-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      background: rgba(255, 109, 0, 0.18);
+      color: var(--color-orange);
+      border: 1px solid var(--border-glass-orange);
+      text-transform: uppercase;
+      letter-spacing: 0.75px;
+      box-shadow: 0 0 12px rgba(255, 109, 0, 0.25);
+    }
+
+    .admin-nav {
+      padding: 1.25rem 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .admin-nav-section {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--text-dim);
+      padding: 0.9rem 0.75rem 0.3rem 0.75rem;
+    }
+
+    .admin-nav-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.8rem 1rem;
+      border-radius: var(--radius-md);
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      border: 1px solid transparent;
+      background: transparent;
+    }
+
+    .admin-nav-link:hover {
+      color: var(--text-white);
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.12);
+      transform: translateX(3px);
+    }
+
+    .admin-nav-link.active {
+      color: #fff;
+      background: linear-gradient(135deg, rgba(0, 119, 182, 0.35) 0%, rgba(0, 180, 216, 0.2) 100%);
+      border-color: var(--border-glass-cyan);
+      box-shadow: 0 4px 20px rgba(0, 180, 216, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      font-weight: 700;
+    }
+
+    .admin-nav-link-content {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .admin-nav-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      background: var(--color-orange);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(255, 109, 0, 0.4);
+    }
+
+    .admin-sidebar-footer {
+      padding: 1.25rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(2, 10, 26, 0.6);
+    }
+
+    .admin-user-profile {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .admin-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: #fff;
+      font-size: 0.95rem;
+      box-shadow: 0 0 16px rgba(0, 180, 216, 0.5);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* Main Container */
+    .admin-main {
+      margin-left: var(--admin-sidebar-w);
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 5rem;
+      transition: var(--transition);
+    }
+
+    /* Topbar Glassmorphism */
+    .admin-topbar {
+      height: 74px;
+      background: rgba(5, 16, 38, 0.75);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid var(--border-glass);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .admin-topbar-search {
+      position: relative;
+      width: 320px;
+    }
+
+    .admin-topbar-search input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-full);
+      padding: 0.6rem 1rem 0.6rem 2.5rem;
+      color: #fff;
+      font-size: 0.88rem;
+      outline: none;
+      transition: var(--transition);
+      backdrop-filter: blur(10px);
+    }
+
+    .admin-topbar-search input:focus {
+      border-color: var(--color-cyan);
+      background: rgba(0, 180, 216, 0.1);
+      box-shadow: 0 0 18px rgba(0, 180, 216, 0.3);
+    }
+
+    .admin-topbar-search span {
+      position: absolute;
+      left: 0.9rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.9rem;
+      color: var(--text-dim);
+    }
+
+    .admin-topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .season-selector {
+      background: rgba(0, 180, 216, 0.08);
+      border: 1px solid var(--border-glass-cyan);
+      color: var(--color-cyan);
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      font-weight: 700;
+      outline: none;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+    }
+
+    .quick-link-public {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--text-main);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: var(--transition);
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-glass-light);
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(10px);
+    }
+
+    .quick-link-public:hover {
+      color: var(--color-cyan);
+      background: rgba(0, 180, 216, 0.15);
+      border-color: var(--border-glass-cyan);
+      transform: translateY(-1px);
+    }
+
+    /* Mobile Menu Toggle Button */
+    .mobile-menu-btn {
+      display: none;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-glass-light);
+      color: #fff;
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--radius-md);
+      font-size: 1.25rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .mobile-menu-btn:hover {
+      background: rgba(0, 180, 216, 0.2);
+      border-color: var(--color-cyan);
+    }
+
+    /* Bottom Tab Bar for Mobile Smartphone */
+    .admin-mobile-tabbar {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 64px;
+      background: rgba(4, 16, 38, 0.92);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      z-index: 95;
+      padding: 0 0.5rem;
+      align-items: center;
+      justify-content: space-around;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    .admin-mobile-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 0.7rem;
+      font-weight: 600;
+      gap: 2px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      transition: var(--transition);
+      cursor: pointer;
+      position: relative;
+    }
+
+    .admin-mobile-tab.active {
+      color: var(--color-cyan);
+    }
+
+    .admin-mobile-tab span.tab-icon {
+      font-size: 1.25rem;
+    }
+
+    /* Contenu des Vues Admin */
+    .admin-content-view {
+      padding: 2.25rem;
+      display: none;
+      animation: viewSlideFade 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .admin-content-view.active {
+      display: block;
+    }
+
+    @keyframes viewSlideFade {
+      from { opacity: 0; transform: translateY(12px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Page Header in view */
+    .admin-view-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    .admin-view-header h2 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      letter-spacing: -0.5px;
+    }
+
+    .admin-view-header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-top: 0.25rem;
+    }
+
+    /* KPI Grid Glassmorphism */
+    .admin-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .admin-kpi-card {
+      background: linear-gradient(135deg, rgba(8, 28, 68, 0.75) 0%, rgba(4, 18, 44, 0.65) 100%);
+      border: 1px solid var(--border-glass-light);
+      border-radius: var(--radius-lg);
+      padding: 1.6rem;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .admin-kpi-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.3);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6), 0 0 25px rgba(0, 180, 216, 0.25);
+    }
+
+    .admin-kpi-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--card-accent, var(--color-cyan));
+      box-shadow: 0 0 12px var(--card-accent, var(--color-cyan));
+    }
+
+    .kpi-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .kpi-label {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .kpi-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .kpi-value {
+      font-size: 2.35rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1;
+      font-family: var(--font-main);
+      letter-spacing: -1px;
+    }
+
+    .kpi-trend {
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: #4ade80;
+      font-weight: 600;
+    }
+
+    /* Grid 2 colonnes pour Dashboard */
+    .admin-two-cols {
+      display: grid;
+      grid-template-columns: 2fr 1.25fr;
+      gap: 1.75rem;
+      margin-bottom: 2.25rem;
+    }
+
+    /* Cartes Dashboard Glassmorphism */
+    .admin-box {
+      background: linear-gradient(135deg, rgba(8, 28, 68, 0.7) 0%, rgba(4, 18, 44, 0.8) 100%);
+      border: 1px solid var(--border-glass-light);
+      border-radius: var(--radius-xl);
+      padding: 1.75rem;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      position: relative;
+    }
+
+    .admin-box-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.35rem;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #fff;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    /* Tableaux Glassmorphism */
+    .admin-table-wrapper {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .admin-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      text-align: left;
+      min-width: 580px;
+    }
+
+    .admin-table th {
+      padding: 0.95rem 1rem;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-dim);
+      background: rgba(2, 12, 30, 0.5);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .admin-table td {
+      padding: 1.05rem 1rem;
+      font-size: 0.92rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      vertical-align: middle;
+      transition: background 0.2s ease;
+    }
+
+    .admin-table tr:hover td {
+      background: rgba(0, 180, 216, 0.05);
+    }
+
+    /* Jauge INTS */
+    .ints-pill-score {
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 5px 12px;
+      border-radius: var(--radius-full);
+      background: linear-gradient(135deg, rgba(0, 180, 216, 0.2) 0%, rgba(2, 62, 138, 0.3) 100%);
+      color: var(--color-cyan);
+      border: 1px solid var(--border-glass-cyan);
+      box-shadow: 0 0 15px rgba(0, 180, 216, 0.25);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      white-space: nowrap;
+    }
+
+    /* Actions boutons */
+    .btn-action {
+      padding: 0.45rem 0.9rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: var(--transition);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn-action-primary {
+      background: linear-gradient(135deg, var(--color-primary), var(--color-cyan));
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(0, 119, 182, 0.35);
+    }
+    .btn-action-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(0, 180, 216, 0.5);
+    }
+
+    .btn-action-success {
+      background: rgba(46, 159, 93, 0.2);
+      color: #4ade80;
+      border: 1px solid rgba(46, 159, 93, 0.4);
+    }
+    .btn-action-success:hover {
+      background: rgba(46, 159, 93, 0.35);
+    }
+
+    .btn-action-danger {
+      background: rgba(239, 68, 68, 0.2);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+    .btn-action-danger:hover {
+      background: rgba(239, 68, 68, 0.35);
+    }
+
+    /* Modal Admin Edition */
+    .admin-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 8, 20, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      padding: 1rem;
+    }
+
+    .admin-modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .admin-modal-card {
+      background: linear-gradient(145deg, rgba(8, 28, 68, 0.95) 0%, rgba(4, 16, 40, 0.98) 100%);
+      border: 1px solid var(--border-glass-cyan);
+      border-radius: var(--radius-xl);
+      width: 100%;
+      max-width: 650px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 2.25rem;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), var(--glow-cyan-box);
+      position: relative;
+    }
+
+    .admin-form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .admin-form-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 0.45rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .admin-form-control {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 1rem;
+      color: #fff;
+      font-size: 0.92rem;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .admin-form-control:focus {
+      border-color: var(--color-cyan);
+      background: rgba(0, 180, 216, 0.12);
+      box-shadow: 0 0 15px rgba(0, 180, 216, 0.3);
+    }
+
+    .admin-form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    /* Toast Notification */
+    .admin-toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: linear-gradient(135deg, #023e8a, #0077b6);
+      color: #fff;
+      padding: 0.95rem 1.6rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-cyan);
+      box-shadow: 0 12px 35px rgba(0,0,0,0.6), 0 0 20px rgba(0, 180, 216, 0.3);
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      z-index: 2000;
+      transform: translateY(120px);
+      opacity: 0;
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      backdrop-filter: blur(12px);
+    }
+
+    .admin-toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE DESIGN SMARTPHONE & TABLETTE
+       ========================================================================== */
+    @media (max-width: 1100px) {
+      .admin-two-cols {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 900px) {
+      :root {
+        --admin-sidebar-w: 280px;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .admin-sidebar {
+        transform: translateX(-100%);
+        box-shadow: 20px 0 50px rgba(0,0,0,0.85);
+      }
+
+      .admin-sidebar.open {
+        transform: translateX(0);
+      }
+
+      .admin-main {
+        margin-left: 0;
+        padding-bottom: 5.5rem; /* Espace pour la barre d'onglets mobile */
+      }
+
+      .admin-topbar {
+        padding: 0 1.25rem;
+      }
+
+      .admin-topbar-search {
+        width: 180px;
+      }
+
+      .admin-topbar-search input {
+        padding: 0.5rem 0.75rem 0.5rem 2rem;
+        font-size: 0.82rem;
+      }
+
+      .season-selector {
+        display: none; /* Alléger la barre sur smartphone */
+      }
+
+      .quick-link-public span {
+        display: none; /* Conserver uniquement le pictogramme sur mobile */
+      }
+
+      .admin-content-view {
+        padding: 1.25rem;
+      }
+
+      .admin-view-header h2 {
+        font-size: 1.4rem;
+      }
+
+      .admin-kpi-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.85rem;
+      }
+
+      .admin-kpi-card {
+        padding: 1.2rem;
+      }
+
+      .kpi-value {
+        font-size: 1.8rem;
+      }
+
+      .admin-box {
+        padding: 1.25rem;
+        border-radius: var(--radius-lg);
+      }
+
+      .admin-form-row {
+        grid-template-columns: 1fr;
+      }
+
+      /* Barre d'onglets mobile active */
+      .admin-mobile-tabbar {
+        display: flex;
+      }
+
+      .admin-toast {
+        bottom: 5rem;
+        right: 1rem;
+        left: 1rem;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .admin-kpi-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .admin-view-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    /* Auth Lockscreen Overlay */
+    .admin-auth-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 10, 23, 0.96);
+      backdrop-filter: blur(25px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 99999;
+      padding: 1.5rem;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+
+    .admin-auth-overlay.unlocked {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .admin-auth-card {
+      background: #061633;
+      border: 1px solid var(--border-glass-cyan);
+      border-radius: var(--radius-xl);
+      padding: 2.75rem 2.25rem;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), var(--glow-cyan-box);
+      position: relative;
+      animation: zoomIn 0.3s ease;
+    }
+
+    @keyframes zoomIn {
+      from { transform: scale(0.92); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .admin-auth-avatar {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 1.25rem auto;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      box-shadow: 0 0 25px rgba(0, 180, 216, 0.4);
+    }
+
+    .admin-auth-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 0.35rem;
+    }
+
+    .admin-auth-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 1.75rem;
+    }
+
+    .admin-password-field-wrapper {
+      position: relative;
+      margin-bottom: 1.25rem;
+    }
+
+    .admin-password-field-wrapper input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 3rem 0.85rem 1.2rem;
+      color: #fff;
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+      outline: none;
+      transition: var(--transition);
+      text-align: center;
+    }
+
+    .admin-password-field-wrapper input:focus {
+      border-color: var(--color-cyan);
+      background: rgba(0, 180, 216, 0.1);
+      box-shadow: 0 0 20px rgba(0, 180, 216, 0.3);
+    }
+
+    .toggle-pwd-btn {
+      position: absolute;
+      right: 0.85rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-dim);
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .admin-auth-error {
+      color: #f87171;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-top: 0.5rem;
+      min-height: 1.2rem;
+    }
+
+    .admin-auth-btn {
+      width: 100%;
+      padding: 0.85rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--color-primary), var(--color-cyan));
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 4px 15px rgba(0, 180, 216, 0.4);
+    }
+
+    .admin-auth-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 180, 216, 0.6);
+    }
+  </style>
+</head>
+<body class="admin-body">
+
+  <!-- Lockscreen Authentification Modal (Mot de Passe STRAR07) -->
+  <div class="admin-auth-overlay" id="adminAuthOverlay">
+    <div class="admin-auth-card">
+      <div class="admin-auth-avatar">🔐</div>
+      <h2 class="admin-auth-title">Accès Protégé Back-Office</h2>
+      <p class="admin-auth-desc">Comité de Pilotage & Administration EDUCSTARS Bénin</p>
+
+      <form id="adminAuthForm" onsubmit="handleAdminLogin(event)">
+        <div class="admin-password-field-wrapper">
+          <input type="password" id="adminPassInput" placeholder="● ● ● ● ● ● ● ● ● ● ● ●" autocomplete="off" autofocus required>
+          <button type="button" class="toggle-pwd-btn" onclick="togglePassVisibility()" title="Afficher/Masquer">👁️</button>
+        </div>
+        <div class="admin-auth-error" id="adminAuthError"></div>
+
+        <button type="submit" class="admin-auth-btn">Déverrouiller la Console ⚡</button>
+      </form>
+
+      <div style="margin-top: 1.5rem; font-size: 0.8rem;">
+        <a href="index.html" style="color: var(--text-dim); text-decoration: none;">← Retourner au site public</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ambient Glows -->
+  <div class="ambient-glow ambient-glow-1"></div>
+  <div class="ambient-glow ambient-glow-2"></div>
+
+  <div class="admin-layout">
+    <!-- Backdrop Blur pour fermeture au clic sur mobile -->
+    <div class="admin-drawer-backdrop" id="adminDrawerBackdrop" onclick="toggleAdminDrawer(false)"></div>
+
+    <!-- 1. SIDEBAR NAVIGATION -->
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="admin-sidebar-header">
+        <a href="index.html" style="display: flex; align-items: center; gap: 0.6rem; text-decoration: none;">
+          <img src="images/Logo.png" alt="Logo" width="36" height="36">
+          <div class="brand-font" style="font-size: 1.15rem; color: #fff;">
+            EDUC<span style="color: var(--color-orange);">STARS</span>
+          </div>
+        </a>
+        <div style="display: flex; align-items: center; gap: 0.5rem;">
+          <span class="admin-badge">Back-Office</span>
+          <button class="mobile-menu-btn" onclick="toggleAdminDrawer(false)" style="padding: 2px 8px; font-size: 1.1rem; border: none; background: rgba(255,255,255,0.08);">✕</button>
+        </div>
+      </div>
+
+      <nav class="admin-nav">
+        <div class="admin-nav-section">Pilotage Général</div>
+        <a class="admin-nav-link active" data-view="dashboard">
+          <div class="admin-nav-link-content">
+            <span>📊</span>
+            <span>Tableau de Bord</span>
+          </div>
+        </a>
+
+        <a class="admin-nav-link" data-view="talents">
+          <div class="admin-nav-link-content">
+            <span>⭐</span>
+            <span>Talents & INTS</span>
+          </div>
+          <span class="admin-nav-pill" id="badge-talents-count">4</span>
+        </a>
+
+        <a class="admin-nav-link" data-view="colleges">
+          <div class="admin-nav-link-content">
+            <span>🏫</span>
+            <span>Collèges & Classement</span>
+          </div>
+        </a>
+
+        <a class="admin-nav-link" data-view="matches">
+          <div class="admin-nav-link-content">
+            <span>🏆</span>
+            <span>Matchs & Tournois</span>
+          </div>
+        </a>
+
+        <div class="admin-nav-section">Gestion Opérationnelle</div>
+        <a class="admin-nav-link" data-view="inscriptions">
+          <div class="admin-nav-link-content">
+            <span>📝</span>
+            <span>Inscriptions en attente</span>
+          </div>
+          <span class="admin-nav-pill" style="background: #ef4444;">12</span>
+        </a>
+
+        <a class="admin-nav-link" data-view="scouts">
+          <div class="admin-nav-link-content">
+            <span>🕵️‍♂️</span>
+            <span>Recruteurs & Scouts</span>
+          </div>
+        </a>
+
+        <a class="admin-nav-link" data-view="blog">
+          <div class="admin-nav-link-content">
+            <span>📰</span>
+            <span>Articles & Médias</span>
+          </div>
+        </a>
+
+        <div class="admin-nav-section">Système</div>
+        <a class="admin-nav-link" data-view="settings">
+          <div class="admin-nav-link-content">
+            <span>⚙️</span>
+            <span>Paramètres INTS & Pôles</span>
+          </div>
+        </a>
+      </nav>
+
+      <div class="admin-sidebar-footer">
+        <div class="admin-user-profile">
+          <div class="admin-avatar">AD</div>
+          <div>
+            <div style="font-size: 0.85rem; font-weight: 700; color: #fff;">Admin Principal</div>
+            <div style="font-size: 0.75rem; color: var(--color-cyan);">Comité Détection</div>
+          </div>
+        </div>
+        <button onclick="handleAdminLogout()" title="Verrouiller la console et quitter" style="background: none; border: none; color: var(--text-dim); font-size: 1.2rem; cursor: pointer; transition: color 0.2s;" onmouseover="this.style.color='#f87171'" onmouseout="this.style.color='var(--text-dim)'">🚪</button>
+      </div>
+    </aside>
+
+    <!-- 2. MAIN CONTAINER -->
+    <main class="admin-main">
+      
+      <!-- Topbar Glassmorphism avec Hamburger Button sur Mobile -->
+      <header class="admin-topbar">
+        <div style="display: flex; align-items: center; gap: 0.85rem;">
+          <button id="sidebarToggleBtn" class="mobile-menu-btn" onclick="toggleAdminDrawer(true)" aria-label="Ouvrir le menu latéral">☰</button>
+          <div class="admin-topbar-search">
+            <span>🔍</span>
+            <input type="text" placeholder="Rechercher élève, collège...">
+          </div>
+        </div>
+
+        <div class="admin-topbar-actions">
+          <select class="season-selector">
+            <option value="s1">⭐ Saison 1 (2026) — En cours</option>
+            <option value="s2">Saison 2 (2027) — Préparation</option>
+          </select>
+          <a href="index.html" target="_blank" class="quick-link-public" title="Voir le site public">
+            <span>Voir le site</span> ↗
+          </a>
+        </div>
+      </header>
+
+      <!-- =========================================================================
+           VUE 1 : TABLEAU DE BORD (DASHBOARD GLOBAL)
+           ========================================================================= -->
+      <section class="admin-content-view active" id="view-dashboard">
+        <div class="admin-view-header">
+          <div>
+            <h2>📊 Vue d'Ensemble & Métriques Clés</h2>
+            <p>Supervision globale des performances, des inscriptions et de la détection inter-collèges.</p>
+          </div>
+          <div>
+            <button class="btn btn-primary btn-sm" onclick="openTalentModal()">+ Ajouter un Talent</button>
+          </div>
+        </div>
+
+        <!-- 4 KPI Cards -->
+        <div class="admin-kpi-grid">
+          <div class="admin-kpi-card" style="--card-accent: var(--color-cyan);">
+            <div class="kpi-head">
+              <span class="kpi-label">Talents Enregistrés</span>
+              <div class="kpi-icon">⭐</div>
+            </div>
+            <div class="kpi-value">942</div>
+            <div class="kpi-trend"><span>↑ +18%</span> cette semaine</div>
+          </div>
+
+          <div class="admin-kpi-card" style="--card-accent: var(--color-orange);">
+            <div class="kpi-head">
+              <span class="kpi-label">Moyenne Nationale INTS</span>
+              <div class="kpi-icon">📈</div>
+            </div>
+            <div class="kpi-value">84.6<span style="font-size: 1.1rem; color: var(--text-dim);">/100</span></div>
+            <div class="kpi-trend"><span>Top 5%</span> profil d'élite</div>
+          </div>
+
+          <div class="admin-kpi-card" style="--card-accent: var(--color-emerald);">
+            <div class="kpi-head">
+              <span class="kpi-label">Collèges Compétiteurs</span>
+              <div class="kpi-icon">🏫</div>
+            </div>
+            <div class="kpi-value">20</div>
+            <div class="kpi-trend" style="color: var(--color-cyan);">Cotonou & Calavi</div>
+          </div>
+
+          <div class="admin-kpi-card" style="--card-accent: #ef4444;">
+            <div class="kpi-head">
+              <span class="kpi-label">Candidatures à Valider</span>
+              <div class="kpi-icon">📝</div>
+            </div>
+            <div class="kpi-value">12</div>
+            <div class="kpi-trend" style="color: #f87171;">⚠️ En attente de vérification</div>
+          </div>
+        </div>
+
+        <!-- 2 Colonnes : Top Talents & Pôles Distribution -->
+        <div class="admin-two-cols">
+          
+          <!-- Tableau Derniers Talents / Top INTS -->
+          <div class="admin-box">
+            <div class="admin-box-title">
+              <span>🌟 Top Prodiges — Indice INTS</span>
+              <button class="btn-action btn-action-primary" onclick="switchView('talents')">Gérer Tout →</button>
+            </div>
+            <div class="admin-table-wrapper">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Talent</th>
+                    <th>Pôle</th>
+                    <th>Établissement</th>
+                    <th>Score INTS</th>
+                    <th>Statut</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="dashboard-talents-tbody">
+                  <!-- Injected via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Répartition par Pôles & Statut Matchs -->
+          <div class="admin-box" style="display: flex; flex-direction: column; gap: 1.5rem;">
+            <div>
+              <div class="admin-box-title">
+                <span>🎯 Répartition par Pôles</span>
+              </div>
+              
+              <!-- Jauges des 3 Pôles -->
+              <div style="display: flex; flex-direction: column; gap: 1rem;">
+                <div>
+                  <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 0.35rem;">
+                    <span>⚽ Football Scolaire</span>
+                    <strong style="color: var(--color-cyan);">450 talents (48%)</strong>
+                  </div>
+                  <div style="height: 8px; background: rgba(255,255,255,0.08); border-radius: 4px; overflow: hidden;">
+                    <div style="width: 48%; height: 100%; background: var(--color-cyan);"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 0.35rem;">
+                    <span>🎮 Gaming & eSport</span>
+                    <strong style="color: var(--color-orange);">280 talents (30%)</strong>
+                  </div>
+                  <div style="height: 8px; background: rgba(255,255,255,0.08); border-radius: 4px; overflow: hidden;">
+                    <div style="width: 30%; height: 100%; background: var(--color-orange);"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 0.35rem;">
+                    <span>💃 Danse & Performance</span>
+                    <strong style="color: var(--color-emerald);">212 talents (22%)</strong>
+                  </div>
+                  <div style="height: 8px; background: rgba(255,255,255,0.08); border-radius: 4px; overflow: hidden;">
+                    <div style="width: 22%; height: 100%; background: var(--color-emerald);"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Matchs en direct / En préparation -->
+            <div style="border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1.25rem;">
+              <div class="admin-box-title" style="margin-bottom: 0.85rem;">
+                <span>🔴 Direct & Prochains Matchs</span>
+                <span class="badge badge-glow" style="font-size: 0.7rem;">Live</span>
+              </div>
+              <div style="background: rgba(0, 180, 216, 0.08); border: 1px solid var(--border-glass-cyan); padding: 0.85rem 1rem; border-radius: var(--radius-md); display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                  <div style="font-size: 0.8rem; color: var(--color-cyan); font-weight: 600;">eSport FC 24 • Finale</div>
+                  <div style="font-weight: 700; font-size: 0.95rem;">David 'ShadowX' vs Boris 'Vortex'</div>
+                </div>
+                <div style="text-align: right;">
+                  <div style="font-size: 1.1rem; font-weight: 800; color: var(--color-orange);">2 - 1</div>
+                  <span style="font-size: 0.7rem; color: #4ade80;">68' en cours</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Section Inscriptions en Attente Rapide -->
+        <div class="admin-box">
+          <div class="admin-box-title">
+            <span>🚨 Inscriptions récentes en attente de vérification administrative</span>
+            <span class="badge" style="background: rgba(239, 68, 68, 0.2); color: #f87171;">Action requise</span>
+          </div>
+          <div class="admin-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Candidat</th>
+                  <th>Discipline</th>
+                  <th>Collège & Classe</th>
+                  <th>Pièces Fournies</th>
+                  <th>Date</th>
+                  <th style="text-align: right;">Décision</th>
+                </tr>
+              </thead>
+              <tbody id="inscriptions-quick-tbody">
+                <tr>
+                  <td><strong>Rodrigue Allabi</strong><br><small style="color: var(--text-dim);">15 ans • Attaquant</small></td>
+                  <td><span class="badge" style="background: rgba(0,180,216,0.2); color: var(--color-cyan);">Football</span></td>
+                  <td>CEG Le Nokoué (3ème)</td>
+                  <td>📄 Carte scolaire, Bulletin (14.2), Accord Parental</td>
+                  <td>Aujourd'hui, 14:22</td>
+                  <td style="text-align: right;">
+                    <button class="btn-action btn-action-success" onclick="toast('Candidature de Rodrigue validée avec succès !')">✓ Approuver</button>
+                    <button class="btn-action btn-action-danger" onclick="toast('Dossier mis en attente de complément.')">✕ Compléter</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Mireille Houndété</strong><br><small style="color: var(--text-dim);">14 ans • Danse Afro-contemporaine</small></td>
+                  <td><span class="badge" style="background: rgba(46,159,93,0.2); color: var(--color-emerald);">Danse</span></td>
+                  <td>Collège Père Aupiais (4ème)</td>
+                  <td>📄 Certificat médical, Bulletin (15.8)</td>
+                  <td>Hier, 19:10</td>
+                  <td style="text-align: right;">
+                    <button class="btn-action btn-action-success" onclick="toast('Candidature de Mireille validée avec succès !')">✓ Approuver</button>
+                    <button class="btn-action btn-action-danger" onclick="toast('Dossier mis en attente.')">✕ Compléter</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================================
+           VUE 2 : GESTION DES TALENTS & INTS
+           ========================================================================= -->
+      <section class="admin-content-view" id="view-talents">
+        <div class="admin-view-header">
+          <div>
+            <h2>⭐ Base des Talents & Barème INTS</h2>
+            <p>Consultez les notes des 6 dimensions, éditez les profils et attribuez les badges officiels.</p>
+          </div>
+          <div style="display: flex; gap: 0.75rem;">
+            <button class="btn btn-glass btn-sm" onclick="exportTalentsCSV()">📥 Exporter CSV</button>
+            <button class="btn btn-primary btn-sm" onclick="openTalentModal()">+ Nouveau Profil</button>
+          </div>
+        </div>
+
+        <div class="admin-box">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 1rem;">
+            <div style="display: flex; gap: 0.5rem;" id="admin-talent-filters">
+              <button class="btn-action btn-action-primary" onclick="filterAdminTalents('all')">Tous</button>
+              <button class="btn-action" style="background: rgba(255,255,255,0.08); color: #fff;" onclick="filterAdminTalents('football')">Football</button>
+              <button class="btn-action" style="background: rgba(255,255,255,0.08); color: #fff;" onclick="filterAdminTalents('gaming')">Gaming</button>
+              <button class="btn-action" style="background: rgba(255,255,255,0.08); color: #fff;" onclick="filterAdminTalents('danse')">Danse</button>
+            </div>
+            <div style="font-size: 0.85rem; color: var(--text-muted);">
+              Affichage de <strong id="admin-talents-count-display">4</strong> profils certifiés
+            </div>
+          </div>
+
+          <div class="admin-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Photo & Identité</th>
+                  <th>Pôle</th>
+                  <th>Collège & Classe</th>
+                  <th>Indice INTS /100</th>
+                  <th>Athlétique (15%)</th>
+                  <th>Technique (25%)</th>
+                  <th>Cognitif (20%)</th>
+                  <th>Statut Scout</th>
+                  <th style="text-align: right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="all-talents-tbody">
+                <!-- Injected dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================================
+           VUE 3 : COLLÈGES & CLASSEMENTS
+           ========================================================================= -->
+      <section class="admin-content-view" id="view-colleges">
+        <div class="admin-view-header">
+          <div>
+            <h2>🏫 Gestion des Établissements</h2>
+            <p>Administration des 20 collèges partenaires, points cumulés et référents EPS/Numérique.</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="toast('Fonctionnalité d\'ajout d\'établissement prête.')">+ Ajouter un Collège</button>
+        </div>
+
+        <div class="admin-box">
+          <div class="admin-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Rang</th>
+                  <th>Établissement</th>
+                  <th>Ville</th>
+                  <th>Points Cumulés</th>
+                  <th>Victoires Foot</th>
+                  <th>Victoires eSport</th>
+                  <th>Points Danse</th>
+                  <th style="text-align: right;">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong style="color: var(--color-orange); font-size: 1.1rem;">#1</strong></td>
+                  <td><strong>CEG Sainte Rita</strong><br><small style="color: var(--text-dim);">Référent : M. Dossou-Yovo</small></td>
+                  <td>Cotonou</td>
+                  <td><strong style="color: var(--color-cyan); font-size: 1.1rem;">420 pts</strong></td>
+                  <td>8 victoires</td>
+                  <td>5 victoires</td>
+                  <td>185 pts</td>
+                  <td style="text-align: right;"><button class="btn-action btn-action-primary" onclick="toast('Fiche CEG Sainte Rita ouverte')">Éditer</button></td>
+                </tr>
+                <tr>
+                  <td><strong style="color: var(--color-cyan); font-size: 1.1rem;">#2</strong></td>
+                  <td><strong>Collège Père Aupiais</strong><br><small style="color: var(--text-dim);">Référent : Abbé Marc</small></td>
+                  <td>Cotonou</td>
+                  <td><strong style="color: var(--color-cyan); font-size: 1.1rem;">395 pts</strong></td>
+                  <td>7 victoires</td>
+                  <td>6 victoires</td>
+                  <td>170 pts</td>
+                  <td style="text-align: right;"><button class="btn-action btn-action-primary" onclick="toast('Fiche Père Aupiais ouverte')">Éditer</button></td>
+                </tr>
+                <tr>
+                  <td><strong style="color: #fff; font-size: 1.1rem;">#3</strong></td>
+                  <td><strong>CEG Gbégamey</strong><br><small style="color: var(--text-dim);">Référent : Mme Lawson</small></td>
+                  <td>Cotonou</td>
+                  <td><strong style="color: var(--color-cyan); font-size: 1.1rem;">360 pts</strong></td>
+                  <td>6 victoires</td>
+                  <td>8 victoires</td>
+                  <td>140 pts</td>
+                  <td style="text-align: right;"><button class="btn-action btn-action-primary" onclick="toast('Fiche CEG Gbégamey ouverte')">Éditer</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================================
+           VUE 4 : MATCHS & PROGRAMMATION
+           ========================================================================= -->
+      <section class="admin-content-view" id="view-matches">
+        <div class="admin-view-header">
+          <div>
+            <h2>🏆 Rencontres, Matchs & Scores Direct</h2>
+            <p>Programmation du calendrier inter-collèges, mise à jour des scores et statuts en direct.</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="toast('Création de rencontre ouverte.')">+ Nouveau Match</button>
+        </div>
+
+        <div class="admin-box">
+          <div class="admin-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Discipline</th>
+                  <th>Affiche & Confrontation</th>
+                  <th>Date & Heure</th>
+                  <th>Lieu</th>
+                  <th>Statut</th>
+                  <th>Score / Résultat</th>
+                  <th style="text-align: right;">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="badge" style="background: rgba(0,180,216,0.2); color: var(--color-cyan);">Football</span></td>
+                  <td><strong>CEG Sainte Rita vs Collège Père Aupiais</strong></td>
+                  <td>19 Déc. 2026 • 16:00</td>
+                  <td>Stade René Pleven</td>
+                  <td><span class="badge" style="background: rgba(255,255,255,0.1); color: #fff;">À venir</span></td>
+                  <td>-- : --</td>
+                  <td style="text-align: right;"><button class="btn-action btn-action-primary" onclick="toast('Édition du match programmée')">Modifier</button></td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background: rgba(255,109,0,0.2); color: var(--color-orange);">eSport FC 24</span></td>
+                  <td><strong>David 'ShadowX' vs Boris 'Vortex'</strong></td>
+                  <td>19 Déc. 2026 • 18:30</td>
+                  <td>Arène eSport Cotonou</td>
+                  <td><span class="badge badge-glow" style="background: rgba(239, 68, 68, 0.2); color: #ef4444;">🔴 LIVE</span></td>
+                  <td><strong style="color: var(--color-orange); font-size: 1.1rem;">2 - 1</strong></td>
+                  <td style="text-align: right;"><button class="btn-action btn-action-success" onclick="toast('Mise à jour score en direct ouverte')">Éditer Score</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================================
+           VUE 5 : INSCRIPTIONS EN ATTENTE
+           ========================================================================= -->
+      <section class="admin-content-view" id="view-inscriptions">
+        <div class="admin-view-header">
+          <div>
+            <h2>📝 Inscriptions & Validation des Dossiers</h2>
+            <p>12 candidatures reçues via le portail public en attente de vérification des certificats scolaires.</p>
+          </div>
+        </div>
+        <div class="admin-box">
+          <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
+            Chaque candidature nécessite la vérification de l'autorisation parentale et de la preuve de scolarité valide avant d'attribuer un matricule INTS.
+          </p>
+          <div class="admin-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Nom & Prénom</th>
+                  <th>Pôle</th>
+                  <th>Âge & Classe</th>
+                  <th>Contact Parent</th>
+                  <th>Documents</th>
+                  <th style="text-align: right;">Décision</th>
+                </tr>
+              </thead>
+              <tbody id="inscriptions-full-tbody">
+                <!-- Dynamically generated rows -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================================
+           VUE 6 : ESPACE RECRUTEURS & SCOUTS
+           ========================================================================= -->
+      <section class="admin-content-view" id="view-scouts">
+        <div class="admin-view-header">
+          <div>
+            <h2>🕵️‍♂️ Comptes Recruteurs & Accès Scouts</h2>
+            <p>Gestion des clubs professionnels, agents accrédités et observateurs de talents.</p>
+          </div>
+        </div>
+        <div class="admin-box">
+          <div class="admin-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Recruteur</th>
+                  <th>Organisation / Club</th>
+                  <th>Discipline Ciblée</th>
+                  <th>Accréditation</th>
+                  <th>Profils Consultés</th>
+                  <th style="text-align: right;">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Marc Houndékon</strong><br><small style="color: var(--text-dim);">Scout Certifié</small></td>
+                  <td>Académie U17 Bénin</td>
+                  <td>Football</td>
+                  <td><span class="badge badge-glow">Officiel</span></td>
+                  <td>48 fiches vues</td>
+                  <td style="text-align: right;"><button class="btn-action btn-action-primary" onclick="toast('Détails scout ouverts')">Gérer</button></td>
+                </tr>
+                <tr>
+                  <td><strong>Yannick Dossou</strong><br><small style="color: var(--text-dim);">Manager Esport</small></td>
+                  <td>Club W-Afrik eSports</td>
+                  <td>Gaming</td>
+                  <td><span class="badge badge-glow">Officiel</span></td>
+                  <td>32 fiches vues</td>
+                  <td style="text-align: right;"><button class="btn-action btn-action-primary" onclick="toast('Détails scout ouverts')">Gérer</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================================
+           VUE 7 : ARTICLES DE BLOG & MÉDIAS
+           ========================================================================= -->
+      <section class="admin-content-view" id="view-blog">
+        <div class="admin-view-header">
+          <div>
+            <h2>📰 Gestion des Actualités & Médias</h2>
+            <p>Publication d'articles officiels, reportages photos et vidéos de compétitions.</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="toast('Éditeur d\'article ouvert.')">+ Nouvel Article</button>
+        </div>
+        <div class="admin-box">
+          <div class="admin-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Titre de l'Article</th>
+                  <th>Catégorie</th>
+                  <th>Auteur</th>
+                  <th>Date de Parution</th>
+                  <th>Statut</th>
+                  <th style="text-align: right;">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Coup d'envoi de la Saison 1 : 20 collèges en lice</strong></td>
+                  <td><span class="badge" style="background: rgba(0,180,216,0.2); color: var(--color-cyan);">Événement</span></td>
+                  <td>Cellule Média</td>
+                  <td>28 Août 2026</td>
+                  <td><span class="badge" style="background: rgba(46,159,93,0.2); color: #4ade80;">Publié</span></td>
+                  <td style="text-align: right;"><button class="btn-action btn-action-primary" onclick="toast('Article prêt à modifier')">Éditer</button></td>
+                </tr>
+                <tr>
+                  <td><strong>eSport Scolaire : Comment le Gaming devient un vecteur de stratégie</strong></td>
+                  <td><span class="badge" style="background: rgba(255,109,0,0.2); color: var(--color-orange);">eSport & Tech</span></td>
+                  <td>Pôle Numérique</td>
+                  <td>25 Août 2026</td>
+                  <td><span class="badge" style="background: rgba(46,159,93,0.2); color: #4ade80;">Publié</span></td>
+                  <td style="text-align: right;"><button class="btn-action btn-action-primary" onclick="toast('Article prêt à modifier')">Éditer</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================================
+           VUE 8 : PARAMÈTRES INTS & SYSTÈME
+           ========================================================================= -->
+      <section class="admin-content-view" id="view-settings">
+        <div class="admin-view-header">
+          <div>
+            <h2>⚙️ Pondérations de l'Indice INTS & Paramètres</h2>
+            <p>Ajustez les pourcentages des 5 dimensions officielles du barème national.</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="toast('Paramètres et pondérations sauvegardés avec succès.')">Enregistrer</button>
+        </div>
+
+        <div class="admin-two-cols">
+          <div class="admin-box">
+            <h3 style="margin-bottom: 1.25rem; font-size: 1.1rem;">Pondération officielle INTS (Total = 100%)</h3>
+            <div class="admin-form-group">
+              <label class="admin-form-label">Pilier 1 : Athlétique & Physique (Actuel: 15%)</label>
+              <input type="number" class="admin-form-control" value="15" max="100">
+            </div>
+            <div class="admin-form-group">
+              <label class="admin-form-label">Pilier 2 : Technique & Dextérité (Actuel: 25%)</label>
+              <input type="number" class="admin-form-control" value="25" max="100">
+            </div>
+            <div class="admin-form-group">
+              <label class="admin-form-label">Pilier 3 : Mental & Résilience (Actuel: 20%)</label>
+              <input type="number" class="admin-form-control" value="20" max="100">
+            </div>
+            <div class="admin-form-group">
+              <label class="admin-form-label">Pilier 4 : Cognitif & Scolarité (Actuel: 20%)</label>
+              <input type="number" class="admin-form-control" value="20" max="100">
+            </div>
+            <div class="admin-form-group">
+              <label class="admin-form-label">Pilier 5 : Performance en Match / Compétition (Actuel: 20%)</label>
+              <input type="number" class="admin-form-control" value="20" max="100">
+            </div>
+          </div>
+
+          <div class="admin-box">
+            <h3 style="margin-bottom: 1.25rem; font-size: 1.1rem;">Paramètres de la Saison</h3>
+            <div class="admin-form-group">
+              <label class="admin-form-label">Nom de la Saison en cours</label>
+              <input type="text" class="admin-form-control" value="Saison 1 — Cotonou & Abomey-Calavi — 2026">
+            </div>
+            <div class="admin-form-group">
+              <label class="admin-form-label">Date limite de validation des inscriptions</label>
+              <input type="date" class="admin-form-control" value="2026-10-15">
+            </div>
+            <div class="admin-form-group">
+              <label class="admin-form-label">Mode Maintenance du Site Public</label>
+              <select class="admin-form-control">
+                <option>Désactivé (Site accessible en direct)</option>
+                <option>Activé</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- 3. BARRE D'ONGLETS BASSE POUR SMARTPHONE (MOBILE NAVIGATION) -->
+  <nav class="admin-mobile-tabbar" aria-label="Navigation rapide mobile">
+    <div class="admin-mobile-tab active" onclick="switchViewMobile('dashboard')">
+      <span class="tab-icon">📊</span>
+      <span>Dashboard</span>
+    </div>
+    <div class="admin-mobile-tab" onclick="switchViewMobile('talents')">
+      <span class="tab-icon">⭐</span>
+      <span>Talents</span>
+    </div>
+    <div class="admin-mobile-tab" onclick="switchViewMobile('inscriptions')">
+      <span class="tab-icon">📝</span>
+      <span>Dossiers</span>
+    </div>
+    <div class="admin-mobile-tab" onclick="switchViewMobile('matches')">
+      <span class="tab-icon">🏆</span>
+      <span>Matchs</span>
+    </div>
+    <div class="admin-mobile-tab" onclick="toggleAdminDrawer(true)">
+      <span class="tab-icon">☰</span>
+      <span>Menu</span>
+    </div>
+  </nav>
+
+  <!-- MODALE : ÉDITION / AJOUT DE TALENT -->
+  <div class="admin-modal-overlay" id="adminTalentModal">
+    <div class="admin-modal-card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 1rem;">
+        <h3 style="font-size: 1.3rem; color: #fff; margin: 0;">Fiche de Notation & Profil Talent</h3>
+        <button onclick="closeTalentModal()" style="background: none; border: none; color: #fff; font-size: 1.5rem; cursor: pointer;">✕</button>
+      </div>
+
+      <form id="talentEditForm" onsubmit="handleSaveTalent(event)">
+        <div class="admin-form-row">
+          <div class="admin-form-group">
+            <label class="admin-form-label">Prénom & Nom</label>
+            <input type="text" id="form-talent-name" class="admin-form-control" placeholder="ex: Kévin Houessou" required>
+          </div>
+          <div class="admin-form-group">
+            <label class="admin-form-label">Surnom / Pseudonyme</label>
+            <input type="text" id="form-talent-nickname" class="admin-form-control" placeholder="ex: Le Maestro">
+          </div>
+        </div>
+
+        <div class="admin-form-row">
+          <div class="admin-form-group">
+            <label class="admin-form-label">Pôle Sport / Art</label>
+            <select id="form-talent-pole" class="admin-form-control">
+              <option value="football">⚽ Football</option>
+              <option value="gaming">🎮 Gaming & eSport</option>
+              <option value="danse">💃 Danse</option>
+            </select>
+          </div>
+          <div class="admin-form-group">
+            <label class="admin-form-label">Âge & Classe</label>
+            <input type="text" id="form-talent-age-class" class="admin-form-control" placeholder="ex: 15 ans • 3ème">
+          </div>
+        </div>
+
+        <div class="admin-form-row">
+          <div class="admin-form-group">
+            <label class="admin-form-label">Collège Fréquenté</label>
+            <input type="text" id="form-talent-school" class="admin-form-control" placeholder="ex: CEG Sainte Rita">
+          </div>
+          <div class="admin-form-group">
+            <label class="admin-form-label">Ville</label>
+            <input type="text" id="form-talent-city" class="admin-form-control" value="Cotonou">
+          </div>
+        </div>
+
+        <h4 style="margin: 1.5rem 0 0.75rem 0; color: var(--color-cyan); font-size: 0.95rem;">Notes des 4 Piliers INTS (sur 10) :</h4>
+        
+        <div class="admin-form-row">
+          <div class="admin-form-group">
+            <label class="admin-form-label">1. Athlétique & Vitesse (/10)</label>
+            <input type="number" step="0.1" id="form-score-ath" class="admin-form-control" value="9.2" max="10">
+          </div>
+          <div class="admin-form-group">
+            <label class="admin-form-label">2. Technique Spécifique (/10)</label>
+            <input type="number" step="0.1" id="form-score-tech" class="admin-form-control" value="9.5" max="10">
+          </div>
+        </div>
+
+        <div class="admin-form-row">
+          <div class="admin-form-group">
+            <label class="admin-form-label">3. Mental & Résilience (/10)</label>
+            <input type="number" step="0.1" id="form-score-mental" class="admin-form-control" value="9.0" max="10">
+          </div>
+          <div class="admin-form-group">
+            <label class="admin-form-label">4. Cognitif & Scolaire (/10)</label>
+            <input type="number" step="0.1" id="form-score-cog" class="admin-form-control" value="9.3" max="10">
+          </div>
+        </div>
+
+        <div class="admin-form-group">
+          <label class="admin-form-label">Remarques & Note du Scout</label>
+          <textarea id="form-talent-scoutnotes" class="admin-form-control" rows="3" placeholder="Profil technique, vision de jeu, axes de progression..."></textarea>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 1.5rem;">
+          <button type="button" class="btn btn-glass btn-sm" onclick="closeTalentModal()">Annuler</button>
+          <button type="submit" class="btn btn-primary btn-sm">Enregistrer le Talent</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Notification Toast -->
+  <div class="admin-toast" id="adminToast">
+    <span id="adminToastIcon">✅</span>
+    <span id="adminToastMsg">Action enregistrée</span>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/data.js?v=2.0"></script>
+  <script>
+    /* GESTION STRICTE DE LA SÉCURITÉ & DU MOT DE PASSE (STRAR07) */
+    const SECRET_ADMIN_PASS = "STRAR07";
+
+    // À chaque actualisation de la page, le verrouillage est IMPÉRATIF
+    function checkAdminAuth() {
+      const authOverlay = document.getElementById('adminAuthOverlay');
+      // On s'assure que le verrouillage est visible dès l'ouverture
+      authOverlay.classList.remove('unlocked');
+      setTimeout(() => {
+        const input = document.getElementById('adminPassInput');
+        if (input) {
+          input.value = "";
+          input.focus();
+        }
+      }, 100);
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const input = document.getElementById('adminPassInput');
+      const err = document.getElementById('adminAuthError');
+      const val = input.value.trim();
+
+      if (val === SECRET_ADMIN_PASS) {
+        err.textContent = "";
+        const overlay = document.getElementById('adminAuthOverlay');
+        overlay.classList.add('unlocked');
+        toast("Accès autorisé. Bienvenue sur la console d'administration ! 🌟");
+      } else {
+        err.textContent = "❌ Mot de passe incorrect. Accès refusé.";
+        input.value = "";
+        input.focus();
+      }
+    }
+
+    function togglePassVisibility() {
+      const input = document.getElementById('adminPassInput');
+      input.type = input.type === 'password' ? 'text' : 'password';
+    }
+
+    function handleAdminLogout() {
+      window.location.href = 'index.html';
+    }
+
+    // Exécution immédiate : verrouille d'office l'interface
+    checkAdminAuth();
+
+    // Navigation entre les vues de l'administration
+    const navLinks = document.querySelectorAll('.admin-nav-link');
+    const views = document.querySelectorAll('.admin-content-view');
+    const mobileTabs = document.querySelectorAll('.admin-mobile-tab');
+
+    function toggleAdminDrawer(open) {
+      const sidebar = document.getElementById('adminSidebar');
+      const backdrop = document.getElementById('adminDrawerBackdrop');
+      if (open) {
+        sidebar.classList.add('open');
+        backdrop.classList.add('active');
+      } else {
+        sidebar.classList.remove('open');
+        backdrop.classList.remove('active');
+      }
+    }
+
+    function switchView(viewName) {
+      views.forEach(v => v.classList.remove('active'));
+      navLinks.forEach(l => l.classList.remove('active'));
+      mobileTabs.forEach(t => t.classList.remove('active'));
+
+      const targetView = document.getElementById('view-' + viewName);
+      const targetLink = document.querySelector(`.admin-nav-link[data-view="${viewName}"]`);
+
+      if (targetView) targetView.classList.add('active');
+      if (targetLink) targetLink.classList.add('active');
+
+      // Mise à jour de l'onglet mobile actif
+      const matchedMobileTab = Array.from(mobileTabs).find(t => t.getAttribute('onclick')?.includes(`'${viewName}'`));
+      if (matchedMobileTab) matchedMobileTab.classList.add('active');
+
+      // Sur mobile, fermer le tiroir après sélection
+      toggleAdminDrawer(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchViewMobile(viewName) {
+      switchView(viewName);
+    }
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        const viewName = link.getAttribute('data-view');
+        if (viewName) switchView(viewName);
+      });
+    });
+
+    // Toast Notification helper
+    function toast(msg, icon = '✅') {
+      const toastEl = document.getElementById('adminToast');
+      const msgEl = document.getElementById('adminToastMsg');
+      const iconEl = document.getElementById('adminToastIcon');
+      msgEl.textContent = msg;
+      iconEl.textContent = icon;
+      toastEl.classList.add('show');
+      setTimeout(() => {
+        toastEl.classList.remove('show');
+      }, 3500);
+    }
+
+    // Modal Talent
+    function openTalentModal(talentData = null) {
+      const modal = document.getElementById('adminTalentModal');
+      modal.classList.add('active');
+      if (talentData) {
+        document.getElementById('form-talent-name').value = talentData.name || '';
+        document.getElementById('form-talent-nickname').value = talentData.nickname || '';
+        document.getElementById('form-talent-pole').value = talentData.pole || 'football';
+        document.getElementById('form-talent-school').value = talentData.college || '';
+        document.getElementById('form-talent-scoutnotes').value = talentData.scoutNotes || '';
+      }
+    }
+
+    function closeTalentModal() {
+      document.getElementById('adminTalentModal').classList.remove('active');
+    }
+
+    function handleSaveTalent(e) {
+      e.preventDefault();
+      const name = document.getElementById('form-talent-name').value;
+      toast(`Fiche de ${name} enregistrée avec succès !`);
+      closeTalentModal();
+    }
+
+    function exportTalentsCSV() {
+      toast("Exportation de la base INTS en cours (INTS_Talents_2026.csv)...", "📥");
+    }
+
+    // Remplissage dynamique des tableaux
+    document.addEventListener('DOMContentLoaded', () => {
+      renderDashboardTalents();
+      renderAllTalents();
+      renderInscriptions();
+    });
+
+    function renderDashboardTalents() {
+      const tbody = document.getElementById('dashboard-talents-tbody');
+      if (!tbody || !EDUCSTARS_DATA.talents) return;
+
+      tbody.innerHTML = EDUCSTARS_DATA.talents.slice(0, 4).map(t => `
+        <tr>
+          <td>
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+              <img src="${t.photo}" alt="${t.name}" style="width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 1px solid var(--color-cyan);">
+              <div>
+                <strong>${t.name}</strong>
+                <div style="font-size: 0.75rem; color: var(--text-dim);">${t.nickname || ''}</div>
+              </div>
+            </div>
+          </td>
+          <td>
+            <span class="badge" style="background: rgba(255,255,255,0.08); color: #fff;">${t.poleName || t.pole}</span>
+          </td>
+          <td>${t.college}</td>
+          <td>
+            <span class="ints-pill-score">⭐ ${t.intsScore || t.rating || 92}/100</span>
+          </td>
+          <td>
+            <span class="badge badge-glow" style="font-size: 0.7rem;">Vérifié</span>
+          </td>
+          <td>
+            <button class="btn-action btn-action-primary" onclick="openTalentModal()">Éditer</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function renderAllTalents(filter = 'all') {
+      const tbody = document.getElementById('all-talents-tbody');
+      if (!tbody || !EDUCSTARS_DATA.talents) return;
+
+      const filtered = filter === 'all' 
+        ? EDUCSTARS_DATA.talents 
+        : EDUCSTARS_DATA.talents.filter(t => t.pole === filter);
+
+      document.getElementById('admin-talents-count-display').textContent = filtered.length;
+
+      tbody.innerHTML = filtered.map(t => `
+        <tr>
+          <td>
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+              <img src="${t.photo}" alt="${t.name}" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 1px solid var(--color-cyan);">
+              <div>
+                <strong>${t.name}</strong>
+                <div style="font-size: 0.75rem; color: var(--color-cyan);">${t.nickname || ''} • ${t.age} ans</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="badge" style="background: rgba(255,255,255,0.08);">${t.poleName}</span></td>
+          <td>${t.college}</td>
+          <td><span class="ints-pill-score">⭐ ${t.intsScore || t.rating}/100</span></td>
+          <td><strong style="color: #fff;">${t.athleticProfile ? t.athleticProfile.average : 9.0}/10</strong></td>
+          <td><strong style="color: #fff;">${t.technicalProfile ? t.technicalProfile.average : 9.2}/10</strong></td>
+          <td><strong style="color: #fff;">${t.cognitiveProfile ? t.cognitiveProfile.average : 9.1}/10</strong></td>
+          <td><span class="badge badge-glow">Scoutable</span></td>
+          <td style="text-align: right;">
+            <button class="btn-action btn-action-primary" onclick="openTalentModal()">Modifier</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function filterAdminTalents(pole) {
+      renderAllTalents(pole);
+    }
+
+    function renderInscriptions() {
+      const tbody = document.getElementById('inscriptions-full-tbody');
+      if (!tbody) return;
+
+      const dummyInscriptions = [
+        { name: "Rodrigue Allabi", pole: "Football", age: "15 ans (3ème)", school: "CEG Le Nokoué", parent: "+229 97 00 11 22", docs: "Accord parental + Certificat" },
+        { name: "Mireille Houndété", pole: "Danse", age: "14 ans (4ème)", school: "Collège Père Aupiais", parent: "+229 96 12 34 56", docs: "Accord parental + Bulletin" },
+        { name: "Axel Gbaguidi", pole: "Gaming", age: "16 ans (2nde)", school: "CEG Gbégamey", parent: "+229 95 88 77 66", docs: "Accord parental" },
+        { name: "Brice Hountondji", pole: "Football", age: "15 ans (3ème)", school: "CEG Sainte Rita", parent: "+229 90 22 44 66", docs: "Dossier Complet" }
+      ];
+
+      tbody.innerHTML = dummyInscriptions.map(item => `
+        <tr>
+          <td><strong>${item.name}</strong></td>
+          <td><span class="badge" style="background: rgba(255,255,255,0.08);">${item.pole}</span></td>
+          <td>${item.school} • ${item.age}</td>
+          <td>${item.parent}</td>
+          <td>📄 ${item.docs}</td>
+          <td style="text-align: right;">
+            <button class="btn-action btn-action-success" onclick="toast('Candidat ${item.name} validé')">Approuver</button>
+            <button class="btn-action btn-action-danger" onclick="toast('Candidat rejeté ou mis en attente')">Rejeter</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+  </script>
+</body>
+</html>

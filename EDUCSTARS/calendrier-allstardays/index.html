@@ -1,0 +1,2970 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roadmap & Chronologie CM — EDUCSTARS ALL STAR DAYS 2026</title>
+  <meta name="description" content="Feuille de route chronologique et tracker collaboratif en direct pour les ALL STAR DAYS d'EDUCSTARS (18-20 Décembre).">
+  <link rel="icon" type="image/png" href="images/Logo.png">
+  <link rel="apple-touch-icon" href="images/Logo.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#040e20">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="AllStarDays">
+  
+  <!-- Polices Officielles EDUCSTARS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+
+  <!-- SDK Firebase Realtime Database (Version Cloud) -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+  <style>
+    :root {
+      --bg-dark: #040e20;
+      --bg-card: #0a1936;
+      --bg-card-inner: #0f244d;
+      --cyan: #00b4d8;
+      --cyan-light: #90e0ef;
+      --blue-primary: #0077b6;
+      --orange: #ff6d00;
+      --orange-light: #ff9e00;
+      --green-success: #10b981;
+      --purple-vlog: #8b5cf6;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.09);
+      --font-body: 'Poppins', sans-serif;
+      --font-brand: 'Luckiest Guy', cursive;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      padding-bottom: 90px;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Orbs */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(130px);
+      z-index: -1;
+      opacity: 0.16;
+      pointer-events: none;
+    }
+    .orb-1 { width: 500px; height: 500px; background: var(--cyan); top: -100px; left: -100px; }
+    .orb-2 { width: 500px; height: 500px; background: var(--orange); bottom: -120px; right: -120px; }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Sticky Header */
+    header.top-bar {
+      border-bottom: 1px solid var(--border);
+      background: rgba(4, 14, 32, 0.92);
+      backdrop-filter: blur(14px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 12px 0;
+    }
+    .nav-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .brand-logo-img {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+    }
+    .brand-title {
+      font-family: var(--font-brand);
+      font-size: 1.35rem;
+      letter-spacing: 0.5px;
+    }
+    .brand-title span { color: var(--orange); }
+    .badge-role {
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(0, 180, 216, 0.15);
+      color: var(--cyan-light);
+      border: 1px solid rgba(0, 180, 216, 0.3);
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      text-decoration: none;
+      font-family: var(--font-body);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--orange), #e65100);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(255, 109, 0, 0.35);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(255, 109, 0, 0.5);
+    }
+    .btn-whatsapp {
+      background: #25D366;
+      color: #0b2212;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.3);
+    }
+    .btn-whatsapp:hover {
+      transform: translateY(-2px);
+      background: #20ba59;
+    }
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--cyan);
+    }
+
+    /* Live Sync Ribbon */
+    .sync-ribbon {
+      background: rgba(16, 185, 129, 0.1);
+      border-bottom: 1px solid rgba(16, 185, 129, 0.2);
+      padding: 8px 0;
+      font-size: 0.8rem;
+    }
+    .sync-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .sync-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: #34d399;
+    }
+    .sync-status.offline {
+      color: #f59e0b;
+    }
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 8px #34d399;
+      animation: pulse 1.5s infinite;
+    }
+    .sync-status.offline .sync-dot {
+      background: #f59e0b;
+      box-shadow: 0 0 8px #f59e0b;
+    }
+    .user-profile-picker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .user-input {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      outline: none;
+      font-family: var(--font-body);
+    }
+    .user-input:focus {
+      border-color: var(--cyan);
+    }
+    .auth-guest-view, .auth-user-view {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-auth-connect {
+      background: linear-gradient(135deg, #00b4d8, #0077b6);
+      box-shadow: 0 2px 8px rgba(0, 180, 216, 0.35);
+      border: none;
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Tracker Hero & Live Progress */
+    .hero-tracker {
+      background: linear-gradient(140deg, rgba(10, 25, 54, 0.95), rgba(4, 14, 32, 0.98));
+      border: 1px solid rgba(0, 180, 216, 0.3);
+      border-radius: 18px;
+      padding: 30px;
+      margin: 24px 0 32px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-tracker::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 250px;
+      height: 100%;
+      background: radial-gradient(circle at top right, rgba(0, 180, 216, 0.15), transparent 70%);
+      pointer-events: none;
+    }
+    .hero-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .badge-event {
+      background: rgba(255, 109, 0, 0.15);
+      border: 1px solid rgba(255, 109, 0, 0.45);
+      color: var(--orange-light);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .status-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #34d399;
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 8px #34d399;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(0.9); opacity: 0.7; }
+      50% { transform: scale(1.3); opacity: 1; }
+      100% { transform: scale(0.9); opacity: 0.7; }
+    }
+
+    .hero-tracker h1 {
+      font-size: 1.95rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+    .hero-tracker h1 span.gradient {
+      background: linear-gradient(135deg, #ffffff 0%, var(--cyan-light) 50%, var(--orange-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-tracker p.sub {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+      max-width: 850px;
+    }
+
+    /* Progress Bar */
+    .progress-box {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.88rem;
+    }
+    .progress-title {
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .progress-percent {
+      font-family: var(--font-brand);
+      font-size: 1.3rem;
+      color: var(--cyan);
+    }
+    .progress-bar-bg {
+      width: 100%;
+      height: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--orange));
+      border-radius: 20px;
+      transition: width 0.4s ease;
+      box-shadow: 0 0 12px rgba(0, 180, 216, 0.6);
+    }
+    .progress-stats {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    /* Actions helper bar */
+    .control-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .control-strip .info-text {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .control-btns {
+      display: flex;
+      gap: 8px;
+    }
+    .btn-sm {
+      padding: 5px 12px;
+      font-size: 0.78rem;
+      border-radius: 6px;
+    }
+
+    /* ======================================================== */
+    /* VERTICAL TIMELINE ROADMAP */
+    /* ======================================================== */
+    .timeline {
+      position: relative;
+      margin: 20px 0 40px;
+      padding-left: 50px;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 15px;
+      bottom: 20px;
+      left: 20px;
+      width: 4px;
+      background: linear-gradient(180deg, var(--orange) 0%, var(--cyan) 50%, var(--green-success) 100%);
+      border-radius: 4px;
+      opacity: 0.7;
+    }
+
+    /* Step Card */
+    .timeline-node {
+      position: relative;
+      margin-bottom: 35px;
+    }
+    .timeline-node:last-child {
+      margin-bottom: 0;
+    }
+    
+    .timeline-marker {
+      position: absolute;
+      left: -50px;
+      top: 18px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 3px solid var(--cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-brand);
+      font-size: 1.1rem;
+      color: var(--cyan);
+      box-shadow: 0 0 15px rgba(0, 180, 216, 0.4);
+      z-index: 2;
+      transition: all 0.3s ease;
+    }
+    .timeline-node.current .timeline-marker {
+      border-color: var(--orange);
+      color: #fff;
+      background: var(--orange);
+      box-shadow: 0 0 20px rgba(255, 109, 0, 0.7);
+      animation: pulseMarker 2s infinite;
+    }
+    .timeline-node.completed .timeline-marker {
+      border-color: var(--green-success);
+      color: #fff;
+      background: var(--green-success);
+      box-shadow: 0 0 15px rgba(16, 185, 129, 0.5);
+    }
+    @keyframes pulseMarker {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+
+    .node-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      transition: all 0.25s ease;
+      position: relative;
+    }
+    .timeline-node.current .node-card {
+      border-color: rgba(255, 109, 0, 0.45);
+      box-shadow: 0 8px 30px rgba(255, 109, 0, 0.15);
+    }
+    .timeline-node.completed .node-card {
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .node-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .node-date-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--orange);
+      background: rgba(255, 109, 0, 0.12);
+      border: 1px solid rgba(255, 109, 0, 0.3);
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+    .node-status-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .status-in-progress {
+      background: rgba(255, 109, 0, 0.2);
+      color: var(--orange-light);
+      border: 1px solid rgba(255, 109, 0, 0.4);
+    }
+    .status-upcoming {
+      background: rgba(148, 163, 184, 0.12);
+      color: var(--text-muted);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+    .status-done {
+      background: rgba(16, 185, 129, 0.2);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .node-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .node-objective {
+      font-size: 0.88rem;
+      color: var(--cyan-light);
+      margin-bottom: 16px;
+      font-weight: 500;
+    }
+
+    /* Checklist */
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+    .check-item:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(0, 180, 216, 0.25);
+    }
+    .check-item.done {
+      background: rgba(16, 185, 129, 0.07);
+      border-color: rgba(16, 185, 129, 0.25);
+    }
+    .check-item.done .item-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+    .custom-checkbox {
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      border-radius: 6px;
+      border: 2px solid var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+      transition: all 0.2s ease;
+      font-size: 0.75rem;
+      color: transparent;
+    }
+    .check-item.done .custom-checkbox {
+      background: var(--green-success);
+      border-color: var(--green-success);
+      color: #fff;
+    }
+    .item-content {
+      flex: 1;
+    }
+    .item-text {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #e2e8f0;
+      margin-bottom: 2px;
+    }
+    .item-meta {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .tag-boost {
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.12);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .tag-organic {
+      color: var(--cyan-light);
+      background: rgba(0, 180, 216, 0.12);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .tag-vlog {
+      color: #c084fc;
+      background: rgba(139, 92, 246, 0.15);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .author-stamp {
+      color: #93c5fd;
+      font-style: italic;
+      font-size: 0.72rem;
+      background: rgba(59, 130, 246, 0.1);
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    .tag-meeting {
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 1px 7px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+    .tag-logistic {
+      color: #f59e0b;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 1px 7px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    /* Rendez-vous & Réunions Équipe Quick Hub */
+    .meetings-summary-box {
+      background: linear-gradient(135deg, rgba(10, 25, 54, 0.95), rgba(15, 36, 77, 0.85));
+      border: 1px solid rgba(0, 180, 216, 0.35);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+    .meetings-summary-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .meetings-summary-title h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .meetings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+    }
+    .meeting-card-mini {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-left: 3px solid var(--cyan);
+      border-radius: 8px;
+      padding: 10px 12px;
+      transition: all 0.2s ease;
+    }
+    .meeting-card-mini:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(0, 180, 216, 0.4);
+      transform: translateY(-2px);
+    }
+    .meeting-card-mini.featured {
+      border-left-color: var(--orange);
+      background: rgba(255, 109, 0, 0.06);
+    }
+    .meeting-card-mini .m-date {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--orange-light);
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .meeting-card-mini .m-title {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #f1f5f9;
+      line-height: 1.35;
+      margin-bottom: 4px;
+    }
+    .meeting-card-mini .m-desc {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Accordion Drawer */
+    .drawer-toggle {
+      width: 100%;
+      background: var(--bg-card-inner);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 16px;
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .drawer-toggle:hover {
+      background: rgba(0, 180, 216, 0.15);
+      border-color: var(--cyan);
+    }
+    .drawer-toggle .arrow {
+      transition: transform 0.25s ease;
+      color: var(--cyan);
+    }
+    .drawer-toggle.open .arrow {
+      transform: rotate(180deg);
+    }
+
+    .drawer-content {
+      display: none;
+      background: var(--bg-card-inner);
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 10px 10px;
+      padding: 18px;
+      animation: slideDown 0.2s ease;
+    }
+    .drawer-content.open {
+      display: block;
+    }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .kit-section {
+      margin-bottom: 16px;
+    }
+    .kit-section:last-child {
+      margin-bottom: 0;
+    }
+    .kit-subtitle {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--cyan);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .boost-tip {
+      background: rgba(16, 185, 129, 0.08);
+      border-left: 3px solid var(--green-success);
+      padding: 8px 12px;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.82rem;
+      color: #e2e8f0;
+      margin-bottom: 12px;
+    }
+    .script-snippet {
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      white-space: pre-line;
+      line-height: 1.5;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      position: relative;
+    }
+    .btn-copy-mini {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-copy-mini:hover {
+      background: var(--cyan);
+      color: var(--bg-dark);
+    }
+
+    /* ================= Responsive Mobile Styles ================= */
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 12px;
+      }
+      
+      /* Top Sticky Header */
+      header.top-bar {
+        padding: 8px 0;
+      }
+      .nav-flex {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+      .brand-group {
+        justify-content: space-between;
+        width: 100%;
+      }
+      .brand-logo-img {
+        width: 36px;
+        height: 36px;
+      }
+      .brand-title {
+        font-size: 1.15rem;
+      }
+      .badge-role {
+        font-size: 0.65rem;
+        padding: 2px 8px;
+        margin-left: 4px;
+      }
+      .top-actions {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(62px, 1fr));
+        gap: 5px;
+        width: 100%;
+      }
+      .top-actions .btn {
+        justify-content: center;
+        padding: 6px 3px;
+        font-size: 0.72rem;
+        white-space: nowrap;
+        border-radius: 6px;
+      }
+
+      /* Live Sync Ribbon */
+      .sync-ribbon {
+        padding: 8px 0;
+      }
+      .sync-flex {
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        text-align: center;
+      }
+      .sync-status {
+        font-size: 0.74rem;
+        justify-content: center;
+      }
+      #authContainer {
+        width: 100%;
+      }
+      .auth-guest-view {
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 100% !important;
+        gap: 6px !important;
+      }
+      .auth-guest-view .btn-auth-connect {
+        width: 100%;
+        max-width: 290px;
+        padding: 8px 14px;
+        font-size: 0.8rem;
+        justify-content: center;
+      }
+      .auth-user-view {
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 100% !important;
+        gap: 6px !important;
+      }
+
+      /* Hero Tracker */
+      .hero-tracker {
+        padding: 16px 12px;
+        margin: 14px 0 18px;
+        border-radius: 14px;
+      }
+      .hero-badge-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        margin-bottom: 8px;
+      }
+      .badge-event {
+        font-size: 0.68rem;
+        padding: 3px 8px;
+        line-height: 1.3;
+      }
+      .status-indicator {
+        font-size: 0.72rem;
+        padding: 3px 8px;
+      }
+      .hero-tracker h1 {
+        font-size: 1.3rem;
+        line-height: 1.25;
+        margin-bottom: 4px;
+      }
+      .hero-tracker p.sub {
+        font-size: 0.8rem;
+        line-height: 1.4;
+        margin-bottom: 14px;
+      }
+      .progress-box {
+        padding: 12px 10px;
+        border-radius: 10px;
+      }
+      .progress-header {
+        font-size: 0.78rem;
+        margin-bottom: 6px;
+      }
+      .progress-percent {
+        font-size: 1.15rem;
+      }
+      .progress-stats {
+        font-size: 0.7rem;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      /* Controls Strip */
+      .control-strip {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+      .control-strip .info-text {
+        font-size: 0.72rem;
+        text-align: center;
+      }
+      .control-btns {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 5px;
+      }
+      .control-btns .btn-sm {
+        padding: 6px 2px;
+        font-size: 0.68rem;
+        justify-content: center;
+        text-align: center;
+      }
+
+      /* Timeline */
+      .timeline {
+        padding-left: 32px;
+        margin: 10px 0 25px;
+      }
+      .timeline::before {
+        left: 13px;
+        top: 10px;
+      }
+      .timeline-marker {
+        left: -32px;
+        top: 12px;
+        width: 30px;
+        height: 30px;
+        font-size: 0.8rem;
+        border-width: 2px;
+      }
+      .timeline-node {
+        margin-bottom: 20px;
+      }
+      .node-card {
+        padding: 14px 10px;
+        border-radius: 12px;
+      }
+      .node-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+        margin-bottom: 8px;
+      }
+      .node-date-badge {
+        font-size: 0.72rem;
+        padding: 3px 8px;
+      }
+      .node-status-pill {
+        font-size: 0.68rem;
+        padding: 2px 8px;
+      }
+      .node-title {
+        font-size: 1.05rem;
+        line-height: 1.3;
+      }
+      .node-objective {
+        font-size: 0.78rem;
+        margin-bottom: 10px;
+        line-height: 1.35;
+      }
+      .check-item {
+        padding: 8px 8px;
+        gap: 8px;
+      }
+      .custom-checkbox {
+        width: 18px;
+        height: 18px;
+        min-width: 18px;
+        font-size: 0.7rem;
+      }
+      .item-text {
+        font-size: 0.8rem;
+        line-height: 1.35;
+      }
+      .item-meta {
+        font-size: 0.68rem;
+        gap: 4px;
+      }
+      .drawer-toggle {
+        padding: 8px 10px;
+        font-size: 0.72rem;
+      }
+      .drawer-content {
+        padding: 10px 8px;
+      }
+      .kit-subtitle {
+        font-size: 0.75rem;
+      }
+      .boost-tip {
+        font-size: 0.75rem;
+        padding: 6px 8px;
+      }
+      .script-snippet {
+        font-size: 0.72rem;
+        padding: 8px;
+      }
+    }
+
+    /* Modal Authentification Équipe */
+    .auth-modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(4, 14, 32, 0.85);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+    .auth-modal-overlay.active {
+      display: flex;
+      animation: fadeIn 0.25s ease;
+    }
+    .auth-modal {
+      background: linear-gradient(145deg, #0b1a36, #040e20);
+      border: 1px solid rgba(0, 180, 216, 0.35);
+      border-radius: 16px;
+      padding: 24px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+      position: relative;
+    }
+    .auth-modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .auth-modal-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .auth-modal-subtitle {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      line-height: 1.4;
+    }
+    .auth-form-group {
+      margin-bottom: 16px;
+    }
+    .auth-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--cyan-light);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+    .auth-select, .auth-input-pass {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-family: var(--font-body);
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+    .auth-select:focus, .auth-input-pass:focus {
+      border-color: var(--cyan);
+    }
+    .auth-select option {
+      background: #0b1a36;
+      color: #fff;
+    }
+    .auth-error-msg {
+      display: none;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+      font-size: 0.78rem;
+      padding: 8px 10px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+    }
+    .badge-role-auth {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+      background: rgba(0, 180, 216, 0.15);
+      color: var(--cyan-light);
+      border: 1px solid rgba(0, 180, 216, 0.35);
+    }
+
+    /* Panneau Admin Profils & Permissions */
+    .admin-modal {
+      max-width: 620px !important;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .profile-card-item {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .profile-info-block {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .profile-icon-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(0, 180, 216, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      border: 1px solid rgba(0, 180, 216, 0.3);
+    }
+    .profile-name-text {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #fff;
+    }
+    .profile-role-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+    .perm-badge {
+      font-size: 0.68rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .perm-check { background: rgba(16, 185, 129, 0.15); color: #34d399; }
+    .perm-reset { background: rgba(239, 68, 68, 0.15); color: #fca5a5; }
+    .add-profile-panel {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px dashed rgba(0, 180, 216, 0.4);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 16px;
+    }
+    .add-profile-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 550px) {
+      .add-profile-grid { grid-template-columns: 1fr; }
+    }
+    .perm-checkbox-row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin: 10px 0;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .perm-checkbox-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      color: #cbd5e1;
+    }
+
+    /* Print View */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        padding-bottom: 0;
+      }
+      .orb, header.top-bar, .sync-ribbon, .control-strip, .btn-copy-mini, .btn {
+        display: none !important;
+      }
+      .timeline::before {
+        background: #cbd5e1 !important;
+      }
+      .timeline-marker {
+        background: #ffffff !important;
+        border-color: #023e8a !important;
+        color: #023e8a !important;
+        box-shadow: none !important;
+      }
+      .hero-tracker, .node-card, .drawer-content, .drawer-toggle {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        color: #0f172a !important;
+      }
+      .drawer-content {
+        display: block !important;
+      }
+      .node-title, .hero-tracker h1 {
+        color: #023e8a !important;
+      }
+      .hero-tracker h1 span.gradient {
+        -webkit-text-fill-color: #023e8a !important;
+      }
+      .item-text, .kit-subtitle {
+        color: #1e293b !important;
+      }
+      .script-snippet {
+        background: #f8fafc !important;
+        color: #1e293b !important;
+        border: 1px solid #e2e8f0 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Orbs -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <!-- Top Header Navigation -->
+  <header class="top-bar">
+    <div class="container">
+      <div class="nav-flex">
+        <a href="index.html" class="brand-group">
+          <img src="images/Logo.png" alt="EDUCSTARS" class="brand-logo-img">
+          <div>
+            <div class="brand-title">EDUC<span>STARS</span> <span class="badge-role">COLLABORATION TEMPS RÉEL</span></div>
+          </div>
+        </a>
+
+        <div class="top-actions">
+          <button class="btn btn-primary" id="btnTopAuth" onclick="handleTopAuthClick()" title="Se connecter / Profil Équipe" style="background: linear-gradient(135deg, #00b4d8, #0077b6);">
+            🔐 <span id="btnTopAuthText">Connexion</span>
+          </button>
+          <button class="btn btn-primary" id="btnInstallPwa" style="display: none; background: linear-gradient(135deg, #00b4d8, #0077b6);" onclick="installPwaApp()" title="Installer l'application sur votre écran d'accueil">
+            📲 <span>Installer</span>
+          </button>
+          <button class="btn btn-whatsapp" onclick="shareWhatsAppReport()" title="Partager le rapport sur WhatsApp">
+            💬 <span>WhatsApp</span>
+          </button>
+          <button class="btn btn-outline" onclick="copyShareableLink()" title="Copier le lien d'équipe">
+            🔗 <span>Lien</span>
+          </button>
+          <button class="btn btn-outline" onclick="window.print()" title="Exporter en PDF ou imprimer">
+            🖨️ <span>PDF</span>
+          </button>
+          <a href="../index.html" class="btn btn-primary" title="Retour au site officiel EDUCSTARS">
+            🌐 <span>Site</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Cloud Sync Ribbon & Profile Access -->
+  <div class="sync-ribbon">
+    <div class="container">
+      <div class="sync-flex">
+        <div class="sync-status" id="cloudSyncStatus">
+          <span class="sync-dot"></span>
+          <span id="cloudSyncText">🟢 Synchronisé en direct au Cloud</span>
+        </div>
+        <div id="authContainer">
+          <!-- État Visiteur (par défaut) -->
+          <div id="authGuestView" class="auth-guest-view">
+            <span style="color: var(--text-muted); font-size: 0.74rem;">👁️ Mode Visiteur (Lecture seule)</span>
+            <button class="btn btn-primary btn-sm btn-auth-connect" onclick="openAuthModal()">
+              🔐 Connexion Équipe
+            </button>
+          </div>
+          <!-- État Connecté -->
+          <div id="authUserView" class="auth-user-view" style="display: none;">
+            <span class="badge-role-auth" id="currentUserBadge">👑 Profil</span>
+            <button class="btn btn-outline btn-sm" id="btnOpenProfilesAdmin" onclick="openProfilesAdminModal()" style="display: none; padding: 4px 8px; font-size: 0.72rem; border-color: var(--cyan); color: var(--cyan-light);">
+              ⚙️ Gérer Équipe
+            </button>
+            <button class="btn btn-outline btn-sm" onclick="logoutUser()" style="padding: 4px 8px; font-size: 0.72rem;">
+              🚪 Quitter
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Connexion Profil Équipe -->
+  <div class="auth-modal-overlay" id="authModalOverlay">
+    <div class="auth-modal">
+      <button class="auth-modal-close" onclick="closeAuthModal()">✕</button>
+      <div class="auth-modal-title">🔐 Connexion Équipe EDUCSTARS</div>
+      <div class="auth-modal-subtitle" id="authModalSubtitle">
+        Sélectionnez votre profil officiel et entrez votre mot de passe pour cocher et collaborer en direct.
+      </div>
+
+      <div class="auth-error-msg" id="authErrorMsg">
+        ⚠️ Mot de passe incorrect pour ce profil.
+      </div>
+
+      <div class="auth-form-group">
+        <label class="auth-label">Votre Rôle dans l'Équipe :</label>
+        <select class="auth-select" id="authRoleSelect">
+          <!-- Dynamiquement généré depuis Firebase -->
+        </select>
+      </div>
+
+      <div class="auth-form-group">
+        <label class="auth-label">Mot de Passe :</label>
+        <input type="password" class="auth-input-pass" id="authPassInput" placeholder="Entrez votre mot de passe..." onkeydown="if(event.key==='Enter') submitAuthLogin()">
+      </div>
+
+      <div style="display: flex; gap: 8px; margin-top: 10px;">
+        <button class="btn btn-primary" style="flex: 1; justify-content: center;" onclick="submitAuthLogin()">
+          Valider la Connexion
+        </button>
+        <button class="btn btn-outline" onclick="closeAuthModal()">
+          Annuler
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal d'Administration des Profils & Permissions (DG & Développeur/CM) -->
+  <div class="auth-modal-overlay" id="adminProfilesModalOverlay">
+    <div class="auth-modal admin-modal">
+      <button class="auth-modal-close" onclick="closeProfilesAdminModal()">✕</button>
+      <div class="auth-modal-title">⚙️ Gestion des Profils & Permissions (Cloud)</div>
+      <div class="auth-modal-subtitle">
+        Ajoutez de nouveaux rôles, définissez les droits (cocher, réinitialiser) et modifiez les mots de passe. Toute modification s'applique instantanément à l'équipe.
+      </div>
+
+      <!-- Liste des profils actuels -->
+      <div style="margin-bottom: 16px;">
+        <div style="font-size: 0.8rem; font-weight: 700; color: var(--cyan); text-transform: uppercase; margin-bottom: 8px;">
+          Membres Enregistrés dans Firebase :
+        </div>
+        <div id="profilesListContainer">
+          <!-- Liste dynamique injectée par JS -->
+        </div>
+      </div>
+
+      <!-- Formulaire d'ajout d'un nouveau profil -->
+      <div class="add-profile-panel">
+        <div style="font-size: 0.82rem; font-weight: 700; color: #fff; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
+          <span>➕ Ajouter un Nouveau Membre / Rôle</span>
+        </div>
+        
+        <div class="add-profile-grid">
+          <div>
+            <label class="auth-label">Titre Complet du Rôle :</label>
+            <input type="text" class="auth-input-pass" id="newRoleTitle" placeholder="Ex: Responsable Billetterie">
+          </div>
+          <div>
+            <label class="auth-label">Nom Court (Badge) :</label>
+            <input type="text" class="auth-input-pass" id="newRoleShortName" placeholder="Ex: Billetterie">
+          </div>
+        </div>
+
+        <div class="add-profile-grid">
+          <div>
+            <label class="auth-label">Icône / Émoji :</label>
+            <select class="auth-select" id="newRoleIcon">
+              <option value="👔">👔 Coordinateur</option>
+              <option value="🎟️">🎟️ Billetterie</option>
+              <option value="⚖️">⚖️ Arbitrage / Jury</option>
+              <option value="📸">📸 Photographe</option>
+              <option value="📢">📢 Animateur Terrain</option>
+              <option value="🤝">🤝 Partenariats</option>
+              <option value="⭐">⭐ Équipe Star</option>
+            </select>
+          </div>
+          <div>
+            <label class="auth-label">Mot de Passe :</label>
+            <input type="text" class="auth-input-pass" id="newRolePass" placeholder="Ex: PASS2026">
+          </div>
+        </div>
+
+        <div class="perm-checkbox-row">
+          <label>
+            <input type="checkbox" id="newRoleCanCheck" checked>
+            <span>✅ Peut valider des tâches</span>
+          </label>
+          <label>
+            <input type="checkbox" id="newRoleCanReset">
+            <span>⚠️ Peut réinitialiser la feuille de route</span>
+          </label>
+        </div>
+
+        <button class="btn btn-primary btn-sm" style="width: 100%; justify-content: center; margin-top: 6px;" onclick="addNewProfileToFirebase()">
+          ➕ Enregistrer ce Nouveau Profil dans Firebase
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- Hero Tracker Banner -->
+    <section class="hero-tracker">
+      <div class="hero-badge-row">
+        <div class="badge-event">
+          ⭐ ÉVÉNEMENT MAJEUR : ALL STAR DAYS • 18, 19 & 20 DÉCEMBRE
+        </div>
+        <div class="status-indicator">
+          <span class="pulse-dot"></span>
+          <span id="currentStatusText">📍 ÉTAPE 1 EN COURS : Clôture Prospection 20 Collèges & Recouvrement Vague 1</span>
+        </div>
+      </div>
+
+      <h1>
+        Feuille de Route & <span class="gradient">Tracker Collaboratif CM</span>
+      </h1>
+      <p class="sub">
+        Suivez pas à pas la progression réelle vers les <strong>ALL STAR DAYS</strong>. Chaque action cochée est <strong>synchronisée en temps réel</strong> sur les écrans de toute l'équipe EDUCSTARS.
+      </p>
+
+      <!-- Interactive Progress Bar -->
+      <div class="progress-box">
+        <div class="progress-header">
+          <div class="progress-title">
+            <span>📊 Progression Globale de la Campagne</span>
+          </div>
+          <div class="progress-percent" id="progressPercent">0%</div>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressBarFill"></div>
+        </div>
+        <div class="progress-stats">
+          <span id="progressTasksCount">0 sur 34 tâches validées</span>
+          <span>Dernière étape : Bilan Post-Compétition (Janvier)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Controls Strip -->
+    <div class="control-strip">
+      <div class="info-text">
+        💡 <em>Cochez une tâche pour la valider ensemble. Vos coéquipiers verront instantanément la mise à jour sur leur écran.</em>
+      </div>
+      <div class="control-btns">
+        <button class="btn btn-outline btn-sm" onclick="expandAllDrawers(true)">
+          📂 Tout Déplier
+        </button>
+        <button class="btn btn-outline btn-sm" onclick="expandAllDrawers(false)">
+          📁 Tout Replier
+        </button>
+        <button class="btn btn-outline btn-sm" id="btnResetChecklist" style="color: #f87171; display: none;" onclick="resetChecklist()">
+          🔄 Réinitialiser
+        </button>
+      </div>
+    </div>
+
+    <!-- Rendez-vous & Réunions Clés Équipe Quick Hub -->
+    <div class="meetings-summary-box">
+      <div class="meetings-summary-title">
+        <h3>📅 Agenda Stratégique — Rendez-vous & Réunions Équipe EDUC STARS</h3>
+        <span class="tag-meeting">⭐ Calendrier Officiel Mis à Jour</span>
+      </div>
+      <div class="meetings-grid">
+        <div class="meeting-card-mini">
+          <div class="m-date">🗓️ Samedi 14 ou Dimanche 15 Nov.</div>
+          <div class="m-title">Rendez-vous Général Mi-Parcours</div>
+          <div class="m-desc">Revue d'avancement des répétitions collèges, validation des fiches INTS et premier point de cadrage.</div>
+        </div>
+
+        <div class="meeting-card-mini">
+          <div class="m-date">🗓️ Samedi 21 ou Dimanche 22 Nov.</div>
+          <div class="m-title">Rendez-vous Partenaires & Général</div>
+          <div class="m-desc">Grande réunion institutionnelle avec les partenaires et dirigeants des collèges participants.</div>
+        </div>
+
+        <div class="meeting-card-mini featured">
+          <div class="m-date">🗓️ Samedi 28 Novembre</div>
+          <div class="m-title">Grand Point Opérationnel & Répétitions</div>
+          <div class="m-desc">Bilan prospection & dernière étape répétitions (Pôle Danse) • Rendez-vous Logistique & besoins matériel • Point des contacts.</div>
+        </div>
+
+        <div class="meeting-card-mini featured">
+          <div class="m-date">🗓️ Samedi 05 Décembre</div>
+          <div class="m-title">Réunion Générale & Préparation Terrain</div>
+          <div class="m-desc">Point des ventes de tickets & stands • Point logistique • Début du sarclage du terrain Don Bosco & démarches sanitaires.</div>
+        </div>
+
+        <div class="meeting-card-mini">
+          <div class="m-date">🗓️ Semaine du 07 au 13 Décembre</div>
+          <div class="m-title">Semaine Clé : Dossiers, Transports & Partenariats</div>
+          <div class="m-desc">Mise à jour documents & autorisations • Bilan trajets transports • Derniers partenariats • Partage des tickets numérotés (12 Déc.).</div>
+        </div>
+
+        <div class="meeting-card-mini featured">
+          <div class="m-date">🗓️ Mercredi 16 Décembre</div>
+          <div class="m-title">Dernière Réunion Générale Organisateurs</div>
+          <div class="m-desc">Ultime réunion générale des membres organisateurs EDUC STARS et calage final de tous les préparatifs avant le Jour J (18 Déc.).</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- TIMELINE CHRONOLOGIQUE VERTICALE -->
+    <!-- ======================================================== -->
+    <div class="timeline" id="timelineRoadmap">
+
+      <!-- ================= ÉTAPE 1 ================= -->
+      <div class="timeline-node current" id="node-step1" data-step="1">
+        <div class="timeline-marker">01</div>
+        <div class="node-card">
+          <div class="node-header">
+            <div class="node-date-badge">🗓️ Semaine du 20 au 30 Octobre • Clôture en cours</div>
+            <div class="node-status-pill status-in-progress" id="pill-step1">📍 En cours</div>
+          </div>
+          <h2 class="node-title">ÉTAPE 1 : Prospection Terrain & Recouvrement Vague 1</h2>
+          <div class="node-objective">🎯 Objectif : Atteindre le quota ferme de 20 collèges (Saison 1), fixer les paiements (3 500 FCFA) et encaisser la Vague 1 (30 Octobre).</div>
+
+          <ul class="checklist">
+            <li class="check-item" onclick="toggleTask('t1_1')">
+              <div class="custom-checkbox" id="chk_t1_1">✓</div>
+              <div class="item-content">
+                <div class="item-text">Clôturer les prospections terrain menées par le binôme (Promoteur & Keph) pour sécuriser le quota ferme de 20 collèges pour la Saison 1.</div>
+                <div class="item-meta">
+                  <span>Canal : Terrain / Binôme Direction</span>
+                  <span class="author-stamp" id="author_t1_1"></span>
+                </div>
+              </div>
+            </li>
+
+            <li class="check-item" onclick="toggleTask('t1_2')">
+              <div class="custom-checkbox" id="chk_t1_2">✓</div>
+              <div class="item-content">
+                <div class="item-text">Fixer et communiquer le calendrier officiel de paiement des participations (3 500 FCFA) entre lundi et mardi de cette semaine aux directions d'écoles.</div>
+                <div class="item-meta">
+                  <span>Livrable : Échéancier officiel communiqué</span>
+                  <span class="author-stamp" id="author_t1_2"></span>
+                </div>
+              </div>
+            </li>
+
+            <li class="check-item" onclick="toggleTask('t1_3')">
+              <div class="custom-checkbox" id="chk_t1_3">✓</div>
+              <div class="item-content">
+                <div class="item-text"><strong>Recouvrement Vague 1 (Établissements déjà validés) :</strong> Recouvrer les cotisations de 3 500 FCFA avec date limite stricte au <strong>30 Octobre</strong> (suivi logistique assuré).</div>
+                <div class="item-meta">
+                  <span>Finance : Échéance Vague 1 au 30 Octobre</span>
+                  <span class="author-stamp" id="author_t1_3"></span>
+                </div>
+              </div>
+            </li>
+
+            <li class="check-item" onclick="toggleTask('t1_5')">
+              <div class="custom-checkbox" id="chk_t1_5">✓</div>
+              <div class="item-content">
+                <div class="item-text">Publier l'annonce officielle « ALL STAR DAYS 2026 » et lancer la campagne de cadrage sur Facebook et Instagram.</div>
+                <div class="item-meta">
+                  <span class="tag-boost">🔥 À Booster (Cible Parents & Écoles)</span>
+                  <span class="author-stamp" id="author_t1_5"></span>
+                </div>
+              </div>
+            </li>
+          </ul>
+
+          <!-- Accordion Drawer 1 -->
+          <button class="drawer-toggle" onclick="toggleDrawer('drawer1', this)">
+            <span>📂 Voir le Kit CM & Convocations Directeurs (Étape 1)</span>
+            <span class="arrow">▼</span>
+          </button>
+          <div class="drawer-content" id="drawer1">
+            <div class="kit-section">
+              <div class="kit-subtitle">🏛️ Dispositif Conférence Officielle (Don Bosco)</div>
+              <div class="boost-tip">
+                <strong>Lieu :</strong> Collège Don Bosco • <strong>Date :</strong> À confirmer.<br>
+                <strong>Invités :</strong> Chefs d'établissement, Censeurs, Coordonnateurs EPS et Assistants des 20 collèges.<br>
+                <strong>Ordre du jour :</strong> Présentation du règlement officiel, tirage au sort des poules, validation des dates de répétitions (Mercredis, Vendredis, Samedis) et cadrage de sécurité.
+              </div>
+            </div>
+
+            <div class="kit-section">
+              <div class="kit-subtitle">📲 Message WhatsApp Officiel pour Directeurs (Échéance 30 Octobre)</div>
+              <div class="script-snippet" id="copy-script-step1">
+Monsieur / Madame le Chef d'Établissement,
+
+Toute la direction du projet EDUCSTARS tient à saluer votre engagement pour la jeunesse et l'excellence scolaire.
+
+Dans le cadre du lancement des ALL STAR DAYS 2026 (18, 19 et 20 Décembre), nous vous confirmons que votre établissement fait officiellement partie des 20 collèges retenus pour cette Saison 1.
+
+📌 *DATES CLÉS DE CETTE SEMAINE :*
+1️⃣ *Paiement des participations (3 500 FCFA / participant) :* La date limite de règlement des cotisations pour votre établissement est fixée au *30 Octobre au plus tard*.
+2️⃣ *Première Conférence Officielle :* La date et les modalités de la réunion de cadrage à Don Bosco vous seront communiquées très prochainement.
+
+Nos équipes logistiques restent à votre entière disposition pour le retrait des fiches et la délivrance des reçus officiels.
+
+Très cordialement,
+Le Promoteur & la Direction EDUCSTARS
+Contact Coordination : [Numéro Officiel]
+                <button class="btn-copy-mini" onclick="copySnippetText('copy-script-step1')">📋 Copier</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ================= ÉTAPE 2 ================= -->
+      <div class="timeline-node" id="node-step2" data-step="2">
+        <div class="timeline-marker">02</div>
+        <div class="node-card">
+          <div class="node-header">
+            <div class="node-date-badge">🗓️ 04 Novembre au 16 Décembre • Cycle Répétitions & INTS</div>
+            <div class="node-status-pill status-upcoming" id="pill-step2">À venir</div>
+          </div>
+          <h2 class="node-title">ÉTAPE 2 : Répétitions, Entraînements Foot & Fiches INTS (04 Nov. – 16 Déc.)</h2>
+          <div class="node-objective">🎯 Objectif : Dérouler le cycle complet de 6 semaines de répétitions (Mercredi, Vendredi, Samedi), intensifier les entraînements de l'équipe de foot, déployer les fiches INTS et produire les Home Vidéos en classe.</div>
+
+          <ul class="checklist">
+            <li class="check-item" onclick="toggleTask('t2_1')">
+              <div class="custom-checkbox" id="chk_t2_1">✓</div>
+              <div class="item-content">
+                <div class="item-text"><strong>04 Novembre :</strong> Lancement officiel des répétitions (cycle continu jusqu'au 16 Décembre) et des entraînements intensifs de l'équipe de foot avec les coachs.</div>
+                <div class="item-meta">
+                  <span>Terrain : Entraînements Foot & Répétitions (Mer / Ven / Sam)</span>
+                  <span class="author-stamp" id="author_t2_1"></span>
+                </div>
+              </div>
+            </li>
+
+            <li class="check-item" onclick="toggleTask('t2_2')">
+              <div class="custom-checkbox" id="chk_t2_2">✓</div>
+              <div class="item-content">
+                <div class="item-text"><strong>Mise en place et déploiement des fiches INTS :</strong> Centralisation des fiches d'inscriptions, compositions des équipes par pôle et collecte des données administratives par établissement.</div>
+                <div class="item-meta">
+                  <span>Livrable : Fiches INTS déployées & renseignées</span>
+                  <span class="author-stamp" id="author_t2_2"></span>
+                </div>
+              </div>
+            </li>
+
+            <li class="check-item" onclick="toggleTask('t2_3')">
+              <div class="custom-checkbox" id="chk_t2_3">✓</div>
+              <div class="item-content">
+                <div class="item-text">Démarrer les créations de contenus & « Home Vidéos » directement dans les classes et aux entraînements dès les premières séances de répétition.</div>
+                <div class="item-meta">
+                  <span class="tag-vlog">🎬 Format Signature : Home Vidéos & Vlogs</span>
+                  <span class="author-stamp" id="author_t2_3"></span>
+                </div>
+              </div>
+            </li>
+
+            <li class="check-item" onclick="toggleTask('t2_4')">
+              <div class="custom-checkbox" id="chk_t2_4">✓</div>
+              <div class="item-content">
+                <div class="item-text">Diffusion des premiers teasers d'entraînement et des répétitions sur TikTok, Instagram Reels et Facebook.</div>
+                <div class="item-meta">
+                  <span class="tag-boost">🔥 À Booster (13-18 ans Bénin)</span>
+                  <span class="author-stamp" id="author_t2_4"></span>
+                </div>
+              </div>
+            </li>
+
+            <li class="check-item" onclick="toggleTask('t2_5')">
+              <div class="custom-checkbox" id="chk_t2_5">✓</div>
+              <div class="item-content">
+                <div class="item-text"><strong>Samedi 14 ou Dimanche 15 Novembre — Rendez-vous Général de Mi-Parcours :</strong> Réunion d'alignement générale de l'équipe EDUC STARS pour faire le point sur l'avancement des répétitions scolaires, la collecte des fiches INTS et le suivi opérationnel.</div>
+                <div class="item-meta">
+                  <span class="tag-meeting">👥 Rendez-vous Général</span>
+                  <span>Point Répétitions & Fiches INTS</span>
+                  <span class="author-stamp" id="author_t2_5"></span>
+                </div>
+              </div>
+            </li>
+          </ul>
+
+          <!-- Drawer 2 -->
+          <button class="drawer-toggle" onclick="toggleDrawer('drawer2', this)">
+            <span>📂 Voir le Protocole Home Vidéos en Classe & Planning Hebdomadaire des Répétitions</span>
+            <span class="arrow">▼</span>
+          </button>
+          <div class="drawer-content" id="drawer2">
+            <div class="kit-section">
+              <div class="kit-subtitle">📅 Rythme Hebdomadaire des Répétitions & Entraînements (04 Nov. – 16 Déc.)</div>
+              <div class="boost-tip">
+                • <strong>Mercredi Après-Midi :</strong> Séances techniques, ateliers danse / gaming et point d'avancement fiches INTS.<br>
+                • <strong>Vendredi Après-Midi :</strong> Tactiques foot, répétitions collectives et captation des Home Vidéos de classe.<br>
+                • <strong>Samedi Matin :</strong> Matchs amicaux de préparation foot et battles tests.
+              </div>
+            </div>
+
+            <div class="kit-section">
+              <div class="kit-subtitle">🎬 Check-list Prise de Vue « Home Vidéos » en Classe</div>
+              <div class="boost-tip">
+                1. <strong>Arrivée en classe :</strong> Plan énergique avec les élèves en tenue ou blason de l'école.<br>
+                2. <strong>Le Cri de Guerre :</strong> Une phrase scandée par les élèves pour défier les autres collèges.<br>
+                3. <strong>Interview flash de 15 secondes :</strong> Le capitaine de foot ou le lead danseur qui annonce la couleur.<br>
+                4. <strong>Format :</strong> 100% vertical 9:16 pour TikTok & Reels avec musique tendance.
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ================= ÉTAPE 3 ================= -->
+      <div class="timeline-node" id="node-step3" data-step="3">
+        <div class="timeline-marker">03</div>
+        <div class="node-card">
+          <div class="node-header">
+            <div class="node-date-badge">🗓️ 09 Novembre au 27 Novembre • Campagne, Ventes & Partenaires</div>
+            <div class="node-status-pill status-upcoming" id="pill-step3">À venir</div>
+          </div>
+          <h2 class="node-title">ÉTAPE 3 : Annonce Officielle (09 Nov.), Vente Billetterie, Réunion Partenaires (21 Nov.) & Clôture Retardataires (27 Nov.)</h2>
+          <div class="node-objective">🎯 Objectif : Lancer la grande campagne médiatique du 09 Novembre, diffuser l'affiche officielle et stands, ouvrir la billetterie, animer la réunion officielle des partenaires (21 Nov.) et clore le dernier délai extra pour les retardataires (27 Nov.).</div>
+
+          <ul class="checklist">
+            <li class="check-item" onclick="toggleTask('t3_1')">
+              <div class="custom-checkbox" id="chk_t3_1">✓</div>
+              <div class="item-content">
+                <div class="item-text"><strong>09 Novembre — Grande Communication All Stars Days :</strong> Communication générale sur le All Stars Days d'EDUCSTARS et révélation de <strong>l'Affiche Officielle</strong> et de <strong>l'Affiche des Stands</strong>.</div>
+                <div class="item-meta">
+                  <span class="tag-boost">🔥 Publication Majeure : Affiche Officielle & Stands</span>
+                  <span class="author-stamp" id="author_t3_1"></span>
+                </div>
+              </div>
+            </li>
+
+            <li class="check-item" onclick="toggleTask('t3_2')">
+              <div class="custom-checkbox" id="chk_t3_2">✓</div>
+              <div class="item-content">
+                <div class="item-text"><strong>09 Novembre — Contenus & Billetterie :</strong> Réalisation et publication des différents contenus spécifiques par établissement, et coup d'envoi officiel des <strong>ventes de tickets Spectateurs</strong>.</div>
+                <div class="item-meta">
+                  <span>Billetterie : Début de vente des tickets Spectateurs</span>
+                  <span class="author-stamp" id="author_t3_2"></span>
+                </div>
+              </div>
+            </li>
+
+            <li class="check-item" onclick="toggleTask('t3_3')">
+              <div class="custom-checkbox" id="chk_t3_3">✓</div>
+              <div class="item-content">
+                <div class="item-text">Mobilisation terrain dans les collèges : distribution des flyers de commande et implication des ambassadeurs/relais pour atteindre 100+ spectateurs payants par grand établissement.</div>
+                <div class="item-meta">
+                  <span>Terrain : Mobilisation intra-scolaire</span>
+                  <span class="author-stamp" id="author_t3_3"></span>
+                </div>
+              </div>
+            </li>
+
+            <li class="check-item" onclick="toggleTask('t3_4')">
+              <div class="custom-checkbox" id="chk_t3_4">✓</div>
+              <div class="item-content">
+                <div class="item-text"><strong>Samedi 21 ou Dimanche 22 Novembre — Rendez-vous Partenaires & Général :</strong> Grande réunion officielle avec l'ensemble des <strong>Partenaires</strong> et les <strong>dirigeants des établissements participants</strong>.</div>
+                <div class="item-meta">
+                  <span class="tag-meeting">👥 Rendez-vous Partenaires & Général</span>
+                  <span>Dirigeants & Partenaires (21-22 Nov.)</span>
+                  <span class="author-stamp" id="author_t3_4"></span>
+                </div>
+              </div>
+            </li>
+
+            <li class="check-item" onclick="toggleTask('t3_5')">
+              <div class="custom-checkbox" id="chk_t3_5">✓</div>
+              <div class="item-content">
+                <div class="item-text"><strong>27 Novembre — Clôture Délai Extra Retardataires :</strong> Dernière semaine pour clore définitivement le dernier délai (Extra) pour les établissements enregistrés en retard. Verrouillage absolu des inscriptions.</div>
+                <div class="item-meta">
+                  <span>Date butoir : Fin Délai Extra au 27 Novembre</span>
+                  <span class="author-stamp" id="author_t3_5"></span>
+                </div>
+              </div>
+            </li>
+
+            <li class="check-item" onclick="toggleTask('t3_6')">
+              <div class="custom-checkbox" id="chk_t3_6">✓</div>
+              <div class="item-content">
+                <div class="item-text">Finalisation des réservations des emplacements de Stands et calage du conducteur artistique des 3 jours de tournoi.</div>
+                <div class="item-meta">
+                  <span>B2B / Régie : Stands & Conducteur 3 Jours</span>
+                  <span class="author-stamp" id="author_t3_6"></span>
+                </div>
+              </div>
+            </li>
+
+            <li class="check-item" onclick="toggleTask('t3_7')">
+              <div class="custom-checkbox" id="chk_t3_7">✓</div>
+              <div class="item-content">
+                <div class="item-text"><strong>Samedi 28 Novembre — Équipe de Prospection Générale :</strong> Bilan de performance global et dernière étape des répétitions en collaboration avec le pôle Culturel « Danse ».</div>
+                <div class="item-meta">
+                  <span class="tag-meeting">🎯 Prospection & Pôle Danse</span>
+                  <span>Bilan Performance & Répétitions Finales</span>
+                  <span class="author-stamp" id="author_t3_7"></span>
+                </div>
+              </div>
+            </li>
+
+            <li class="check-item" onclick="toggleTask('t3_8')">
+              <div class="custom-checkbox" id="chk_t3_8">✓</div>
+              <div class="item-content">
+                <div class="item-text"><strong>Samedi 28 Novembre — Rendez-vous Équipe Logistique :</strong> Cadrage opérationnel et mise en place complète de la liste des besoins en matériel pour le festival.</div>
+                <div class="item-meta">
+                  <span class="tag-logistic">🚚 Logistique</span>
+                  <span>Besoins Matériel Festival</span>
+                  <span class="author-stamp" id="author_t3_8"></span>
+                </div>
+              </div>
+            </li>
+
+            <li class="check-item" onclick="toggleTask('t3_9')">
+              <div class="custom-checkbox" id="chk_t3_9">✓</div>
+              <div class="item-content">
+                <div class="item-text"><strong>Samedi 28 Novembre — Contacts & Réseau Logistique :</strong> Faire le point consolidé des contacts et prestataires à mettre à disposition de l'équipe logistique.</div>
+                <div class="item-meta">
+                  <span class="tag-logistic">📞 Coordination Contacts</span>
+                  <span>Ressources Équipe Logistique</span>
+                  <span class="author-stamp" id="author_t3_9"></span>
+                </div>
+              </div>
+            </li>
+          </ul>
+
+          <!-- Drawer 3 -->
+          <button class="drawer-toggle" onclick="toggleDrawer('drawer3', this)">
+            <span>📂 Voir le Kit Vente Billetterie Intra-Scolaire, Grands Effectifs & Offre Stands</span>
+            <span class="arrow">▼</span>
+          </button>
+          <div class="drawer-content" id="drawer3">
+            <div class="kit-section">
+              <div class="kit-subtitle">🎟️ Stratégie Billetterie Intra-Scolaire (Vente par les Élèves & Relais)</div>
+              <div class="boost-tip">
+                • <strong>Principe :</strong> Chaque participant est un ambassadeur qui motive son groupe d'amis et ses parents.<br>
+                • <strong>Objectif Grands Établissements :</strong> Dans les collèges à 200-300 élèves (ex: Don Bosco), convertir 60 participants en levier pour vendre 100 à 150 tickets spectateurs supplémentaires.<br>
+                • <strong>Relais Locaux :</strong> Les coachs et équipes de contact dans chaque école centralisent les précommandes sur les fiches de souscription.
+              </div>
+            </div>
+
+            <div class="kit-section">
+              <div class="kit-subtitle">🤝 Argumentaire Sponsoring & Emplacements Stands Événement</div>
+              <div class="script-snippet" id="copy-script-step3-b2b">
+"Rejoignez l'arène des ALL STAR DAYS 2026 !
+Du 18 au 20 Décembre, plus de 20 collèges et des milliers de jeunes, parents et éducateurs réunis en un seul lieu.
+Assurez votre visibilité de marque, positionnez votre stand commercial ou animez un espace d'activation directe auprès de la jeunesse béninoise.
+Dossier Partenaires & Réservation Stand disponibles auprès de notre Direction Partenariats."
+                <button class="btn-copy-mini" onclick="copySnippetText('copy-script-step3-b2b')">📋 Copier</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ================= ÉTAPE 4 ================= -->
+      <div class="timeline-node" id="node-step4" data-step="4">
+        <div class="timeline-marker">04</div>
+        <div class="node-card">
+          <div class="node-header">
+            <div class="node-date-badge">🗓️ 05 au 16 Décembre • Préparation Terrain, Billetterie, Dossiers & Clôture</div>
+            <div class="node-status-pill status-upcoming" id="pill-step4">À venir</div>
+          </div>
+          <h2 class="node-title">ÉTAPE 4 : Réunion Générale & Sarclage Don Bosco (05 Déc.), Semaine Clé Dossiers & Transports (07-13 Déc.) et Clôture Générale (16 Déc.)</h2>
+          <div class="node-objective">🎯 Objectif : Réunion générale du 05 Déc. (billetterie, stands, sarclage Don Bosco et démarches sanitaires), bouclage des autorisations, trajets transports et partenariats (07-13 Déc.), sécurisation billetterie (12 Déc.) et ultime réunion générale des membres organisateurs (16 Déc.).</div>
+
+          <ul class="checklist">
+            <li class="check-item" onclick="toggleTask('t4_1')">
+              <div class="custom-checkbox" id="chk_t4_1">✓</div>
+              <div class="item-content">
+                <div class="item-text"><strong>Samedi 05 Décembre — Réunion Générale & Points Ventes :</strong> Réunion générale de l'équipe EDUC STARS, point d'étape consolidé sur les ventes de tickets et l'état des réservations de stands.</div>
+                <div class="item-meta">
+                  <span class="tag-meeting">👥 Réunion Générale</span>
+                  <span>Point Ventes Tickets & Stands</span>
+                  <span class="author-stamp" id="author_t4_1"></span>
+                </div>
+              </div>
+            </li>
+
+            <li class="check-item" onclick="toggleTask('t4_2')">
+              <div class="custom-checkbox" id="chk_t4_2">✓</div>
+              <div class="item-content">
+                <div class="item-text"><strong>Samedi 05 Décembre — Préparation Terrain Don Bosco & Sanitaire :</strong> Point logistique terrain, lancement du sarclage et nettoyage du terrain de Don Bosco ainsi que l'exécution des démarches sanitaires nécessaires.</div>
+                <div class="item-meta">
+                  <span class="tag-logistic">🌱 Terrain & Hygiène</span>
+                  <span>Sarclage Don Bosco & Démarches Sanitaires</span>
+                  <span class="author-stamp" id="author_t4_2"></span>
+                </div>
+              </div>
+            </li>
+
+            <li class="check-item" onclick="toggleTask('t4_3')">
+              <div class="custom-checkbox" id="chk_t4_3">✓</div>
+              <div class="item-content">
+                <div class="item-text"><strong>Semaine du 07 au 13 Décembre — Documents Officiels & Transports :</strong> Mise à jour et validation des derniers documents et autorisations administratives de l'événement, bilan et explication détaillée des trajets des transports pour les collèges.</div>
+                <div class="item-meta">
+                  <span class="tag-logistic">📄 Autorisations & Transports</span>
+                  <span>Dossiers Officiels & Plan Trajets</span>
+                  <span class="author-stamp" id="author_t4_3"></span>
+                </div>
+              </div>
+            </li>
+
+            <li class="check-item" onclick="toggleTask('t4_4')">
+              <div class="custom-checkbox" id="chk_t4_4">✓</div>
+              <div class="item-content">
+                <div class="item-text"><strong>Semaine du 07 au 13 Décembre — Derniers Partenariats :</strong> Finalisation et signature des derniers accords de partenariats et dotations pour le festival.</div>
+                <div class="item-meta">
+                  <span class="tag-organic">🤝 Partenariats Clôture</span>
+                  <span>Accords & Dotations</span>
+                  <span class="author-stamp" id="author_t4_4"></span>
+                </div>
+              </div>
+            </li>
+
+            <li class="check-item" onclick="toggleTask('t4_5')">
+              <div class="custom-checkbox" id="chk_t4_5">✓</div>
+              <div class="item-content">
+                <div class="item-text"><strong>12 Décembre — Bilan & Sécurisation Billetterie :</strong> Bilan consolidé des ventes et partage des tickets officiels avec attribution des <strong>numéros de série</strong> aux participants et coordinateurs.</div>
+                <div class="item-meta">
+                  <span>Logistique / Sécurité : Partage tickets & numéros de série (12 Déc.)</span>
+                  <span class="author-stamp" id="author_t4_5"></span>
+                </div>
+              </div>
+            </li>
+
+            <li class="check-item" onclick="toggleTask('t4_6')">
+              <div class="custom-checkbox" id="chk_t4_6">✓</div>
+              <div class="item-content">
+                <div class="item-text"><strong>Mercredi 16 Décembre — Dernière Réunion Générale des Membres Organisateurs :</strong> Ultime réunion générale de l'ensemble des membres organisateurs de EDUC STARS, répétition générale sur site et mise au point définitive des derniers détails des préparatifs.</div>
+                <div class="item-meta">
+                  <span class="tag-meeting">⭐ Dernière Réunion Générale Organisateurs</span>
+                  <span>Mise au point préparatifs finaux (16 Déc.)</span>
+                  <span class="author-stamp" id="author_t4_6"></span>
+                </div>
+              </div>
+            </li>
+
+            <li class="check-item" onclick="toggleTask('t4_7')">
+              <div class="custom-checkbox" id="chk_t4_7">✓</div>
+              <div class="item-content">
+                <div class="item-text">Diffusion des Cartes « Pépites All Star Days » et briefing général technique final (régie sono, écrans géants, jurys, sécurité et encadreurs).</div>
+                <div class="item-meta">
+                  <span class="tag-boost">🔥 À Booster (Hype J-2 & Briefing Staff)</span>
+                  <span class="author-stamp" id="author_t4_7"></span>
+                </div>
+              </div>
+            </li>
+          </ul>
+
+          <!-- Drawer 4 -->
+          <button class="drawer-toggle" onclick="toggleDrawer('drawer4', this)">
+            <span>📂 Voir le Protocole de Clôture du Mercredi 16 Décembre & Hooks TikTok</span>
+            <span class="arrow">▼</span>
+          </button>
+          <div class="drawer-content" id="drawer4">
+            <div class="kit-section">
+              <div class="kit-subtitle">🎫 Protocole 12 & 16 Décembre (J-6 et J-2 avant le Jour J)</div>
+              <div class="boost-tip">
+                • <strong>12 Décembre :</strong> Pointage de la caisse billetterie, validation de la souche et affectation des numéros de série uniques.<br>
+                • <strong>16 Décembre :</strong> Conseil de clôture rassemblant la direction, les coachs et les chefs de pôle pour valider le top départ officiel du 18 Décembre.<br>
+                • <strong>Consignes sécurités & horaires :</strong> Remise de la notice d'accueil pour le Vendredi matin (Pôle Foot).
+              </div>
+            </div>
+
+            <div class="kit-section">
+              <div class="kit-subtitle">⚡ 3 Hooks TikTok Spécial Répétitions</div>
+              <div class="boost-tip">
+                • <strong>Hook 1 :</strong> <em>"Regardez cette passe aveugle à l'entraînement du Collège [Nom]... Qui pense pouvoir les arrêter le 18 décembre ?"</em><br>
+                • <strong>Hook 2 :</strong> <em>"La battle de danse entre la troupe de [Collège A] et [Collège B] a déjà commencé pendant les répétitions !"</em><br>
+                • <strong>Hook 3 :</strong> <em>"On a testé le meilleur joueur FIFA du collège... Il n'a pas perdu un seul match de l'après-midi !"</em>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ================= ÉTAPE 5 ================= -->
+      <div class="timeline-node" id="node-step5" data-step="5">
+        <div class="timeline-marker">05</div>
+        <div class="node-card">
+          <div class="node-header">
+            <div class="node-date-badge">🗓️ 18, 19 & 20 Décembre • JOUR J</div>
+            <div class="node-status-pill status-upcoming" id="pill-step5">Le Grand Rendez-Vous</div>
+          </div>
+          <h2 class="node-title">ÉTAPE 5 : Les ALL STAR DAYS (Les 3 Jours de Compétition)</h2>
+          <div class="node-objective">🎯 Objectif : Assurer une couverture médiatique en direct, vibrer avec les supporters et célébrer les lauréats.</div>
+
+          <ul class="checklist">
+            <li class="check-item" onclick="toggleTask('t5_1')">
+              <div class="custom-checkbox" id="chk_t5_1">✓</div>
+              <div class="item-content">
+                <div class="item-text"><strong>VENDREDI 18 DÉC • PÔLE FOOTBALL ⚽ :</strong> Live scores sur WhatsApp, buts et arrêts décisifs sur TikTok/Facebook, élection du MVP du jour.</div>
+                <div class="item-meta">
+                  <span class="tag-boost">🔥 Live Boosté (Temps forts)</span>
+                  <span class="author-stamp" id="author_t5_1"></span>
+                </div>
+              </div>
+            </li>
+
+            <li class="check-item" onclick="toggleTask('t5_2')">
+              <div class="custom-checkbox" id="chk_t5_2">✓</div>
+              <div class="item-content">
+                <div class="item-text"><strong>SAMEDI 19 DÉC • PÔLE GAMING & eSPORT 🎮 :</strong> Retransmission des phases finales eSport sur écran géant et stream YouTube, interviews flash des gamers.</div>
+                <div class="item-meta">
+                  <span class="tag-organic">🌿 Stream YouTube & Clips TikTok</span>
+                  <span class="author-stamp" id="author_t5_2"></span>
+                </div>
+              </div>
+            </li>
+
+            <li class="check-item" onclick="toggleTask('t5_3')">
+              <div class="custom-checkbox" id="chk_t5_3">✓</div>
+              <div class="item-content">
+                <div class="item-text"><strong>DIMANCHE 20 DÉC • PÔLE DANSE & SACRE FINAL 💃🏆 :</strong> Grandes battles de danse, remise solennelle des trophées, bourses et grand sacre du collège champion 2026.</div>
+                <div class="item-meta">
+                  <span class="tag-boost">🔥 Grand Live Facebook & Instagram</span>
+                  <span class="author-stamp" id="author_t5_3"></span>
+                </div>
+              </div>
+            </li>
+
+            <li class="check-item" onclick="toggleTask('t5_4')">
+              <div class="custom-checkbox" id="chk_t5_4">✓</div>
+              <div class="item-content">
+                <div class="item-text">Captation intégrale des rushs vidéos HD et interviews des lauréats pour la post-production de l'Aftermovie.</div>
+                <div class="item-meta">
+                  <span>Technique : Sauvegarde des rushs 4K</span>
+                  <span class="author-stamp" id="author_t5_4"></span>
+                </div>
+              </div>
+            </li>
+          </ul>
+
+          <!-- Drawer 5 -->
+          <button class="drawer-toggle" onclick="toggleDrawer('drawer5', this)">
+            <span>📂 Voir le Protocole de Couverture Live du CM</span>
+            <span class="arrow">▼</span>
+          </button>
+          <div class="drawer-content" id="drawer5">
+            <div class="kit-section">
+              <div class="kit-subtitle">📱 Routine Minute par Minute du CM pendant les 3 Jours</div>
+              <div class="boost-tip">
+                • <strong>Matin (08h-11h) :</strong> Stories d'ambiance, arrivée des bus de collèges, échauffements dans les vestiaires.<br>
+                • <strong>Midi (12h-15h) :</strong> Diffusion des premiers résultats, scores sur WhatsApp Status et stories Instagram.<br>
+                • <strong>Après-midi (15h-18h) :</strong> Phases finales ! Prise de vidéos verticales courtes des buts/dribbles/battles pour TikTok dans l'heure.<br>
+                • <strong>Soir (19h) :</strong> Post récapitulatif avec l'infographie officielle des qualifiés / vainqueurs du jour.
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ================= ÉTAPE 6 ================= -->
+      <div class="timeline-node" id="node-step6" data-step="6">
+        <div class="timeline-marker">06</div>
+        <div class="node-card">
+          <div class="node-header">
+            <div class="node-date-badge">🗓️ Fin Décembre - Janvier</div>
+            <div class="node-status-pill status-upcoming" id="pill-step6">À venir</div>
+          </div>
+          <h2 class="node-title">ÉTAPE 6 : Post-Compétition, Bilan & Rayonnement Durable</h2>
+          <div class="node-objective">🎯 Objectif : Célébrer les champions, valoriser les partenaires, diffuser l'Aftermovie et préparer l'édition suivante.</div>
+
+          <ul class="checklist">
+            <li class="check-item" onclick="toggleTask('t6_1')">
+              <div class="custom-checkbox" id="chk_t6_1">✓</div>
+              <div class="item-content">
+                <div class="item-text">Sortie et diffusion de l'Aftermovie officiel ALL STAR DAYS 2026 (Vidéo cinématographique 2 à 3 minutes).</div>
+                <div class="item-meta">
+                  <span class="tag-boost">🔥 À Booster (Portée maximale Bénin)</span>
+                  <span class="author-stamp" id="author_t6_1"></span>
+                </div>
+              </div>
+            </li>
+
+            <li class="check-item" onclick="toggleTask('t6_2')">
+              <div class="custom-checkbox" id="chk_t6_2">✓</div>
+              <div class="item-content">
+                <div class="item-text">Publication des portraits longs et interviews des pépites lauréates ("Ce qu'EDUCSTARS a changé pour moi").</div>
+                <div class="item-meta">
+                  <span class="tag-organic">🌿 Réseaux sociaux & Blog EDUCSTARS</span>
+                  <span class="author-stamp" id="author_t6_2"></span>
+                </div>
+              </div>
+            </li>
+
+            <li class="check-item" onclick="toggleTask('t6_3')">
+              <div class="custom-checkbox" id="chk_t6_3">✓</div>
+              <div class="item-content">
+                <div class="item-text">Publication de l'infographie de bilan d'impact (Nombre de collèges, talents révélés, audience, bourses remises).</div>
+                <div class="item-meta">
+                  <span>Livrable : Rapport moral & d'impact</span>
+                  <span class="author-stamp" id="author_t6_3"></span>
+                </div>
+              </div>
+            </li>
+
+            <li class="check-item" onclick="toggleTask('t6_4')">
+              <div class="custom-checkbox" id="chk_t6_4">✓</div>
+              <div class="item-content">
+                <div class="item-text">Envoi des lettres officielles de remerciement et kits photos aux 20 directions d'établissements et aux sponsors.</div>
+                <div class="item-meta">
+                  <span>Canal : Relations institutionnelles & B2B</span>
+                  <span class="author-stamp" id="author_t6_4"></span>
+                </div>
+              </div>
+            </li>
+          </ul>
+
+          <!-- Drawer 6 -->
+          <button class="drawer-toggle" onclick="toggleDrawer('drawer6', this)">
+            <span>📂 Voir le Message de Clôture & Teasing 2027</span>
+            <span class="arrow">▼</span>
+          </button>
+          <div class="drawer-content" id="drawer6">
+            <div class="kit-section">
+              <div class="kit-subtitle">🏆 Post Récapitulatif Officiel pour Facebook & Instagram</div>
+              <div class="script-snippet" id="copy-script-step6">
+⭐ ALL STAR DAYS 2026 : MISSION ACCOMPLIE ! ⭐
+
+Pendant 3 jours, plus de [Nombre] collégiens ont prouvé au Bénin tout entier que leur potentiel mérite de briller.
+
+Félicitations au Collège [Nom du Collège Vainqueur], grand champion de cette édition 2026, ainsi qu'à toutes les pépites récompensées en Football, eSport et Danse ! 🏆✨
+
+Un immense merci :
+- Aux 20 directeurs et enseignants pour leur confiance sans faille.
+- Aux parents d'élèves pour leur soutien et leur présence en tribune.
+- À nos précieux partenaires et sponsors engagés pour la jeunesse béninoise.
+
+Revivez les meilleurs moments dans notre Aftermovie officiel disponible dès maintenant en lien dans la bio.
+Rendez-vous en 2027 pour une arène encore plus grandiose ! 🚀
+
+#EDUCSTARS #AllStarDays #JeunesseBéninoise #Football #eSport #Danse
+                <button class="btn-copy-mini" onclick="copySnippetText('copy-script-step6')">📋 Copier</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Firebase & Realtime Sync Engine -->
+  <script>
+    // 1. Initialisation de votre configuration Firebase
+    const firebaseConfig = {
+      apiKey: "AIzaSyCZm2y6qLt9kJL8m1d82y3XgdZ2QG-xoAs",
+      authDomain: "educstars-roadmap.firebaseapp.com",
+      databaseURL: "https://educstars-roadmap-default-rtdb.firebaseio.com",
+      projectId: "educstars-roadmap",
+      storageBucket: "educstars-roadmap.firebasestorage.app",
+      messagingSenderId: "245008564134",
+      appId: "1:245008564134:web:81be61a5cfc5a4d3129967",
+      measurementId: "G-3JRCEBCFMT"
+    };
+
+    let database = null;
+    let tasksRef = null;
+    let isCloudConnected = false;
+    let savedTasks = {};
+    let currentUserRole = localStorage.getItem('educstars_user_role') || '';
+
+    // Gestion du rôle utilisateur local
+    const userRoleInput = document.getElementById('userRoleInput');
+    // Profils par défaut (servent d'initialisation dans Firebase)
+    const DEFAULT_PROFILES = {
+      dg: {
+        id: 'dg',
+        name: 'Promoteur / Directeur Général',
+        shortName: 'Promoteur (DG)',
+        icon: '👑',
+        badgeColor: '#f59e0b',
+        canCheck: true,
+        canReset: true,
+        pass: 'DG2026'
+      },
+      cm_dev: {
+        id: 'cm_dev',
+        name: 'Community Manager & Développeur',
+        shortName: 'CM & Développeur',
+        icon: '💻',
+        badgeColor: '#00b4d8',
+        canCheck: true,
+        canReset: true,
+        pass: 'CM2026'
+      },
+      prospection: {
+        id: 'prospection',
+        name: 'Équipe Prospection Terrain (Promoteur & Keph)',
+        shortName: 'Prospection (Terrain)',
+        icon: '🎯',
+        badgeColor: '#f97316',
+        canCheck: true,
+        canReset: false,
+        pass: 'FIELD2026'
+      },
+      media: {
+        id: 'media',
+        name: 'Chef Pôle Média / Monteur',
+        shortName: 'Monteur Vidéo',
+        icon: '🎬',
+        badgeColor: '#8b5cf6',
+        canCheck: true,
+        canReset: false,
+        pass: 'MEDIA2026'
+      },
+      graphiste: {
+        id: 'graphiste',
+        name: 'Graphiste',
+        shortName: 'Graphiste',
+        icon: '🎨',
+        badgeColor: '#ec4899',
+        canCheck: true,
+        canReset: false,
+        pass: 'GRAPH2026'
+      },
+      logistique: {
+        id: 'logistique',
+        name: 'Directeur Logistique & Suivi Inscriptions',
+        shortName: 'Dir. Logistique',
+        icon: '🚚',
+        badgeColor: '#10b981',
+        canCheck: true,
+        canReset: false,
+        pass: 'LOG2026'
+      },
+      partenariats: {
+        id: 'partenariats',
+        name: 'Responsable Billetterie, Partenariats & Stands',
+        shortName: 'Billetterie & Stands',
+        icon: '🎟️',
+        badgeColor: '#eab308',
+        canCheck: true,
+        canReset: false,
+        pass: 'PASS2026'
+      },
+      secretaire: {
+        id: 'secretaire',
+        name: 'Secrétaire',
+        shortName: 'Secrétaire',
+        icon: '📋',
+        badgeColor: '#38bdf8',
+        canCheck: true,
+        canReset: false,
+        pass: 'SEC2026'
+      }
+    };
+
+    let TEAM_PROFILES = { ...DEFAULT_PROFILES };
+    let currentAuthUser = null;
+    let profilesRef = null;
+
+    // Charger la session utilisateur sauvegardée
+    function initUserAuth() {
+      const savedAuth = localStorage.getItem('educstars_team_auth');
+      if (savedAuth && TEAM_PROFILES[savedAuth]) {
+        currentAuthUser = TEAM_PROFILES[savedAuth];
+      } else {
+        currentAuthUser = null;
+      }
+      renderAuthBar();
+    }
+
+    // Affichage de la barre d'accès
+    function renderAuthBar() {
+      const guestView = document.getElementById('authGuestView');
+      const userView = document.getElementById('authUserView');
+      const userBadge = document.getElementById('currentUserBadge');
+      const resetBtn = document.getElementById('btnResetChecklist');
+      const adminBtn = document.getElementById('btnOpenProfilesAdmin');
+
+      const topAuthText = document.getElementById('btnTopAuthText');
+      const btnTopAuth = document.getElementById('btnTopAuth');
+
+      if (currentAuthUser) {
+        if (guestView) guestView.style.display = 'none';
+        if (userView) userView.style.display = 'flex';
+        if (userBadge) {
+          userBadge.innerText = `${currentAuthUser.icon} ${currentAuthUser.shortName}`;
+          userBadge.style.borderColor = currentAuthUser.badgeColor || 'var(--cyan)';
+          userBadge.style.color = currentAuthUser.badgeColor || 'var(--cyan-light)';
+        }
+        if (topAuthText) topAuthText.innerText = `${currentAuthUser.icon || '👤'} ${currentAuthUser.shortName || 'Profil'}`;
+        if (btnTopAuth) btnTopAuth.title = `Connecté : ${currentAuthUser.name} (cliquez pour vous déconnecter)`;
+
+        // Pouvoirs d'administration (Suppression et Gestion d'équipe)
+        const hasAdminPower = !!currentAuthUser.canReset;
+        if (resetBtn) resetBtn.style.display = hasAdminPower ? 'inline-flex' : 'none';
+        if (adminBtn) adminBtn.style.display = hasAdminPower ? 'inline-flex' : 'none';
+      } else {
+        if (guestView) guestView.style.display = 'flex';
+        if (userView) userView.style.display = 'none';
+        if (resetBtn) resetBtn.style.display = 'none';
+        if (adminBtn) adminBtn.style.display = 'none';
+        if (topAuthText) topAuthText.innerText = 'Connexion';
+        if (btnTopAuth) btnTopAuth.title = 'Se connecter avec un profil officiel';
+      }
+    }
+
+    function handleTopAuthClick() {
+      if (currentAuthUser) {
+        if (confirm(`Connecté en tant que ${currentAuthUser.name} (${currentAuthUser.shortName}).\n\nVoulez-vous vous déconnecter ?`)) {
+          logoutUser();
+        }
+      } else {
+        openAuthModal();
+      }
+    }
+
+    // Mise à jour de la liste déroulante de connexion
+    function populateRoleSelect() {
+      const select = document.getElementById('authRoleSelect');
+      if (!select) return;
+      const currentSelected = select.value;
+      select.innerHTML = '';
+      Object.values(TEAM_PROFILES).forEach(profile => {
+        const opt = document.createElement('option');
+        opt.value = profile.id;
+        opt.innerText = `${profile.icon || '👤'} ${profile.name}`;
+        select.appendChild(opt);
+      });
+      if (currentSelected && TEAM_PROFILES[currentSelected]) {
+        select.value = currentSelected;
+      }
+    }
+
+    // Modal Authentification
+    function openAuthModal(customSubtitle = null) {
+      const overlay = document.getElementById('authModalOverlay');
+      const subTitleEl = document.getElementById('authModalSubtitle');
+      const errEl = document.getElementById('authErrorMsg');
+      const passInput = document.getElementById('authPassInput');
+
+      if (errEl) errEl.style.display = 'none';
+      if (passInput) passInput.value = '';
+
+      if (customSubtitle && subTitleEl) {
+        subTitleEl.innerText = customSubtitle;
+      } else if (subTitleEl) {
+        subTitleEl.innerText = "Sélectionnez votre profil officiel et entrez votre mot de passe pour cocher et collaborer en direct.";
+      }
+
+      populateRoleSelect();
+      if (overlay) overlay.classList.add('active');
+      setTimeout(() => { if (passInput) passInput.focus(); }, 150);
+    }
+
+    function closeAuthModal() {
+      const overlay = document.getElementById('authModalOverlay');
+      if (overlay) overlay.classList.remove('active');
+    }
+
+    function submitAuthLogin() {
+      const roleSelect = document.getElementById('authRoleSelect');
+      const passInput = document.getElementById('authPassInput');
+      const errEl = document.getElementById('authErrorMsg');
+
+      const selectedRoleKey = roleSelect ? roleSelect.value : null;
+      const enteredPass = passInput ? passInput.value.trim() : '';
+
+      const profile = TEAM_PROFILES[selectedRoleKey];
+      if (profile && profile.pass === enteredPass) {
+        currentAuthUser = profile;
+        localStorage.setItem('educstars_team_auth', profile.id);
+        renderAuthBar();
+        closeAuthModal();
+      } else {
+        if (errEl) {
+          errEl.style.display = 'block';
+          errEl.innerText = "⚠️ Mot de passe incorrect pour le profil " + (profile ? profile.name : '');
+        }
+      }
+    }
+
+    function logoutUser() {
+      currentAuthUser = null;
+      localStorage.removeItem('educstars_team_auth');
+      renderAuthBar();
+    }
+
+    // ========================================================
+    // PANNEAU D'ADMINISTRATION DES PROFILS (POUVOIRS CM & DG)
+    // ========================================================
+    function openProfilesAdminModal() {
+      if (!currentAuthUser || !currentAuthUser.canReset) {
+        alert("⛔ Action refusée : seuls le Promoteur (DG) et le Développeur/CM ont accès à la gestion des rôles.");
+        return;
+      }
+      renderAdminProfilesList();
+      const modal = document.getElementById('adminProfilesModalOverlay');
+      if (modal) modal.classList.add('active');
+    }
+
+    function closeProfilesAdminModal() {
+      const modal = document.getElementById('adminProfilesModalOverlay');
+      if (modal) modal.classList.remove('active');
+    }
+
+    function renderAdminProfilesList() {
+      const container = document.getElementById('profilesListContainer');
+      if (!container) return;
+      container.innerHTML = '';
+
+      Object.values(TEAM_PROFILES).forEach(profile => {
+        const item = document.createElement('div');
+        item.className = 'profile-card-item';
+
+        const isSuperAdmin = (profile.id === 'dg' || profile.id === 'cm_dev');
+
+        item.innerHTML = `
+          <div class="profile-info-block">
+            <div class="profile-icon-circle">${profile.icon || '👤'}</div>
+            <div>
+              <div class="profile-name-text">${profile.name} <span style="font-size: 0.72rem; color: var(--cyan);">(${profile.shortName})</span></div>
+              <div class="profile-role-sub">
+                ${profile.canCheck ? '<span class="perm-badge perm-check">✅ Peut Cocher</span>' : '<span class="perm-badge" style="background:rgba(255,255,255,0.1); color:#aaa;">Lecture Seule</span>'}
+                ${profile.canReset ? '<span class="perm-badge perm-reset">⚠️ Supprimer/Reset</span>' : ''}
+              </div>
+            </div>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <input type="text" value="${profile.pass || ''}" id="pass_edit_${profile.id}" class="user-input" style="width: 100px; text-align: center; font-family: monospace;" title="Modifier le mot de passe">
+            <button class="btn btn-outline btn-sm" onclick="saveProfilePassword('${profile.id}')" title="Enregistrer le nouveau mot de passe">💾</button>
+            ${!isSuperAdmin ? `<button class="btn btn-outline btn-sm" style="color:#f87171;" onclick="deleteProfile('${profile.id}')" title="Supprimer ce membre">🗑️</button>` : ''}
+          </div>
+        `;
+        container.appendChild(item);
+      });
+    }
+
+    function saveProfilePassword(profileId) {
+      const input = document.getElementById(`pass_edit_${profileId}`);
+      if (!input) return;
+      const newPass = input.value.trim();
+      if (!newPass) {
+        alert("Le mot de passe ne peut pas être vide !");
+        return;
+      }
+      if (profilesRef) {
+        profilesRef.child(profileId).child('pass').set(newPass).then(() => {
+          alert(`✅ Mot de passe mis à jour pour ${TEAM_PROFILES[profileId].name} !`);
+        });
+      } else {
+        TEAM_PROFILES[profileId].pass = newPass;
+        alert("Mot de passe mis à jour localement.");
+      }
+    }
+
+    function deleteProfile(profileId) {
+      if (profileId === 'dg' || profileId === 'cm_dev') {
+        alert("Impossible de supprimer le compte DG ou Développeur/CM.");
+        return;
+      }
+      if (confirm(`Confirmez-vous la suppression du profil "${TEAM_PROFILES[profileId].name}" ? Il ne pourra plus se connecter.`)) {
+        if (profilesRef) {
+          profilesRef.child(profileId).remove().then(() => {
+            alert("✅ Profil supprimé de Firebase.");
+          });
+        }
+      }
+    }
+
+    function addNewProfileToFirebase() {
+      const title = document.getElementById('newRoleTitle').value.trim();
+      const shortName = document.getElementById('newRoleShortName').value.trim();
+      const icon = document.getElementById('newRoleIcon').value;
+      const pass = document.getElementById('newRolePass').value.trim();
+      const canCheck = document.getElementById('newRoleCanCheck').checked;
+      const canReset = document.getElementById('newRoleCanReset').checked;
+
+      if (!title || !shortName || !pass) {
+        alert("Veuillez renseigner le Titre, le Nom court et le Mot de passe.");
+        return;
+      }
+
+      // Générer une clé unique pour le profil
+      const newId = 'role_' + Date.now();
+      const newProfile = {
+        id: newId,
+        name: title,
+        shortName: shortName,
+        icon: icon,
+        badgeColor: '#00b4d8',
+        canCheck: canCheck,
+        canReset: canReset,
+        pass: pass
+      };
+
+      if (profilesRef) {
+        profilesRef.child(newId).set(newProfile).then(() => {
+          alert(`✅ Nouveau profil "${title}" créé avec succès dans Firebase !`);
+          // Réinitialiser les champs
+          document.getElementById('newRoleTitle').value = '';
+          document.getElementById('newRoleShortName').value = '';
+          document.getElementById('newRolePass').value = '';
+        });
+      } else {
+        TEAM_PROFILES[newId] = newProfile;
+        renderAdminProfilesList();
+        populateRoleSelect();
+      }
+    }
+
+    // Initialisation Firebase (Tâches & Profils en Temps Réel)
+    try {
+      firebase.initializeApp(firebaseConfig);
+      database = firebase.database();
+      tasksRef = database.ref('all_star_days_tasks');
+      profilesRef = database.ref('all_star_days_profiles');
+
+      // 1. Écoute temps réel des profils & permissions
+      profilesRef.on('value', (snapshot) => {
+        const data = snapshot.val();
+        if (!data) {
+          // Initialiser Firebase avec les profils de base
+          profilesRef.set(DEFAULT_PROFILES);
+          TEAM_PROFILES = { ...DEFAULT_PROFILES };
+        } else {
+          // Auto-injection de la secrétaire si elle manque dans la base existante
+          if (!data.secretaire) {
+            profilesRef.child('secretaire').set(DEFAULT_PROFILES.secretaire);
+            data.secretaire = DEFAULT_PROFILES.secretaire;
+          }
+          TEAM_PROFILES = data;
+        }
+        populateRoleSelect();
+        initUserAuth();
+        const adminModal = document.getElementById('adminProfilesModalOverlay');
+        if (adminModal && adminModal.classList.contains('active')) {
+          renderAdminProfilesList();
+        }
+      });
+
+      // 2. Écoute temps réel des tâches
+      tasksRef.on('value', (snapshot) => {
+        const data = snapshot.val();
+        savedTasks = data || {};
+        isCloudConnected = true;
+        setCloudStatus(true);
+        updateUI();
+      }, (error) => {
+        console.warn("Connexion Firebase restreinte ou hors-ligne:", error);
+        setCloudStatus(false, "Vérifiez les Règles Realtime Database");
+        loadFallbackLocalStorage();
+      });
+    } catch (err) {
+      console.error("Erreur Firebase:", err);
+      setCloudStatus(false, "Mode Local Actif");
+      loadFallbackLocalStorage();
+    }
+
+    function setCloudStatus(connected, reason = '') {
+      const statusEl = document.getElementById('cloudSyncStatus');
+      const textEl = document.getElementById('cloudSyncText');
+      if (connected) {
+        statusEl.className = 'sync-status';
+        textEl.innerText = '🟢 En direct (Firebase Cloud)';
+      } else {
+        statusEl.className = 'sync-status offline';
+        textEl.innerText = `🟡 Mode Local ${reason ? '• ' + reason : ''}`;
+      }
+    }
+
+    // Fallback local en cas de coupure internet
+    function loadFallbackLocalStorage() {
+      try {
+        const raw = localStorage.getItem('educstars_allstardays_tasks_backup');
+        if (raw) savedTasks = JSON.parse(raw);
+        updateUI();
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    // Action : Cocher / Décocher une tâche (Soumis aux droits du profil)
+    function toggleTask(taskId) {
+      // 1. Vérifier si l'utilisateur est connecté
+      if (!currentAuthUser) {
+        openAuthModal("🔒 Action restreinte : veuillez vous connecter avec votre profil pour valider cette tâche.");
+        return;
+      }
+
+      // 2. Action autorisée pour les membres de l'équipe connectés
+      const current = savedTasks[taskId];
+      const isAlreadyDone = !!current && (current === true || current.done === true);
+
+      let nextValue = null;
+      if (!isAlreadyDone) {
+        nextValue = {
+          done: true,
+          by: currentAuthUser.shortName,
+          role: currentAuthUser.id,
+          at: new Date().toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })
+        };
+      }
+
+      if (isCloudConnected && tasksRef) {
+        tasksRef.child(taskId).set(nextValue);
+      } else {
+        // Fallback local
+        if (nextValue) savedTasks[taskId] = nextValue;
+        else delete savedTasks[taskId];
+        localStorage.setItem('educstars_allstardays_tasks_backup', JSON.stringify(savedTasks));
+        updateUI();
+      }
+    }
+
+    // Mise à jour de l'interface complète
+    function updateUI() {
+      const allTaskIds = [
+        't1_1', 't1_2', 't1_3', 't1_5',
+        't2_1', 't2_2', 't2_3', 't2_4', 't2_5',
+        't3_1', 't3_2', 't3_3', 't3_4', 't3_5', 't3_6', 't3_7', 't3_8', 't3_9',
+        't4_1', 't4_2', 't4_3', 't4_4', 't4_5', 't4_6', 't4_7',
+        't5_1', 't5_2', 't5_3', 't5_4',
+        't6_1', 't6_2', 't6_3', 't6_4'
+      ];
+
+      let completedCount = 0;
+
+      allTaskIds.forEach(id => {
+        const taskData = savedTasks[id];
+        const isDone = !!taskData && (taskData === true || taskData.done === true);
+
+        const chkEl = document.getElementById('chk_' + id);
+        const authorEl = document.getElementById('author_' + id);
+
+        if (chkEl) {
+          const parentItem = chkEl.closest('.check-item');
+          if (isDone) {
+            parentItem.classList.add('done');
+            completedCount++;
+            if (authorEl && taskData && taskData.by) {
+              authorEl.innerText = `✓ ${taskData.by} (${taskData.at || ''})`;
+            }
+          } else {
+            parentItem.classList.remove('done');
+            if (authorEl) authorEl.innerText = '';
+          }
+        }
+      });
+
+      // Calcul de la barre de progression
+      const total = allTaskIds.length;
+      const percent = Math.round((completedCount / total) * 100);
+      document.getElementById('progressPercent').innerText = percent + '%';
+      document.getElementById('progressBarFill').style.width = percent + '%';
+      document.getElementById('progressTasksCount').innerText = `${completedCount} sur ${total} tâches validées`;
+
+      // Statut par étape
+      updateStepStatus(1, ['t1_1', 't1_2', 't1_3', 't1_5']);
+      updateStepStatus(2, ['t2_1', 't2_2', 't2_3', 't2_4', 't2_5']);
+      updateStepStatus(3, ['t3_1', 't3_2', 't3_3', 't3_4', 't3_5', 't3_6', 't3_7', 't3_8', 't3_9']);
+      updateStepStatus(4, ['t4_1', 't4_2', 't4_3', 't4_4', 't4_5', 't4_6', 't4_7']);
+      updateStepStatus(5, ['t5_1', 't5_2', 't5_3', 't5_4']);
+      updateStepStatus(6, ['t6_1', 't6_2', 't6_3', 't6_4']);
+
+      // Texte statut global
+      const statusTextEl = document.getElementById('currentStatusText');
+      if (isStepDone(1)) {
+        if (!isStepDone(2)) {
+          statusTextEl.innerText = "📍 ÉTAPE 2 EN COURS : Répétitions, Entraînements Foot & Fiches INTS (04 Nov. – 16 Déc.)";
+        } else if (!isStepDone(3)) {
+          statusTextEl.innerText = "📍 ÉTAPE 3 EN COURS : Annonce Officielle, Billetterie, Partenaires (21 Nov.) & Clôture Retardataires (27 Nov.)";
+        } else if (!isStepDone(4)) {
+          statusTextEl.innerText = "📍 ÉTAPE 4 EN COURS : Bilan Tickets / Numéros de Série (12 Déc.) & Clôture (16 Déc.)";
+        } else if (!isStepDone(5)) {
+          statusTextEl.innerText = "📍 ÉTAPE 5 : LES ALL STAR DAYS (18, 19 & 20 DÉCEMBRE)";
+        } else if (!isStepDone(6)) {
+          statusTextEl.innerText = "📍 ÉTAPE 6 : Post-Tournoi & Bilan Final";
+        } else {
+          statusTextEl.innerText = "🎉 FÉLICITATIONS : Campagne ALL STAR DAYS 100% Réalisée !";
+        }
+      } else {
+        statusTextEl.innerText = "📍 ÉTAPE 1 EN COURS : Clôture Prospection 20 Collèges & Recouvrement Vague 1";
+      }
+    }
+
+    function isStepDone(stepNum) {
+      const stepMap = {
+        1: ['t1_1', 't1_2', 't1_3', 't1_5'],
+        2: ['t2_1', 't2_2', 't2_3', 't2_4', 't2_5'],
+        3: ['t3_1', 't3_2', 't3_3', 't3_4', 't3_5', 't3_6', 't3_7', 't3_8', 't3_9'],
+        4: ['t4_1', 't4_2', 't4_3', 't4_4', 't4_5', 't4_6', 't4_7'],
+        5: ['t5_1', 't5_2', 't5_3', 't5_4'],
+        6: ['t6_1', 't6_2', 't6_3', 't6_4']
+      };
+      return stepMap[stepNum].every(id => {
+        const item = savedTasks[id];
+        return !!item && (item === true || item.done === true);
+      });
+    }
+
+    function updateStepStatus(stepNum, taskIds) {
+      const nodeEl = document.getElementById('node-step' + stepNum);
+      const pillEl = document.getElementById('pill-step' + stepNum);
+      if (!nodeEl || !pillEl) return;
+
+      const doneTasks = taskIds.filter(id => {
+        const item = savedTasks[id];
+        return !!item && (item === true || item.done === true);
+      });
+      const allDone = doneTasks.length === taskIds.length;
+      const someDone = doneTasks.length > 0;
+
+      nodeEl.classList.remove('completed', 'current');
+      pillEl.className = 'node-status-pill';
+
+      if (allDone) {
+        nodeEl.classList.add('completed');
+        pillEl.classList.add('status-done');
+        pillEl.innerText = '✅ Validée';
+      } else if (someDone || stepNum === 1) {
+        nodeEl.classList.add('current');
+        pillEl.classList.add('status-in-progress');
+        pillEl.innerText = `📍 En cours (${doneTasks.length}/${taskIds.length})`;
+      } else {
+        pillEl.classList.add('status-upcoming');
+        pillEl.innerText = 'À venir';
+      }
+    }
+
+    // Tiroirs dépliables
+    function toggleDrawer(drawerId, btn) {
+      const drawer = document.getElementById(drawerId);
+      if (!drawer) return;
+      const isOpen = drawer.classList.contains('open');
+      if (isOpen) {
+        drawer.classList.remove('open');
+        btn.classList.remove('open');
+      } else {
+        drawer.classList.add('open');
+        btn.classList.add('open');
+      }
+    }
+
+    function expandAllDrawers(expand) {
+      document.querySelectorAll('.drawer-content').forEach(d => {
+        if (expand) d.classList.add('open');
+        else d.classList.remove('open');
+      });
+      document.querySelectorAll('.drawer-toggle').forEach(b => {
+        if (expand) b.classList.add('open');
+        else b.classList.remove('open');
+      });
+    }
+
+    // Réinitialisation Cloud (Strictement réservée au DG et au Développeur/CM)
+    function resetChecklist() {
+      if (!currentAuthUser || !currentAuthUser.canReset) {
+        alert("⛔ Action refusée : la réinitialisation est strictement réservée au Promoteur (DG) et au Développeur/CM.");
+        return;
+      }
+
+      if (confirm(`⚠️ Confirmation Requise (${currentAuthUser.name}) :\nVoulez-vous vraiment effacer et réinitialiser toutes les tâches de l'équipe sur le Cloud ?`)) {
+        if (isCloudConnected && tasksRef) {
+          tasksRef.remove().then(() => {
+            alert("✅ La feuille de route a été réinitialisée avec succès.");
+          });
+        } else {
+          savedTasks = {};
+          localStorage.removeItem('educstars_allstardays_tasks_backup');
+          updateUI();
+        }
+      }
+    }
+
+    // Initialisation globale au chargement de la page
+    window.addEventListener('DOMContentLoaded', () => {
+      initUserAuth();
+    });
+    // Appel direct immédiat
+    initUserAuth();
+
+    // Copie de script
+    function copySnippetText(elId) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      const clone = el.cloneNode(true);
+      const btn = clone.querySelector('button');
+      if (btn) btn.remove();
+      const text = clone.innerText || clone.textContent;
+
+      navigator.clipboard.writeText(text.trim()).then(() => {
+        alert("✅ Texte copié dans le presse-papier !");
+      }).catch(err => {
+        console.error(err);
+      });
+    }
+
+    // Partage du lien Netlify
+    function copyShareableLink() {
+      const url = window.location.href;
+      navigator.clipboard.writeText(url).then(() => {
+        alert("🔗 Lien du calendrier d'équipe copié ! Vous pouvez l'envoyer à vos collaborateurs.");
+      });
+    }
+
+    // Partage du Point d'Avancement Flash sur WhatsApp
+    function shareWhatsAppReport() {
+      const percent = document.getElementById('progressPercent').innerText;
+      const statusText = document.getElementById('currentStatusText').innerText;
+      const count = document.getElementById('progressTasksCount').innerText;
+      const dateStr = new Date().toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric' });
+
+      const msg = `⭐ *POINT AVANCEMENT ALL STAR DAYS 2026* ⭐
+📅 Date : ${dateStr}
+📊 Progression globale : *${percent}* (${count})
+${statusText}
+
+🔗 Consulter et cocher les tâches en direct :
+${window.location.href}
+
+_Ensemble pour révéler les talents de nos collégiens !_ 🚀`;
+
+      const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`;
+      window.open(whatsappUrl, '_blank');
+    }
+
+    // ========================================================
+    // Enregistrement PWA & Gestion de l'Installation
+    // ========================================================
+    let deferredInstallPrompt = null;
+
+    if ('serviceWorker' in navigator) {
+      let refreshing = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!refreshing) {
+          refreshing = true;
+          window.location.reload();
+        }
+      });
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then(registration => {
+            registration.update();
+            console.log('✅ PWA Service Worker actif :', registration.scope);
+          })
+          .catch(error => {
+            console.warn('Erreur Service Worker PWA :', error);
+          });
+      });
+    }
+
+    // Détection de l'éligibilité à l'installation PWA
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const installBtn = document.getElementById('btnInstallPwa');
+      if (installBtn) {
+        installBtn.style.display = 'inline-flex';
+      }
+    });
+
+    function installPwaApp() {
+      if (!deferredInstallPrompt) {
+        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+        if (isIOS) {
+          alert("📱 Pour installer sur iPhone / iPad :\n\n1. Appuyez sur le bouton Partager 📤 en bas dans Safari.\n2. Faites défiler et touchez « Sur l'écran d'accueil » ➕.");
+        } else {
+          alert("📱 Pour installer sur votre téléphone Android :\n\n1. Ouvrez le menu de Chrome (les 3 points ⋮ en haut à droite).\n2. Appuyez sur « Installer l'application » (ou « Ajouter à l'écran d'accueil ») 📲.");
+        }
+        return;
+      }
+      deferredInstallPrompt.prompt();
+      deferredInstallPrompt.userChoice.then((choiceResult) => {
+        if (choiceResult.outcome === 'accepted') {
+          console.log('Application installée par l\'utilisateur');
+          const installBtn = document.getElementById('btnInstallPwa');
+          if (installBtn) installBtn.style.display = 'none';
+        }
+        deferredInstallPrompt = null;
+      });
+    }
+
+    window.addEventListener('appinstalled', () => {
+      console.log('PWA ALL STAR DAYS installée avec succès !');
+      const installBtn = document.getElementById('btnInstallPwa');
+      if (installBtn) installBtn.style.display = 'none';
+    });
+  </script>
+</body>
+</html>
