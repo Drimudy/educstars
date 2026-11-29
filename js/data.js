@@ -34,7 +34,7 @@ const EDUCSTARS_DATA = {
   blogArticles: [
     {
       id: "art-1",
-      title: "Coup d'envoi de la Saison 1 : 20 collèges en lice pour faire briller la jeunesse béninoise",
+      title: "Coup d'envoi de la Saison 1 : 8 collèges en lice pour faire briller la jeunesse béninoise",
       slug: "coup-denvoi-saison-1-educstars",
       category: "Événement",
       categoryColor: "#00B4D8",
@@ -42,10 +42,10 @@ const EDUCSTARS_DATA = {
       readTime: "4 min",
       author: "Cellule Média EDUCSTARS",
       image: "images/blog_football.jpg",
-      excerpt: "C'est parti pour 5 mois d'émulation inter-collèges à Cotonou et Abomey-Calavi ! Près de 900 élèves s'apprêtent à s'affronter dans le fair-play et l'excellence.",
+      excerpt: "C'est parti pour 5 mois d'émulation inter-collèges à Cotonou et Abomey-Calavi ! 460 élèves s'apprêtent à s'affronter dans le fair-play et l'excellence.",
       content: `
         <p>Le compte à rebours est enfin terminé. La Saison 1 d'EDUCSTARS s'ouvre officiellement avec une ambition claire : offrir un cadre structuré et prestigieux aux jeunes talents scolaires du Bénin.</p>
-        <p>Réunissant 20 établissements secondaires pilotes à Cotonou et Abomey-Calavi, la compétition mettra aux prises des délégations passionnées en Football, Gaming & eSport et Danse.</p>
+        <p>Réunissant 8 établissements secondaires pilotes à Cotonou et Abomey-Calavi, la compétition mettra aux prises des délégations passionnées en Football, Gaming & eSport et Danse.</p>
         <blockquote>« Notre jeunesse regorge d'énergie et de créativité. EDUCSTARS est le pont dont nos élèves avaient besoin pour révéler leur potentiel aux yeux de tous. »</blockquote>
         <p>Les phases de poules débuteront dès le mois d'octobre pour 8 semaines intenses avant les grandes finales prévues les 19 et 20 décembre 2026.</p>
       `
@@ -86,9 +86,9 @@ const EDUCSTARS_DATA = {
     }
   ],
   statsOverview: {
-    registeredTalents: "900+",
-    partnerColleges: 20,
-    activeScouts: "45+",
+    registeredTalents: "460",
+    partnerColleges: 8,
+    activeScouts: "5+",
     disciplinesCount: 3,
     cities: "Cotonou & Abomey-Calavi",
     duration: "5 Mois (Août – Déc. 2026)"
@@ -99,7 +99,7 @@ const EDUCSTARS_DATA = {
     {
       period: "Août – Septembre 2026",
       title: "Mobilisation & Partenariats",
-      desc: "Lancement officiel, adhésion des 20 collèges pilotes et désignation des ambassadeurs de classe."
+      desc: "Lancement officiel, adhésion des 8 collèges pilotes et désignation des ambassadeurs de classe."
     },
     {
       period: "Octobre 2026",
@@ -136,7 +136,7 @@ const EDUCSTARS_DATA = {
         "Logo sur affiches et bâches officielles",
         "1 publication dédiée sur les réseaux sociaux",
         "Invitation aux grandes finales du 19-20 Décembre",
-        "Visibilité auprès des 900+ participants"
+        "Visibilité auprès des 460 participants"
       ]
     },
     {
@@ -1224,7 +1224,7 @@ const EDUCSTARS_DATA = {
       department: "Pédagogie & Éthique",
       pole: "education",
       badge: "Cadre Académique",
-      bio: "Docteur en sciences de l'éducation, garante de l'équilibre parfait entre performance parascolaire (sport/art/gaming) et réussite académique dans les 20 collèges pilotes.",
+      bio: "Docteur en sciences de l'éducation, garante de l'équilibre parfait entre performance parascolaire (sport/art/gaming) et réussite académique dans les 8 collèges pilotes.",
       avatar: "images/SAVE_20260818_011016.jpg",
       initials: "FD",
       email: "pedagogie@educstars-benin.com",
@@ -1281,7 +1281,7 @@ const EDUCSTARS_DATA = {
       department: "Cellule Détection & Partenariats Recruteurs",
       pole: "scouting",
       badge: "Indice INTS Certifié",
-      bio: "Coordonne l'équipe de 45+ scouts et observateurs sur le terrain. Garantit la fiabilité et l'objectivité des fiches de compétences multidimensionnelles remises aux recruteurs.",
+      bio: "Coordonne l'équipe de 5+ scouts et observateurs sur le terrain. Garantit la fiabilité et l'objectivité des fiches de compétences multidimensionnelles remises aux recruteurs.",
       avatar: "images/SAVE_20260818_011016.jpg",
       initials: "AZ",
       email: "scouts@educstars-benin.com",
