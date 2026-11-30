@@ -155,26 +155,67 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Form submission
   if (form) {
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       
       if (!validateStep(currentStep)) return;
 
       const submitBtn = form.querySelector('button[type="submit"]');
-      submitBtn.innerHTML = '<span class="spinner"></span> Traitement en cours...';
+      submitBtn.innerHTML = '<span class="spinner"></span> Enregistrement en direct...';
       submitBtn.disabled = true;
 
-      // Simulate API call
+      // Récupération des données du formulaire
+      const formData = new FormData(form);
+      const collegeName = (formData.get("Nom de l'établissement") || formData.get("Nom usuel") || "Nouveau Collège").trim();
+      const commune = (formData.get("Commune") || "Cotonou").trim();
+      const departement = (formData.get("Département") || "Littoral").trim();
+      const type = formData.get("Type d'établissement") || "Collège";
+      const responsable = (formData.get("Nom du responsable") || "").trim();
+      const phone = (formData.get("Téléphone responsable") || "").trim();
+      const email = (formData.get("Email responsable") || "").trim();
+      const participants = parseInt(formData.get("Nombre estimé participants"), 10) || 30;
+
+      const disciplines = [];
+      if (form.querySelector('input[name="Discipline Football"]:checked')) disciplines.push("Football");
+      if (form.querySelector('input[name="Discipline Gaming"]:checked')) disciplines.push("Gaming");
+      if (form.querySelector('input[name="Discipline Danse"]:checked')) disciplines.push("Danse");
+
+      const collegePayload = {
+        name: collegeName,
+        city: commune,
+        department: departement,
+        type: type,
+        responsible: responsable,
+        phone: phone,
+        email: email,
+        disciplines: disciplines.length ? disciplines : ["Football", "Gaming", "Danse"],
+        participantsCount: participants,
+        points: 500,
+        status: "approved",
+        logo: "🏫"
+      };
+
+      // Enregistrement via le service temps réel
+      if (window.educstarsRealtime) {
+        try {
+          await window.educstarsRealtime.registerCollege(collegePayload);
+        } catch (err) {
+          console.warn("Enregistrement temps réel fallback:", err);
+        }
+      }
+
       setTimeout(() => {
         form.style.display = 'none';
         const progressContainer = document.querySelector('.form-progress');
-        if(progressContainer) progressContainer.style.display = 'none';
+        if (progressContainer) progressContainer.style.display = 'none';
         
         const successMsg = document.getElementById('success-message');
         if (successMsg) {
           successMsg.style.display = 'block';
+          const nameSpan = successMsg.querySelector('.success-college-name');
+          if (nameSpan) nameSpan.textContent = collegeName;
         }
-      }, 1500);
+      }, 900);
     });
   }
 });

@@ -184,6 +184,22 @@ function initStatsCounter() {
 
   const statsBanner = document.querySelector('.hero-stats-row') || document.querySelector('.stats-banner');
   if (statsBanner) observer.observe(statsBanner);
+
+  // Synchronisation en direct du compteur de collèges si de nouvelles écoles s'enregistrent
+  if (window.educstarsRealtime) {
+    window.educstarsRealtime.subscribe(colleges => {
+      if (!Array.isArray(colleges) || colleges.length === 0) return;
+      statsElements.forEach(el => {
+        const labelEl = el.nextElementSibling;
+        if (labelEl && labelEl.textContent.toLowerCase().includes('collège')) {
+          el.setAttribute('data-target', colleges.length);
+          if (animated) {
+            el.textContent = colleges.length;
+          }
+        }
+      });
+    });
+  }
 }
 
 /* ==========================================================================
@@ -538,25 +554,66 @@ function initLeaderboardAndFixtures() {
   }
 
   if (standingsContainer) {
-    standingsContainer.innerHTML = EDUCSTARS_DATA.colleges.map(c => `
-      <tr>
-        <td>
-          <span class="rank-badge ${c.rank === 1 ? 'rank-1' : c.rank === 2 ? 'rank-2' : c.rank === 3 ? 'rank-3' : 'rank-default'}">
-            ${c.rank}
-          </span>
-        </td>
-        <td>
-          <div class="college-name-cell">
-            <span>${c.logo}</span>
-            <div>
-              <div>${c.name}</div>
-              <small style="color: var(--text-dim); font-size: 0.75rem;">${c.city}</small>
-            </div>
-          </div>
-        </td>
-        <td style="font-weight: 800; color: var(--color-cyan);">${c.points} pts</td>
-      </tr>
-    `).join('');
+    const renderStandings = (colleges) => {
+      const countEl = document.getElementById('live-colleges-count');
+
+      if (!Array.isArray(colleges) || colleges.length === 0) {
+        if (countEl) countEl.textContent = '0';
+        standingsContainer.innerHTML = `
+          <tr>
+            <td colspan="3" style="text-align: center; padding: 2.75rem 1rem; color: var(--text-muted);">
+              <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🏫</div>
+              <div style="font-weight: 700; font-size: 1.1rem; color: #fff;">Prêt pour les Inscriptions Officielles</div>
+              <p style="font-size: 0.88rem; color: var(--text-dim); margin: 0.4rem auto 1.25rem; max-width: 440px;">
+                Tous les collèges fictifs ont été retirés. La base est prête pour l'enregistrement de vos vrais établissements scolaires.
+              </p>
+              <a href="inscription.html" class="btn btn-orange btn-sm" style="display: inline-flex; align-items: center; gap: 0.4rem;">
+                + Enregistrer le Premier Collège
+              </a>
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      // Trier par points décroissants
+      const sorted = [...colleges].sort((a, b) => (b.points || 0) - (a.points || 0));
+
+      if (countEl) countEl.textContent = sorted.length;
+
+      standingsContainer.innerHTML = sorted.map((c, index) => {
+        const rank = index + 1;
+        const isRecent = c.isNew || (c.createdAt && (Date.now() - new Date(c.createdAt).getTime()) < 3600000 * 24);
+        return `
+          <tr class="${isRecent ? 'new-college-row' : ''}" style="${isRecent ? 'background: rgba(0, 180, 216, 0.08);' : ''}">
+            <td>
+              <span class="rank-badge ${rank === 1 ? 'rank-1' : rank === 2 ? 'rank-2' : rank === 3 ? 'rank-3' : 'rank-default'}">
+                ${rank}
+              </span>
+            </td>
+            <td>
+              <div class="college-name-cell">
+                <span style="font-size: 1.25rem;">${c.logo || '🏛️'}</span>
+                <div>
+                  <div style="display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;">
+                    <span style="font-weight: 700; color: #fff;">${c.name}</span>
+                    ${isRecent ? '<span class="badge" style="background: rgba(255,109,0,0.25); color: #ff9e00; border: 1px solid #ff6d00; font-size: 0.65rem; padding: 2px 6px;">EN DIRECT</span>' : ''}
+                  </div>
+                  <small style="color: var(--text-dim); font-size: 0.75rem;">${c.city || 'Cotonou'} ${c.department ? '• ' + c.department : ''}</small>
+                </div>
+              </div>
+            </td>
+            <td style="font-weight: 800; color: var(--color-cyan);">${c.points || 500} pts</td>
+          </tr>
+        `;
+      }).join('');
+    };
+
+    if (window.educstarsRealtime) {
+      window.educstarsRealtime.subscribe(renderStandings);
+    } else {
+      renderStandings(EDUCSTARS_DATA.colleges);
+    }
   }
 
   if (fixturesContainer) {

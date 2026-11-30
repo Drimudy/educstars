@@ -211,15 +211,7 @@ const EDUCSTARS_DATA = {
     }
   ],
 
-  colleges: [
-    { id: "aupiais", name: "Collège Catholique Père Aupiais", city: "Cotonou", points: 840, rank: 1, logo: "🏛️" },
-    { id: "sainte_rita", name: "CEG Sainte Rita", city: "Cotonou", points: 810, rank: 2, logo: "⭐" },
-    { id: "gbegamey", name: "CEG Gbégamey", city: "Cotonou", points: 760, rank: 3, logo: "🔥" },
-    { id: "notre_dame", name: "Collège Notre Dame des Apôtres", city: "Cotonou", points: 725, rank: 4, logo: "✨" },
-    { id: "godomey", name: "CEG Godomey", city: "Abomey-Calavi", points: 690, rank: 5, logo: "⚡" },
-    { id: "rose", name: "Complexe Scolaire La Rose", city: "Porto-Novo", points: 640, rank: 6, logo: "🌟" },
-    { id: "parakou_1", name: "Lycée Mathieu Bouké", city: "Parakou", points: 615, rank: 7, logo: "🏆" }
-  ],
+  colleges: [],
 
   // Strictement les 3 Pôles Actifs
   poles: [
@@ -1326,5 +1318,10 @@ if (typeof EDUCSTARS_DATA !== 'undefined' && EDUCSTARS_DATA.talents) {
     t.intsScore = calc.score;
     t.intsBreakdown = calc.breakdown;
   });
+}
+
+// Export explicite sur window pour compatibilité multi-scripts
+if (typeof window !== 'undefined' && typeof EDUCSTARS_DATA !== 'undefined') {
+  window.EDUCSTARS_DATA = EDUCSTARS_DATA;
 }
 

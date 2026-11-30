@@ -348,8 +348,19 @@
 
         <div id="success-message" class="success-message-box">
           <div class="success-icon">✓</div>
-          <h3 style="color: var(--text-white); margin-bottom: 1rem; font-size: 1.8rem;">Demande d'inscription reçue !</h3>
-          <p style="color: var(--text-muted); line-height: 1.6; font-size: 1.05rem;">Votre demande d'inscription a bien été reçue. Votre établissement est actuellement en cours de vérification par l'équipe EDUC STARS. Vous recevrez une notification lorsque votre inscription sera validée.</p>
+          <h3 style="color: var(--text-white); margin-bottom: 0.5rem; font-size: 1.8rem;">Établissement Enregistré avec Succès !</h3>
+          <p style="color: var(--color-cyan); font-weight: 700; font-size: 1.15rem; margin-bottom: 1rem;" class="success-college-name">Votre Collège</p>
+          <p style="color: var(--text-muted); line-height: 1.6; font-size: 1.05rem; margin-bottom: 1.5rem;">
+            Votre établissement est désormais officiellement enregistré dans la base EDUCSTARS. Il apparaît en temps réel dans les classements et sur la console de suivi.
+          </p>
+          <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+            <a href="classements.html" class="btn btn-primary btn-md">
+              🏆 Voir les Écoles en Direct ➔
+            </a>
+            <button type="button" class="btn btn-glass btn-md" onclick="window.location.reload()">
+              + Inscrire un autre établissement
+            </button>
+          </div>
         </div>
       </div>
 
@@ -458,6 +469,11 @@
   </nav>
 
   <script src="js/data.js?v=2.0"></script>
+  <!-- Firebase Cloud Realtime SDK & Service -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/firebase-service.js"></script>
   <script src="js/app.js?v=2.0"></script>
   <script src="js/form.js"></script>
 </body>
